@@ -26,3 +26,7 @@ keystore.properties
 
 # Local text-to-speech tool environment
 tools/.venv-kokoro/
+
+# Isolated worktrees and superpowers scratch
+.worktrees/
+.superpowers/
