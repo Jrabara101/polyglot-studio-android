@@ -252,7 +252,9 @@ fun CalligraphyGameScreen(
                         reading = currentItem.phonetic,
                         strokeHint = currentItem.strokeHint,
                         strokeDescription = describeStrokes(snapshot, padAspect),
-                        language = language
+                        language = language,
+                        inkStrokes = snapshot.map { stroke -> stroke.points.map { it.x to it.y } },
+                        padAspect = padAspect
                     )
                 )
                 evaluation = result

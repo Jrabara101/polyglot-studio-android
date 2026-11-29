@@ -55,6 +55,7 @@ import com.example.auth.linkCurrentAccountWithGoogle
 import com.example.auth.rememberableAccount
 import com.example.auth.signOut
 import com.example.data.ai.FirebaseAiRepository
+import com.example.data.ai.HandwritingGrader
 import com.example.data.cache.ProfileSummaryCache
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
@@ -164,6 +165,7 @@ private fun AuthenticatedStudioShell(userId: String) {
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
     val aiRepository = remember { FirebaseAiRepository() }
+    val handwritingGrader = remember { HandwritingGrader() }
     val profileCache = remember(context) { ProfileSummaryCache(context.applicationContext) }
 
     val studioViewModel: StudioViewModel = viewModel(
@@ -408,10 +410,12 @@ private fun AuthenticatedStudioShell(userId: String) {
                         }
 
                         composable<GameCalligraphyRoute> {
+                            // Start the one-time handwriting model download as soon as the game opens.
+                            LaunchedEffect(selectedLanguage) { handwritingGrader.prefetch(selectedLanguage) }
                             CalligraphyGameScreen(
                                 language = selectedLanguage,
                                 difficulty = selectedDifficulty,
-                                onEvaluate = aiRepository::evaluateCalligraphy,
+                                onEvaluate = handwritingGrader::grade,
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onCompleteSession = studioViewModel::recordCompletion,

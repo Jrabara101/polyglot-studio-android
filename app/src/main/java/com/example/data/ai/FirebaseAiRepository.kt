@@ -67,7 +67,11 @@ data class CalligraphyRequest(
     val strokeHint: String,
     /** Strokes in the order drawn, e.g. "1. line from (30,40) to (70,40), going right". */
     val strokeDescription: String,
-    val language: TargetLanguage
+    val language: TargetLanguage,
+    /** The drawn strokes as (x, y) points normalized 0–1 to the pad, in drawing order. */
+    val inkStrokes: List<List<Pair<Float, Float>>> = emptyList(),
+    /** Pad width ÷ height, so normalized x can be scaled back to the real shape. */
+    val padAspect: Float = 1f
 )
 
 /**

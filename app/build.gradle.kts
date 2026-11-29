@@ -110,6 +110,8 @@ dependencies {
   // implementation(libs.coil.compose)
   // implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)
+  // On-device handwriting recognition for honest Ink & Stroke grading (Wave 4.3).
+  implementation(libs.mlkit.digital.ink)
   implementation(libs.firebase.firestore)
   implementation(libs.firebase.auth)
   implementation(libs.androidx.credentials)
