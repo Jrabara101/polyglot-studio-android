@@ -8,13 +8,16 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.Firebase
+import com.google.firebase.auth.AuthCredential
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
@@ -94,17 +97,84 @@ fun attemptAutoSignIn(
     }
 }
 
+/**
+ * Turns a Google sign-in failure into something a learner can act on. Google reports an
+ * app whose signing fingerprint is not registered in Firebase as error 28444 / "Developer
+ * console is not set up correctly", which otherwise reaches the screen as gibberish.
+ */
+internal fun googleSignInErrorMessage(raw: String?): String {
+    val msg = raw.orEmpty()
+    return when {
+        isGoogleConfigFailure(msg) ->
+            "Google sign-in isn't set up for this version of the app yet. " +
+                "(Its SHA-1 fingerprint is missing in Firebase project settings.)"
+        "ERROR_CREDENTIAL_ALREADY_IN_USE" in msg || "already associated" in msg ||
+            "already in use" in msg ->
+            "That Google account already has its own Polyglot Studio account. " +
+                "Choose a different Google account to save this one."
+        msg.isBlank() -> "Google sign-in failed. Please try again."
+        else -> msg
+    }
+}
+
+/**
+ * True when Google refused the app itself rather than the learner backing out. An unregistered
+ * signing fingerprint shows up as 28444 / DEVELOPER_ERROR, or — after an account is picked — as
+ * "[16] Account reauth failed", which Android reports as a *cancellation*.
+ */
+internal fun isGoogleConfigFailure(raw: String?): Boolean {
+    val msg = raw.orEmpty()
+    return "28444" in msg || "Developer console" in msg || "DEVELOPER_ERROR" in msg ||
+        "reauth failed" in msg
+}
+
+/** Shows Google's account picker and returns a Firebase credential for the chosen account. */
+private suspend fun requestGoogleCredential(
+    activity: Activity,
+    credentialManager: CredentialManager,
+    clientId: String,
+    onlyPreviouslyUsedAccounts: Boolean
+): AuthCredential {
+    val option = if (onlyPreviouslyUsedAccounts) {
+        GetGoogleIdOption.Builder()
+            .setFilterByAuthorizedAccounts(true)
+            .setServerClientId(clientId)
+            .setAutoSelectEnabled(false)
+            .build()
+    } else {
+        GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+    }
+    val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+    val credential = credentialManager.getCredential(activity, request).credential
+    if (credential !is CustomCredential || credential.type != TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+        error("Unexpected credential type returned.")
+    }
+    val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
+    return GoogleAuthProvider.getCredential(googleIdToken, null)
+}
+
+private fun webClientIdOrNull(context: Context): String? = try {
+    context.getString(R.string.default_web_client_id).takeIf { it.isNotBlank() }
+} catch (e: Exception) {
+    null
+}
+
+/**
+ * Signs in with Google. With [preferPreviousAccount] (the "Continue as …" button) it first
+ * offers only accounts that already used this app, so the learner usually just taps once; if
+ * none is found it falls back to the full Google account picker.
+ */
 fun onGoogleSignInClicked(
     context: Context,
     credentialManager: CredentialManager,
     onAuthSuccess: () -> Unit,
     onAuthError: (String) -> Unit,
     scope: CoroutineScope,
-    onAuthCancelled: () -> Unit = {}
+    onAuthCancelled: () -> Unit = {},
+    preferPreviousAccount: Boolean = false
 ) {
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (e: Exception) {
+    val clientId = webClientIdOrNull(context)
+    if (clientId == null) {
         onAuthError("Google Sign-In configuration missing: default_web_client_id not found")
         return
     }
@@ -115,33 +185,75 @@ fun onGoogleSignInClicked(
         return
     }
 
-    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
-    val request = GetCredentialRequest.Builder()
-        .addCredentialOption(signInOption)
-        .build()
-
     scope.launch {
         try {
-            val result = credentialManager.getCredential(activity, request)
-            val credential = result.credential
-            if (credential is CustomCredential &&
-                credential.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-            ) {
-                val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
-                val authCredential = GoogleAuthProvider.getCredential(googleIdToken, null)
-                Firebase.auth.signInWithCredential(authCredential).await()
-                onAuthSuccess()
+            val authCredential = if (preferPreviousAccount) {
+                try {
+                    requestGoogleCredential(activity, credentialManager, clientId, onlyPreviouslyUsedAccounts = true)
+                } catch (e: NoCredentialException) {
+                    requestGoogleCredential(activity, credentialManager, clientId, onlyPreviouslyUsedAccounts = false)
+                }
             } else {
-                onAuthError("Unexpected credential type returned.")
+                requestGoogleCredential(activity, credentialManager, clientId, onlyPreviouslyUsedAccounts = false)
             }
+            Firebase.auth.signInWithCredential(authCredential).await()
+            onAuthSuccess()
         } catch (e: GetCredentialCancellationException) {
             Log.w(TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
-            onAuthCancelled()
+            if (isGoogleConfigFailure(e.message)) onAuthError(googleSignInErrorMessage(e.message))
+            else onAuthCancelled()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: "Google Sign-In failed. Please try again.")
+            onAuthError(googleSignInErrorMessage(e.localizedMessage))
+        }
+    }
+}
+
+/**
+ * Attaches a Google login to the current username-only (anonymous) account. The user ID stays
+ * the same, so XP, streak, mastery and saved phrases are kept, and afterwards the learner can
+ * sign out and back in with Google.
+ */
+fun linkCurrentAccountWithGoogle(
+    context: Context,
+    credentialManager: CredentialManager,
+    scope: CoroutineScope,
+    onLinked: (FirebaseUser) -> Unit,
+    onError: (String) -> Unit,
+    onCancelled: () -> Unit = {}
+) {
+    val user = Firebase.auth.currentUser
+    if (user == null) {
+        onError("You're not signed in.")
+        return
+    }
+    val clientId = webClientIdOrNull(context)
+    val activity = context as? Activity
+    if (clientId == null || activity == null) {
+        onError("Google Sign-In isn't available on this screen.")
+        return
+    }
+
+    scope.launch {
+        try {
+            val authCredential = requestGoogleCredential(
+                activity, credentialManager, clientId, onlyPreviouslyUsedAccounts = false
+            )
+            val linked = user.linkWithCredential(authCredential).await().user ?: user
+            onLinked(linked)
+        } catch (e: GetCredentialCancellationException) {
+            if (isGoogleConfigFailure(e.message)) onError(googleSignInErrorMessage(e.message))
+            else onCancelled()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: FirebaseAuthUserCollisionException) {
+            Log.w(TAG, "Google account already belongs to another user", e)
+            onError(googleSignInErrorMessage("ERROR_CREDENTIAL_ALREADY_IN_USE"))
+        } catch (e: Exception) {
+            Log.e(TAG, "Linking account with Google failed", e)
+            onError(googleSignInErrorMessage(e.localizedMessage))
         }
     }
 }

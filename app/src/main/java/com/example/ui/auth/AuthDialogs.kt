@@ -59,7 +59,15 @@ fun CreateAccountDialog(
     isSubmitting: Boolean,
     errorMessage: String?,
     onDismiss: () -> Unit,
-    onSubmit: (username: String) -> Unit
+    onSubmit: (username: String) -> Unit,
+    title: String = "Create your account",
+    confirmLabel: String = "Create Account",
+    submittingLabel: String = "Creating…",
+    dismissLabel: String = "Cancel",
+    consentText: String = "By creating an account you agree to the Terms and Conditions and " +
+        "Privacy Policy. If you're under 18, a parent or guardian must agree too.",
+    /** Called as soon as the birthday shows the learner is under [MINIMUM_AGE]. */
+    onUnderAge: (() -> Unit)? = null
 ) {
     val palette = LocalStudioPalette.current
 
@@ -75,7 +83,7 @@ fun CreateAccountDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isSubmitting) onDismiss() },
-        title = { Text("Create your account") },
+        title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (ageBlocked) {
@@ -138,8 +146,7 @@ fun CreateAccountDialog(
                 }
 
                 Text(
-                    text = "By creating an account you agree to the Terms and Conditions and " +
-                        "Privacy Policy. If you're under 18, a parent or guardian must agree too.",
+                    text = consentText,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -156,6 +163,7 @@ fun CreateAccountDialog(
                         if (validateUsername(username) != null) return@TextButton
                         if (ageFromBirthdayMillis(birthday) < MINIMUM_AGE) {
                             ageBlocked = true
+                            onUnderAge?.invoke()
                         } else {
                             onSubmit(username.trim())
                         }
@@ -167,17 +175,17 @@ fun CreateAccountDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(8.dp))
-                            Text("Creating…")
+                            Text(submittingLabel)
                         }
                     } else {
-                        Text("Create Account")
+                        Text(confirmLabel)
                     }
                 }
             }
         },
         dismissButton = {
             if (!ageBlocked) {
-                TextButton(onClick = onDismiss, enabled = !isSubmitting) { Text("Cancel") }
+                TextButton(onClick = onDismiss, enabled = !isSubmitting) { Text(dismissLabel) }
             }
         }
     )
@@ -211,6 +219,107 @@ fun CreateAccountDialog(
             DatePicker(state = pickerState)
         }
     }
+}
+
+/**
+ * Shown when a username-only account taps Sign Out. That account has no password or email, so
+ * signing out would lock the learner out of it for good. Offers to attach Google first (keeping
+ * all progress); signing out anyway needs a second, explicit tap.
+ */
+@Composable
+fun SaveAccountBeforeSignOutDialog(
+    username: String,
+    isSaving: Boolean,
+    isSaved: Boolean,
+    errorMessage: String?,
+    onSaveWithGoogle: () -> Unit,
+    onSignOut: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val palette = LocalStudioPalette.current
+    var confirmLoseAccount by rememberSaveable { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = { if (!isSaving) onDismiss() },
+        title = { Text(if (isSaved) "Account saved" else "Save your account first") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (isSaved) {
+                    Text(
+                        text = "$username is now linked to Google. You can sign out and come back " +
+                            "any time with \"Continue as $username\".",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                } else {
+                    Text(
+                        text = "$username was created with a username only, so it has no password. " +
+                            "If you sign out now you won't be able to get back in, and its XP, " +
+                            "streak and saved phrases stay locked inside it.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "Save it with Google to keep everything and sign back in later.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    if (confirmLoseAccount) {
+                        Text(
+                            text = "Are you sure? Tap \"Sign out and lose access\" again to continue.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.danger
+                        )
+                    }
+                }
+                if (errorMessage != null) {
+                    Text(
+                        text = errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.danger
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            if (isSaved) {
+                TextButton(onClick = onSignOut, modifier = Modifier.testTag("saved_sign_out")) {
+                    Text("Sign out now")
+                }
+            } else {
+                TextButton(
+                    onClick = onSaveWithGoogle,
+                    enabled = !isSaving,
+                    modifier = Modifier.testTag("save_with_google")
+                ) {
+                    if (isSaving) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Saving…")
+                        }
+                    } else {
+                        Text("Save with Google")
+                    }
+                }
+            }
+        },
+        dismissButton = {
+            Row {
+                if (!isSaved) {
+                    TextButton(
+                        onClick = {
+                            if (confirmLoseAccount) onSignOut() else confirmLoseAccount = true
+                        },
+                        enabled = !isSaving,
+                        modifier = Modifier.testTag("sign_out_anyway")
+                    ) {
+                        Text("Sign out and lose access", color = palette.danger)
+                    }
+                }
+                TextButton(onClick = onDismiss, enabled = !isSaving) {
+                    Text(if (isSaved) "Stay signed in" else "Cancel")
+                }
+            }
+        }
+    )
 }
 
 /** Pop-up showing Terms and Conditions or the Privacy Policy. */

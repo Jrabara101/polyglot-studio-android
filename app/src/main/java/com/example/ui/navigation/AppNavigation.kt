@@ -18,10 +18,13 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -44,7 +47,12 @@ import com.example.audio.AssetClipPlayer
 import com.example.audio.DeviceSpeech
 import com.example.audio.PcmAudioPlayer
 import com.example.auth.AccountSetupGate
+import com.example.auth.AccountSetupStore
+import com.example.auth.RememberedAccountStore
+import com.example.auth.needsAccountSetup
 import com.example.auth.authStateFlow
+import com.example.auth.linkCurrentAccountWithGoogle
+import com.example.auth.rememberableAccount
 import com.example.auth.signOut
 import com.example.data.ai.FirebaseAiRepository
 import com.example.data.cache.ProfileSummaryCache
@@ -53,6 +61,8 @@ import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
 import com.example.data.repository.ProgressRepository
 import com.example.ui.auth.AuthScreen
+import com.example.ui.auth.FinishAccountSetupScreen
+import com.example.ui.auth.SaveAccountBeforeSignOutDialog
 import com.example.ui.games.CalligraphyGameScreen
 import com.example.ui.games.CardMatchGameScreen
 import com.example.ui.games.QuizGameScreen
@@ -126,11 +136,20 @@ fun PolyglotAppRoot() {
     val accountSetupPending by AccountSetupGate.isPending.collectAsStateWithLifecycle()
 
     val user = currentUser
+    val context = LocalContext.current
+    val setupStore = remember(context) { AccountSetupStore(context.applicationContext) }
+    var needsSetup by remember(user?.uid) { mutableStateOf(user?.needsAccountSetup(setupStore) == true) }
+
     if (user == null || accountSetupPending) {
         PolyglotStudioTheme {
             AuthScreen(onAuthSuccess = {
                 // Auth state flow transitions automatically upon sign-in
             })
+        }
+    } else if (needsSetup) {
+        // A Google sign-in that hasn't picked a username or passed the age check yet.
+        PolyglotStudioTheme {
+            FinishAccountSetupScreen(user = user, onFinished = { needsSetup = false })
         }
     } else {
         key(user.uid) {
@@ -162,6 +181,75 @@ private fun AuthenticatedStudioShell(userId: String) {
     val profile = (profileState as? StudioUiState.Success)?.data
     val selectedLanguage = TargetLanguage.fromCode(profile?.activeLanguage)
     val selectedDifficulty = DifficultyLevel.fromCode(profile?.difficulty)
+
+    // Remember accounts that can sign back in, so the sign-in screen can offer "Continue as …".
+    val rememberedAccounts = remember(context) { RememberedAccountStore(context.applicationContext) }
+    LaunchedEffect(userId, profile?.displayName) {
+        val current = Firebase.auth.currentUser ?: return@LaunchedEffect
+        rememberableAccount(
+            uid = current.uid,
+            isAnonymous = current.isAnonymous,
+            displayName = profile?.displayName ?: current.displayName,
+            email = current.email
+        )?.let(rememberedAccounts::save)
+    }
+
+    var showSaveAccountPrompt by remember { mutableStateOf(false) }
+    var isSavingAccount by remember { mutableStateOf(false) }
+    var isAccountSaved by remember { mutableStateOf(false) }
+    var saveAccountError by remember { mutableStateOf<String?>(null) }
+
+    fun signOutNow() {
+        showSaveAccountPrompt = false
+        profileCache.clear(userId)
+        signOut(credentialManager, scope)
+    }
+
+    fun requestSignOut() {
+        // A username-only account cannot be signed back into, so offer to save it first.
+        if (Firebase.auth.currentUser?.isAnonymous == true) {
+            saveAccountError = null
+            isAccountSaved = false
+            showSaveAccountPrompt = true
+        } else {
+            signOutNow()
+        }
+    }
+
+    if (showSaveAccountPrompt) {
+        SaveAccountBeforeSignOutDialog(
+            username = profile?.displayName ?: "This account",
+            isSaving = isSavingAccount,
+            isSaved = isAccountSaved,
+            errorMessage = saveAccountError,
+            onSaveWithGoogle = {
+                saveAccountError = null
+                isSavingAccount = true
+                linkCurrentAccountWithGoogle(
+                    context = context,
+                    credentialManager = credentialManager,
+                    scope = scope,
+                    onLinked = { linked ->
+                        isSavingAccount = false
+                        isAccountSaved = true
+                        rememberableAccount(
+                            uid = linked.uid,
+                            isAnonymous = linked.isAnonymous,
+                            displayName = profile?.displayName ?: linked.displayName,
+                            email = linked.email
+                        )?.let(rememberedAccounts::save)
+                    },
+                    onError = { msg ->
+                        isSavingAccount = false
+                        saveAccountError = msg
+                    },
+                    onCancelled = { isSavingAccount = false }
+                )
+            },
+            onSignOut = ::signOutNow,
+            onDismiss = { showSaveAccountPrompt = false }
+        )
+    }
 
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -303,10 +391,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onDeletePhrase = studioViewModel::deleteSavedPhrase,
-                                onSignOut = {
-                                    profileCache.clear(userId)
-                                    signOut(credentialManager, scope)
-                                }
+                                onSignOut = ::requestSignOut
                             )
                         }
 

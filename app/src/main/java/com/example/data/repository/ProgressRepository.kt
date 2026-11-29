@@ -51,6 +51,18 @@ class ProgressRepository(
     private fun sessionsCol(uid: String) = userDoc(uid).collection("sessions")
     private fun phrasesCol(uid: String) = userDoc(uid).collection("savedPhrases")
 
+    /** Changes the name on an existing profile. Does nothing if the profile isn't created yet. */
+    suspend fun renameProfileIfExists(displayName: String) {
+        val ref = userDoc(requireUserId())
+        if (!ref.get().await().exists()) return
+        ref.update(
+            mapOf(
+                "displayName" to displayName.trim().ifBlank { "Polyglot Learner" }.take(80),
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+        ).await()
+    }
+
     suspend fun ensureUserInitialized(displayName: String) {
         val uid = requireUserId()
         val ref = userDoc(uid)

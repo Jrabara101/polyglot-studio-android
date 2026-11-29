@@ -50,6 +50,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.R
+import com.example.auth.RememberedAccountStore
+import com.example.auth.SignInNotice
 import com.example.auth.attemptAutoSignIn
 import com.example.auth.onGoogleSignInClicked
 import com.example.auth.onCreateAccountClicked
@@ -78,7 +80,45 @@ fun AuthScreen(
     var createAccountError by remember { mutableStateOf<String?>(null) }
     var legalDialog by rememberSaveable { mutableStateOf<LegalDoc?>(null) }
 
+    val rememberedStore = remember(context) { RememberedAccountStore(context.applicationContext) }
+    var rememberedAccount by remember { mutableStateOf(rememberedStore.read()) }
+
+    fun startGoogleSignIn(preferPreviousAccount: Boolean) {
+        errorMessage = null
+        isSigningIn = true
+        onGoogleSignInClicked(
+            context = context,
+            credentialManager = credentialManager,
+            onAuthSuccess = {
+                isSigningIn = false
+                onAuthSuccess()
+            },
+            onAuthError = { msg ->
+                isSigningIn = false
+                errorMessage = msg
+            },
+            scope = scope,
+            onAuthCancelled = {
+                isSigningIn = false
+            },
+            preferPreviousAccount = preferPreviousAccount
+        )
+    }
+
     LaunchedEffect(Unit) {
+        SignInNotice.message.value?.let { notice ->
+            errorMessage = notice
+            SignInNotice.message.value = null
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        // A remembered account means the learner signed out on purpose: show "Continue as …"
+        // and wait, instead of popping Google's sheet and signing them straight back in.
+        if (rememberedStore.read() != null) {
+            isAutoChecking = false
+            return@LaunchedEffect
+        }
         attemptAutoSignIn(
             context = context,
             credentialManager = credentialManager,
@@ -195,35 +235,80 @@ fun AuthScreen(
                 }
             }
 
-            TactileButton(
-                onClick = {
-                    errorMessage = null
-                    isSigningIn = true
-                    onGoogleSignInClicked(
-                        context = context,
-                        credentialManager = credentialManager,
-                        onAuthSuccess = {
-                            isSigningIn = false
-                            onAuthSuccess()
-                        },
-                        onAuthError = { msg ->
-                            isSigningIn = false
-                            errorMessage = msg
-                        },
-                        scope = scope,
-                        onAuthCancelled = {
-                            isSigningIn = false
+            val returning = rememberedAccount
+            val busy = isSigningIn || isAutoChecking
+            if (returning != null) {
+                TactileButton(
+                    onClick = { startGoogleSignIn(preferPreviousAccount = true) },
+                    enabled = !busy,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("continue_as_button")
+                ) {
+                    if (busy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 2.5.dp
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = if (isAutoChecking) "Checking session…" else "Signing in…",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    } else {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.18f))
+                        ) {
+                            Text(returning.initial, style = MaterialTheme.typography.titleMedium)
                         }
-                    )
-                },
-                enabled = !isSigningIn && !isAutoChecking,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f, fill = false)) {
+                            Text(
+                                text = "Continue as ${returning.displayName}",
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1
+                            )
+                            returning.email?.let { email ->
+                                Text(
+                                    text = email,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+                Text(
+                    text = "Not you? Forget this account",
+                    style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .clickable(role = Role.Button, enabled = !busy) {
+                            rememberedStore.forget()
+                            rememberedAccount = null
+                        }
+                        .padding(vertical = 10.dp, horizontal = 4.dp)
+                        .testTag("forget_account_link")
+                )
+            }
+
+            TactileButton(
+                onClick = { startGoogleSignIn(preferPreviousAccount = false) },
+                enabled = !busy,
+                containerColor = if (returning != null) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.primary,
+                contentColor = if (returning != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("google_sign_in_button")
             ) {
-                if (isSigningIn || isAutoChecking) {
+                if (busy && returning == null) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
                         color = MaterialTheme.colorScheme.onPrimary,
@@ -236,7 +321,8 @@ fun AuthScreen(
                     )
                 } else {
                     Text(
-                        text = stringResource(R.string.sign_in_with_google),
+                        text = if (returning != null) "Use another Google account"
+                        else stringResource(R.string.sign_in_with_google),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
