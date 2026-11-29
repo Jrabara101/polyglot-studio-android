@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.ai.FirebaseAiRepository
 import com.example.data.content.CuratedContent
+import com.example.data.content.QuizQuestionItem
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
@@ -59,6 +60,7 @@ import com.example.ui.components.TactileCard
 import com.example.ui.theme.LocalStudioPalette
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 @Composable
 fun QuizGameScreen(
@@ -68,14 +70,16 @@ fun QuizGameScreen(
     speakingKey: String?,
     onSpeak: (key: String, text: String, language: TargetLanguage, slow: Boolean) -> Unit,
     onCompleteSession: suspend (GameType, TargetLanguage, DifficultyLevel, Int, Int, Int, String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    /** Plays exactly these questions in order instead of a random bundled round (tests). */
+    questionsOverride: List<QuizQuestionItem>? = null
 ) {
     val palette = LocalStudioPalette.current
     val scope = rememberCoroutineScope()
 
-    var questions by remember(language, difficulty) {
-        mutableStateOf(CuratedContent.quizQuestions(language, difficulty))
-    }
+    // Each round draws RoundSize.QUIZ questions from the level's 100-question pool, options shuffled.
+    fun bundledRound() = questionsOverride ?: CuratedContent.quizRound(language, difficulty, Random.Default)
+    var questions by remember(language, difficulty) { mutableStateOf(bundledRound()) }
     var currentIdx by remember(language, difficulty) { mutableIntStateOf(0) }
     var selectedOption by remember(currentIdx, questions) { mutableStateOf<Int?>(null) }
     var correctCount by remember(language, difficulty) { mutableIntStateOf(0) }
@@ -160,6 +164,7 @@ fun QuizGameScreen(
                         } else null,
                         onRetrySave = if (saveState == CompletionSaveState.Failed) ::saveQuizResult else null,
                         onPlayAgain = {
+                            questions = bundledRound()
                             currentIdx = 0
                             correctCount = 0
                             streak = 0

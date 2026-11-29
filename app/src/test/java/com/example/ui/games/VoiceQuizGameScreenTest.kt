@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.data.ai.FirebaseAiRepository
+import com.example.data.content.CuratedContent
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
@@ -48,7 +49,8 @@ class VoiceQuizGameScreenTest {
                     onCompleteSession = { _, _, _, score, xp, _, _ ->
                         savedCalls += score to xp
                     },
-                    onBack = {}
+                    onBack = {},
+                    challengesOverride = CuratedContent.builtInVoiceChallenges(TargetLanguage.SPANISH, DifficultyLevel.BEGINNER)
                 )
             }
         }
@@ -82,7 +84,8 @@ class VoiceQuizGameScreenTest {
                         saveError?.let { throw it }
                         saved += type
                     },
-                    onBack = {}
+                    onBack = {},
+                    questionsOverride = CuratedContent.builtInQuizQuestions(TargetLanguage.SPANISH, DifficultyLevel.ADVANCED)
                 )
             }
         }

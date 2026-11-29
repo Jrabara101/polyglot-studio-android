@@ -44,6 +44,222 @@
       ]
     },
     {
+      "id": "jv_8",
+      "asset": "audio/curated/japanese/jv_8.m4a",
+      "texts": [
+        "こんばんは"
+      ]
+    },
+    {
+      "id": "jv_9",
+      "asset": "audio/curated/japanese/jv_9.m4a",
+      "texts": [
+        "ありがとうございます"
+      ]
+    },
+    {
+      "id": "jv_11",
+      "asset": "audio/curated/japanese/jv_11.m4a",
+      "texts": [
+        "はじめまして"
+      ]
+    },
+    {
+      "id": "jv_12",
+      "asset": "audio/curated/japanese/jv_12.m4a",
+      "texts": [
+        "よろしくお願いします",
+        "よろしくおねがいします"
+      ]
+    },
+    {
+      "id": "jv_13",
+      "asset": "audio/curated/japanese/jv_13.m4a",
+      "texts": [
+        "おやすみなさい"
+      ]
+    },
+    {
+      "id": "jv_14",
+      "asset": "audio/curated/japanese/jv_14.m4a",
+      "texts": [
+        "いただきます"
+      ]
+    },
+    {
+      "id": "jv_15",
+      "asset": "audio/curated/japanese/jv_15.m4a",
+      "texts": [
+        "ごちそうさまでした"
+      ]
+    },
+    {
+      "id": "jv_16",
+      "asset": "audio/curated/japanese/jv_16.m4a",
+      "texts": [
+        "いってきます"
+      ]
+    },
+    {
+      "id": "jv_17",
+      "asset": "audio/curated/japanese/jv_17.m4a",
+      "texts": [
+        "ただいま"
+      ]
+    },
+    {
+      "id": "jv_18",
+      "asset": "audio/curated/japanese/jv_18.m4a",
+      "texts": [
+        "はい、そうです"
+      ]
+    },
+    {
+      "id": "jv_19",
+      "asset": "audio/curated/japanese/jv_19.m4a",
+      "texts": [
+        "いいえ、ちがいます"
+      ]
+    },
+    {
+      "id": "jv_20",
+      "asset": "audio/curated/japanese/jv_20.m4a",
+      "texts": [
+        "わかりました"
+      ]
+    },
+    {
+      "id": "jv_21",
+      "asset": "audio/curated/japanese/jv_21.m4a",
+      "texts": [
+        "わかりません"
+      ]
+    },
+    {
+      "id": "jv_22",
+      "asset": "audio/curated/japanese/jv_22.m4a",
+      "texts": [
+        "もう一度お願いします",
+        "もういちどおねがいします"
+      ]
+    },
+    {
+      "id": "jv_23",
+      "asset": "audio/curated/japanese/jv_23.m4a",
+      "texts": [
+        "トイレはどこですか"
+      ]
+    },
+    {
+      "id": "jv_24",
+      "asset": "audio/curated/japanese/jv_24.m4a",
+      "texts": [
+        "これをください"
+      ]
+    },
+    {
+      "id": "jv_25",
+      "asset": "audio/curated/japanese/jv_25.m4a",
+      "texts": [
+        "お名前は何ですか",
+        "おなまえはなんですか"
+      ]
+    },
+    {
+      "id": "jv_26",
+      "asset": "audio/curated/japanese/jv_26.m4a",
+      "texts": [
+        "私は学生です",
+        "わたしはがくせいです"
+      ]
+    },
+    {
+      "id": "jv_27",
+      "asset": "audio/curated/japanese/jv_27.m4a",
+      "texts": [
+        "お元気ですか",
+        "おげんきですか"
+      ]
+    },
+    {
+      "id": "jv_28",
+      "asset": "audio/curated/japanese/jv_28.m4a",
+      "texts": [
+        "元気です",
+        "げんきです"
+      ]
+    },
+    {
+      "id": "jv_29",
+      "asset": "audio/curated/japanese/jv_29.m4a",
+      "texts": [
+        "おいしいです"
+      ]
+    },
+    {
+      "id": "jv_30",
+      "asset": "audio/curated/japanese/jv_30.m4a",
+      "texts": [
+        "水を飲みます",
+        "みずをのみます"
+      ]
+    },
+    {
+      "id": "jv_31",
+      "asset": "audio/curated/japanese/jv_31.m4a",
+      "texts": [
+        "今日は暑いですね",
+        "きょうはあついですね"
+      ]
+    },
+    {
+      "id": "jv_32",
+      "asset": "audio/curated/japanese/jv_32.m4a",
+      "texts": [
+        "さようなら"
+      ]
+    },
+    {
+      "id": "jv_33",
+      "asset": "audio/curated/japanese/jv_33.m4a",
+      "texts": [
+        "また明日",
+        "またあした"
+      ]
+    },
+    {
+      "id": "jv_34",
+      "asset": "audio/curated/japanese/jv_34.m4a",
+      "texts": [
+        "ちょっと待ってください",
+        "ちょっとまってください"
+      ]
+    },
+    {
+      "id": "jv_35",
+      "asset": "audio/curated/japanese/jv_35.m4a",
+      "texts": [
+        "英語を話せますか",
+        "えいごをはなせますか"
+      ]
+    },
+    {
+      "id": "jv_36",
+      "asset": "audio/curated/japanese/jv_36.m4a",
+      "texts": [
+        "お願いします",
+        "おねがいします"
+      ]
+    },
+    {
+      "id": "jv_37",
+      "asset": "audio/curated/japanese/jv_37.m4a",
+      "texts": [
+        "大丈夫です",
+        "だいじょうぶです"
+      ]
+    },
+    {
       "id": "jv_4",
       "asset": "audio/curated/japanese/jv_4.m4a",
       "texts": [
@@ -60,11 +276,1869 @@
       ]
     },
     {
+      "id": "jv_38",
+      "asset": "audio/curated/japanese/jv_38.m4a",
+      "texts": [
+        "切符はどこで買いますか",
+        "きっぷはどこでかいますか"
+      ]
+    },
+    {
+      "id": "jv_39",
+      "asset": "audio/curated/japanese/jv_39.m4a",
+      "texts": [
+        "この電車は東京に行きますか",
+        "このでんしゃはとうきょうにいきますか"
+      ]
+    },
+    {
+      "id": "jv_40",
+      "asset": "audio/curated/japanese/jv_40.m4a",
+      "texts": [
+        "予約をしています",
+        "よやくをしています"
+      ]
+    },
+    {
+      "id": "jv_41",
+      "asset": "audio/curated/japanese/jv_41.m4a",
+      "texts": [
+        "メニューを見せてください",
+        "メニューをみせてください"
+      ]
+    },
+    {
+      "id": "jv_42",
+      "asset": "audio/curated/japanese/jv_42.m4a",
+      "texts": [
+        "おすすめは何ですか",
+        "おすすめはなんですか"
+      ]
+    },
+    {
+      "id": "jv_43",
+      "asset": "audio/curated/japanese/jv_43.m4a",
+      "texts": [
+        "お会計をお願いします",
+        "おかいけいをおねがいします"
+      ]
+    },
+    {
+      "id": "jv_44",
+      "asset": "audio/curated/japanese/jv_44.m4a",
+      "texts": [
+        "カードでもいいですか"
+      ]
+    },
+    {
+      "id": "jv_45",
+      "asset": "audio/curated/japanese/jv_45.m4a",
+      "texts": [
+        "道に迷いました",
+        "みちにまよいました"
+      ]
+    },
+    {
+      "id": "jv_46",
+      "asset": "audio/curated/japanese/jv_46.m4a",
+      "texts": [
+        "駅までどのくらいかかりますか",
+        "えきまでどのくらいかかりますか"
+      ]
+    },
+    {
+      "id": "jv_47",
+      "asset": "audio/curated/japanese/jv_47.m4a",
+      "texts": [
+        "写真を撮ってもいいですか",
+        "しゃしんをとってもいいですか"
+      ]
+    },
+    {
+      "id": "jv_48",
+      "asset": "audio/curated/japanese/jv_48.m4a",
+      "texts": [
+        "頭が痛いです",
+        "あたまがいたいです"
+      ]
+    },
+    {
+      "id": "jv_49",
+      "asset": "audio/curated/japanese/jv_49.m4a",
+      "texts": [
+        "趣味は音楽を聞くことです",
+        "しゅみはおんがくをきくことです"
+      ]
+    },
+    {
+      "id": "jv_50",
+      "asset": "audio/curated/japanese/jv_50.m4a",
+      "texts": [
+        "週末は何をしますか",
+        "しゅうまつはなにをしますか"
+      ]
+    },
+    {
+      "id": "jv_51",
+      "asset": "audio/curated/japanese/jv_51.m4a",
+      "texts": [
+        "日本に行ったことがあります",
+        "にほんにいったことがあります"
+      ]
+    },
+    {
+      "id": "jv_52",
+      "asset": "audio/curated/japanese/jv_52.m4a",
+      "texts": [
+        "もう少しゆっくり話してください",
+        "もうすこしゆっくりはなしてください"
+      ]
+    },
+    {
+      "id": "jv_53",
+      "asset": "audio/curated/japanese/jv_53.m4a",
+      "texts": [
+        "一緒に行きませんか",
+        "いっしょにいきませんか"
+      ]
+    },
+    {
+      "id": "jv_54",
+      "asset": "audio/curated/japanese/jv_54.m4a",
+      "texts": [
+        "明日は雨が降るそうです",
+        "あしたはあめがふるそうです"
+      ]
+    },
+    {
+      "id": "jv_55",
+      "asset": "audio/curated/japanese/jv_55.m4a",
+      "texts": [
+        "この近くにコンビニはありますか",
+        "このちかくにコンビニはありますか"
+      ]
+    },
+    {
+      "id": "jv_56",
+      "asset": "audio/curated/japanese/jv_56.m4a",
+      "texts": [
+        "荷物を預けたいです",
+        "にもつをあずけたいです"
+      ]
+    },
+    {
+      "id": "jv_57",
+      "asset": "audio/curated/japanese/jv_57.m4a",
+      "texts": [
+        "チェックインをお願いします",
+        "チェックインをおねがいします"
+      ]
+    },
+    {
+      "id": "jv_58",
+      "asset": "audio/curated/japanese/jv_58.m4a",
+      "texts": [
+        "何時に開きますか",
+        "なんじにあきますか"
+      ]
+    },
+    {
+      "id": "jv_59",
+      "asset": "audio/curated/japanese/jv_59.m4a",
+      "texts": [
+        "もう食べましたか",
+        "もうたべましたか"
+      ]
+    },
+    {
+      "id": "jv_60",
+      "asset": "audio/curated/japanese/jv_60.m4a",
+      "texts": [
+        "まだです"
+      ]
+    },
+    {
+      "id": "jv_61",
+      "asset": "audio/curated/japanese/jv_61.m4a",
+      "texts": [
+        "楽しかったです",
+        "たのしかったです"
+      ]
+    },
+    {
+      "id": "jv_62",
+      "asset": "audio/curated/japanese/jv_62.m4a",
+      "texts": [
+        "少し疲れました",
+        "すこしつかれました"
+      ]
+    },
+    {
+      "id": "jv_63",
+      "asset": "audio/curated/japanese/jv_63.m4a",
+      "texts": [
+        "もう少し安くなりませんか",
+        "もうすこしやすくなりませんか"
+      ]
+    },
+    {
+      "id": "jv_64",
+      "asset": "audio/curated/japanese/jv_64.m4a",
+      "texts": [
+        "電話番号を教えてください",
+        "でんわばんごうをおしえてください"
+      ]
+    },
+    {
+      "id": "jv_65",
+      "asset": "audio/curated/japanese/jv_65.m4a",
+      "texts": [
+        "日本語は難しいけど面白いです",
+        "にほんごはむずかしいけどおもしろいです"
+      ]
+    },
+    {
+      "id": "jv_66",
+      "asset": "audio/curated/japanese/jv_66.m4a",
+      "texts": [
+        "病院はどこですか",
+        "びょういんはどこですか"
+      ]
+    },
+    {
+      "id": "jv_67",
+      "asset": "audio/curated/japanese/jv_67.m4a",
+      "texts": [
+        "ここに座ってもいいですか",
+        "ここにすわってもいいですか"
+      ]
+    },
+    {
+      "id": "jv_68",
+      "asset": "audio/curated/japanese/jv_68.m4a",
+      "texts": [
+        "先に行ってください",
+        "さきにいってください"
+      ]
+    },
+    {
       "id": "jv_6",
       "asset": "audio/curated/japanese/jv_6.m4a",
       "texts": [
         "またお会いできて嬉しいです",
         "またおあいできてうれしいです"
+      ]
+    },
+    {
+      "id": "jv_69",
+      "asset": "audio/curated/japanese/jv_69.m4a",
+      "texts": [
+        "お忙しいところすみません",
+        "おいそがしいところすみません"
+      ]
+    },
+    {
+      "id": "jv_70",
+      "asset": "audio/curated/japanese/jv_70.m4a",
+      "texts": [
+        "お世話になっております",
+        "おせわになっております"
+      ]
+    },
+    {
+      "id": "jv_71",
+      "asset": "audio/curated/japanese/jv_71.m4a",
+      "texts": [
+        "少々お待ちください",
+        "しょうしょうおまちください"
+      ]
+    },
+    {
+      "id": "jv_72",
+      "asset": "audio/curated/japanese/jv_72.m4a",
+      "texts": [
+        "かしこまりました"
+      ]
+    },
+    {
+      "id": "jv_73",
+      "asset": "audio/curated/japanese/jv_73.m4a",
+      "texts": [
+        "申し訳ございません",
+        "もうしわけございません"
+      ]
+    },
+    {
+      "id": "jv_74",
+      "asset": "audio/curated/japanese/jv_74.m4a",
+      "texts": [
+        "遠慮なくどうぞ",
+        "えんりょなくどうぞ"
+      ]
+    },
+    {
+      "id": "jv_76",
+      "asset": "audio/curated/japanese/jv_76.m4a",
+      "texts": [
+        "お疲れ様でした",
+        "おつかれさまでした"
+      ]
+    },
+    {
+      "id": "jv_77",
+      "asset": "audio/curated/japanese/jv_77.m4a",
+      "texts": [
+        "ご意見を伺ってもよろしいですか",
+        "ごいけんをうかがってもよろしいですか"
+      ]
+    },
+    {
+      "id": "jv_78",
+      "asset": "audio/curated/japanese/jv_78.m4a",
+      "texts": [
+        "時間があれば行きたいです",
+        "じかんがあればいきたいです"
+      ]
+    },
+    {
+      "id": "jv_79",
+      "asset": "audio/curated/japanese/jv_79.m4a",
+      "texts": [
+        "雨が降っていたので、家にいました",
+        "あめがふっていたので、いえにいました"
+      ]
+    },
+    {
+      "id": "jv_80",
+      "asset": "audio/curated/japanese/jv_80.m4a",
+      "texts": [
+        "もっと早く起きればよかった",
+        "もっとはやくおきればよかった"
+      ]
+    },
+    {
+      "id": "jv_81",
+      "asset": "audio/curated/japanese/jv_81.m4a",
+      "texts": [
+        "仕事が終わったら、連絡します",
+        "しごとがおわったら、れんらくします"
+      ]
+    },
+    {
+      "id": "jv_82",
+      "asset": "audio/curated/japanese/jv_82.m4a",
+      "texts": [
+        "この本は読む価値があります",
+        "このほんはよむかちがあります"
+      ]
+    },
+    {
+      "id": "jv_83",
+      "asset": "audio/curated/japanese/jv_83.m4a",
+      "texts": [
+        "先生に褒められました",
+        "せんせいにほめられました"
+      ]
+    },
+    {
+      "id": "jv_84",
+      "asset": "audio/curated/japanese/jv_84.m4a",
+      "texts": [
+        "母に野菜を食べさせられました",
+        "ははにやさいをたべさせられました"
+      ]
+    },
+    {
+      "id": "jv_85",
+      "asset": "audio/curated/japanese/jv_85.m4a",
+      "texts": [
+        "忘れないようにメモします",
+        "わすれないようにメモします"
+      ]
+    },
+    {
+      "id": "jv_86",
+      "asset": "audio/curated/japanese/jv_86.m4a",
+      "texts": [
+        "日本語が上手になってきました",
+        "にほんごがじょうずになってきました"
+      ]
+    },
+    {
+      "id": "jv_87",
+      "asset": "audio/curated/japanese/jv_87.m4a",
+      "texts": [
+        "一生懸命頑張ります",
+        "いっしょうけんめいがんばります"
+      ]
+    },
+    {
+      "id": "jv_88",
+      "asset": "audio/curated/japanese/jv_88.m4a",
+      "texts": [
+        "それは仕方がないですね",
+        "それはしかたがないですね"
+      ]
+    },
+    {
+      "id": "jv_89",
+      "asset": "audio/curated/japanese/jv_89.m4a",
+      "texts": [
+        "気にしないでください",
+        "きにしないでください"
+      ]
+    },
+    {
+      "id": "jv_90",
+      "asset": "audio/curated/japanese/jv_90.m4a",
+      "texts": [
+        "ぜひまた遊びに来てください",
+        "ぜひまたあそびにきてください"
+      ]
+    },
+    {
+      "id": "jv_91",
+      "asset": "audio/curated/japanese/jv_91.m4a",
+      "texts": [
+        "お口に合うかどうかわかりませんが",
+        "おくちにあうかどうかわかりませんが"
+      ]
+    },
+    {
+      "id": "jv_92",
+      "asset": "audio/curated/japanese/jv_92.m4a",
+      "texts": [
+        "お目にかかれて光栄です",
+        "おめにかかれてこうえいです"
+      ]
+    },
+    {
+      "id": "jv_93",
+      "asset": "audio/curated/japanese/jv_93.m4a",
+      "texts": [
+        "ご迷惑をおかけしました",
+        "ごめいわくをおかけしました"
+      ]
+    },
+    {
+      "id": "jv_94",
+      "asset": "audio/curated/japanese/jv_94.m4a",
+      "texts": [
+        "桜が咲き始めました",
+        "さくらがさきはじめました"
+      ]
+    },
+    {
+      "id": "jv_95",
+      "asset": "audio/curated/japanese/jv_95.m4a",
+      "texts": [
+        "どちらかというと、夏の方が好きです",
+        "どちらかというと、なつのほうがすきです"
+      ]
+    },
+    {
+      "id": "jv_96",
+      "asset": "audio/curated/japanese/jv_96.m4a",
+      "texts": [
+        "遅刻しそうなので、タクシーで行きます",
+        "ちこくしそうなので、タクシーでいきます"
+      ]
+    },
+    {
+      "id": "jv_97",
+      "asset": "audio/curated/japanese/jv_97.m4a",
+      "texts": [
+        "ご心配をおかけしてすみません",
+        "ごしんぱいをおかけしてすみません"
+      ]
+    },
+    {
+      "id": "jv_98",
+      "asset": "audio/curated/japanese/jv_98.m4a",
+      "texts": [
+        "よろしければ、ご一緒にいかがですか",
+        "よろしければ、ごいっしょにいかがですか"
+      ]
+    },
+    {
+      "id": "jv_99",
+      "asset": "audio/curated/japanese/jv_99.m4a",
+      "texts": [
+        "一期一会を大切にしたいです",
+        "いちごいちえをたいせつにしたいです"
+      ]
+    },
+    {
+      "id": "jv_100",
+      "asset": "audio/curated/japanese/jv_100.m4a",
+      "texts": [
+        "言葉は心の架け橋です",
+        "ことばはこころのかけはしです"
+      ]
+    },
+    {
+      "id": "jp_c1",
+      "asset": "audio/curated/japanese/jp_c1.m4a",
+      "texts": [
+        "あ"
+      ]
+    },
+    {
+      "id": "jp_c10",
+      "asset": "audio/curated/japanese/jp_c10.m4a",
+      "texts": [
+        "い"
+      ]
+    },
+    {
+      "id": "jp_c3",
+      "asset": "audio/curated/japanese/jp_c3.m4a",
+      "texts": [
+        "山"
+      ]
+    },
+    {
+      "id": "jp_c4",
+      "asset": "audio/curated/japanese/jp_c4.m4a",
+      "texts": [
+        "日"
+      ]
+    },
+    {
+      "id": "jp_c16",
+      "asset": "audio/curated/japanese/jp_c16.m4a",
+      "texts": [
+        "う"
+      ]
+    },
+    {
+      "id": "jp_c17",
+      "asset": "audio/curated/japanese/jp_c17.m4a",
+      "texts": [
+        "え"
+      ]
+    },
+    {
+      "id": "jp_c18",
+      "asset": "audio/curated/japanese/jp_c18.m4a",
+      "texts": [
+        "お"
+      ]
+    },
+    {
+      "id": "jp_c19",
+      "asset": "audio/curated/japanese/jp_c19.m4a",
+      "texts": [
+        "か"
+      ]
+    },
+    {
+      "id": "jp_c20",
+      "asset": "audio/curated/japanese/jp_c20.m4a",
+      "texts": [
+        "き"
+      ]
+    },
+    {
+      "id": "jp_c21",
+      "asset": "audio/curated/japanese/jp_c21.m4a",
+      "texts": [
+        "く"
+      ]
+    },
+    {
+      "id": "jp_c22",
+      "asset": "audio/curated/japanese/jp_c22.m4a",
+      "texts": [
+        "け"
+      ]
+    },
+    {
+      "id": "jp_c23",
+      "asset": "audio/curated/japanese/jp_c23.m4a",
+      "texts": [
+        "こ"
+      ]
+    },
+    {
+      "id": "jp_c24",
+      "asset": "audio/curated/japanese/jp_c24.m4a",
+      "texts": [
+        "し"
+      ]
+    },
+    {
+      "id": "jp_c25",
+      "asset": "audio/curated/japanese/jp_c25.m4a",
+      "texts": [
+        "す"
+      ]
+    },
+    {
+      "id": "jp_c26",
+      "asset": "audio/curated/japanese/jp_c26.m4a",
+      "texts": [
+        "た"
+      ]
+    },
+    {
+      "id": "jp_c27",
+      "asset": "audio/curated/japanese/jp_c27.m4a",
+      "texts": [
+        "ち"
+      ]
+    },
+    {
+      "id": "jp_c28",
+      "asset": "audio/curated/japanese/jp_c28.m4a",
+      "texts": [
+        "つ"
+      ]
+    },
+    {
+      "id": "jp_c29",
+      "asset": "audio/curated/japanese/jp_c29.m4a",
+      "texts": [
+        "て"
+      ]
+    },
+    {
+      "id": "jp_c30",
+      "asset": "audio/curated/japanese/jp_c30.m4a",
+      "texts": [
+        "と"
+      ]
+    },
+    {
+      "id": "jp_c31",
+      "asset": "audio/curated/japanese/jp_c31.m4a",
+      "texts": [
+        "な"
+      ]
+    },
+    {
+      "id": "jp_c32",
+      "asset": "audio/curated/japanese/jp_c32.m4a",
+      "texts": [
+        "に"
+      ]
+    },
+    {
+      "id": "jp_c33",
+      "asset": "audio/curated/japanese/jp_c33.m4a",
+      "texts": [
+        "ぬ"
+      ]
+    },
+    {
+      "id": "jp_c34",
+      "asset": "audio/curated/japanese/jp_c34.m4a",
+      "texts": [
+        "ね"
+      ]
+    },
+    {
+      "id": "jp_c35",
+      "asset": "audio/curated/japanese/jp_c35.m4a",
+      "texts": [
+        "の"
+      ]
+    },
+    {
+      "id": "jp_c36",
+      "asset": "audio/curated/japanese/jp_c36.m4a",
+      "texts": [
+        "は"
+      ]
+    },
+    {
+      "id": "jp_c37",
+      "asset": "audio/curated/japanese/jp_c37.m4a",
+      "texts": [
+        "ひ"
+      ]
+    },
+    {
+      "id": "jp_c38",
+      "asset": "audio/curated/japanese/jp_c38.m4a",
+      "texts": [
+        "ふ"
+      ]
+    },
+    {
+      "id": "jp_c39",
+      "asset": "audio/curated/japanese/jp_c39.m4a",
+      "texts": [
+        "へ"
+      ]
+    },
+    {
+      "id": "jp_c40",
+      "asset": "audio/curated/japanese/jp_c40.m4a",
+      "texts": [
+        "ほ"
+      ]
+    },
+    {
+      "id": "jp_c41",
+      "asset": "audio/curated/japanese/jp_c41.m4a",
+      "texts": [
+        "ま"
+      ]
+    },
+    {
+      "id": "jp_c42",
+      "asset": "audio/curated/japanese/jp_c42.m4a",
+      "texts": [
+        "み"
+      ]
+    },
+    {
+      "id": "jp_c43",
+      "asset": "audio/curated/japanese/jp_c43.m4a",
+      "texts": [
+        "め"
+      ]
+    },
+    {
+      "id": "jp_c5",
+      "asset": "audio/curated/japanese/jp_c5.m4a",
+      "texts": [
+        "花"
+      ]
+    },
+    {
+      "id": "jp_c6",
+      "asset": "audio/curated/japanese/jp_c6.m4a",
+      "texts": [
+        "空"
+      ]
+    },
+    {
+      "id": "jp_c7",
+      "asset": "audio/curated/japanese/jp_c7.m4a",
+      "texts": [
+        "心"
+      ]
+    },
+    {
+      "id": "jp_c13",
+      "asset": "audio/curated/japanese/jp_c13.m4a",
+      "texts": [
+        "雨"
+      ]
+    },
+    {
+      "id": "jp_c44",
+      "asset": "audio/curated/japanese/jp_c44.m4a",
+      "texts": [
+        "ア"
+      ]
+    },
+    {
+      "id": "jp_c45",
+      "asset": "audio/curated/japanese/jp_c45.m4a",
+      "texts": [
+        "カ"
+      ]
+    },
+    {
+      "id": "jp_c46",
+      "asset": "audio/curated/japanese/jp_c46.m4a",
+      "texts": [
+        "サ"
+      ]
+    },
+    {
+      "id": "jp_c47",
+      "asset": "audio/curated/japanese/jp_c47.m4a",
+      "texts": [
+        "タ"
+      ]
+    },
+    {
+      "id": "jp_c48",
+      "asset": "audio/curated/japanese/jp_c48.m4a",
+      "texts": [
+        "ナ"
+      ]
+    },
+    {
+      "id": "jp_c49",
+      "asset": "audio/curated/japanese/jp_c49.m4a",
+      "texts": [
+        "ハ"
+      ]
+    },
+    {
+      "id": "jp_c50",
+      "asset": "audio/curated/japanese/jp_c50.m4a",
+      "texts": [
+        "マ"
+      ]
+    },
+    {
+      "id": "jp_c51",
+      "asset": "audio/curated/japanese/jp_c51.m4a",
+      "texts": [
+        "ヤ"
+      ]
+    },
+    {
+      "id": "jp_c52",
+      "asset": "audio/curated/japanese/jp_c52.m4a",
+      "texts": [
+        "ラ"
+      ]
+    },
+    {
+      "id": "jp_c53",
+      "asset": "audio/curated/japanese/jp_c53.m4a",
+      "texts": [
+        "ワ"
+      ]
+    },
+    {
+      "id": "jp_c54",
+      "asset": "audio/curated/japanese/jp_c54.m4a",
+      "texts": [
+        "シ"
+      ]
+    },
+    {
+      "id": "jp_c55",
+      "asset": "audio/curated/japanese/jp_c55.m4a",
+      "texts": [
+        "ツ"
+      ]
+    },
+    {
+      "id": "jp_c56",
+      "asset": "audio/curated/japanese/jp_c56.m4a",
+      "texts": [
+        "ン"
+      ]
+    },
+    {
+      "id": "jp_c57",
+      "asset": "audio/curated/japanese/jp_c57.m4a",
+      "texts": [
+        "ソ"
+      ]
+    },
+    {
+      "id": "jp_c58",
+      "asset": "audio/curated/japanese/jp_c58.m4a",
+      "texts": [
+        "月"
+      ]
+    },
+    {
+      "id": "jp_c59",
+      "asset": "audio/curated/japanese/jp_c59.m4a",
+      "texts": [
+        "火"
+      ]
+    },
+    {
+      "id": "jp_c60",
+      "asset": "audio/curated/japanese/jp_c60.m4a",
+      "texts": [
+        "木"
+      ]
+    },
+    {
+      "id": "jp_c61",
+      "asset": "audio/curated/japanese/jp_c61.m4a",
+      "texts": [
+        "金"
+      ]
+    },
+    {
+      "id": "jp_c62",
+      "asset": "audio/curated/japanese/jp_c62.m4a",
+      "texts": [
+        "土"
+      ]
+    },
+    {
+      "id": "jp_c63",
+      "asset": "audio/curated/japanese/jp_c63.m4a",
+      "texts": [
+        "川"
+      ]
+    },
+    {
+      "id": "jp_c64",
+      "asset": "audio/curated/japanese/jp_c64.m4a",
+      "texts": [
+        "口"
+      ]
+    },
+    {
+      "id": "jp_c65",
+      "asset": "audio/curated/japanese/jp_c65.m4a",
+      "texts": [
+        "目"
+      ]
+    },
+    {
+      "id": "jp_c66",
+      "asset": "audio/curated/japanese/jp_c66.m4a",
+      "texts": [
+        "手"
+      ]
+    },
+    {
+      "id": "jp_c67",
+      "asset": "audio/curated/japanese/jp_c67.m4a",
+      "texts": [
+        "大"
+      ]
+    },
+    {
+      "id": "jp_c68",
+      "asset": "audio/curated/japanese/jp_c68.m4a",
+      "texts": [
+        "小"
+      ]
+    },
+    {
+      "id": "jp_c69",
+      "asset": "audio/curated/japanese/jp_c69.m4a",
+      "texts": [
+        "上"
+      ]
+    },
+    {
+      "id": "jp_c70",
+      "asset": "audio/curated/japanese/jp_c70.m4a",
+      "texts": [
+        "下"
+      ]
+    },
+    {
+      "id": "jp_c71",
+      "asset": "audio/curated/japanese/jp_c71.m4a",
+      "texts": [
+        "中"
+      ]
+    },
+    {
+      "id": "jp_c8",
+      "asset": "audio/curated/japanese/jp_c8.m4a",
+      "texts": [
+        "夢"
+      ]
+    },
+    {
+      "id": "jp_c9",
+      "asset": "audio/curated/japanese/jp_c9.m4a",
+      "texts": [
+        "響"
+      ]
+    },
+    {
+      "id": "jp_c14",
+      "asset": "audio/curated/japanese/jp_c14.m4a",
+      "texts": [
+        "書"
+      ]
+    },
+    {
+      "id": "jp_c15",
+      "asset": "audio/curated/japanese/jp_c15.m4a",
+      "texts": [
+        "愛"
+      ]
+    },
+    {
+      "id": "jp_c72",
+      "asset": "audio/curated/japanese/jp_c72.m4a",
+      "texts": [
+        "海"
+      ]
+    },
+    {
+      "id": "jp_c73",
+      "asset": "audio/curated/japanese/jp_c73.m4a",
+      "texts": [
+        "春"
+      ]
+    },
+    {
+      "id": "jp_c74",
+      "asset": "audio/curated/japanese/jp_c74.m4a",
+      "texts": [
+        "夏"
+      ]
+    },
+    {
+      "id": "jp_c75",
+      "asset": "audio/curated/japanese/jp_c75.m4a",
+      "texts": [
+        "秋"
+      ]
+    },
+    {
+      "id": "jp_c76",
+      "asset": "audio/curated/japanese/jp_c76.m4a",
+      "texts": [
+        "冬"
+      ]
+    },
+    {
+      "id": "jp_c77",
+      "asset": "audio/curated/japanese/jp_c77.m4a",
+      "texts": [
+        "風"
+      ]
+    },
+    {
+      "id": "jp_c78",
+      "asset": "audio/curated/japanese/jp_c78.m4a",
+      "texts": [
+        "雪"
+      ]
+    },
+    {
+      "id": "jp_c79",
+      "asset": "audio/curated/japanese/jp_c79.m4a",
+      "texts": [
+        "雲"
+      ]
+    },
+    {
+      "id": "jp_c80",
+      "asset": "audio/curated/japanese/jp_c80.m4a",
+      "texts": [
+        "星"
+      ]
+    },
+    {
+      "id": "jp_c81",
+      "asset": "audio/curated/japanese/jp_c81.m4a",
+      "texts": [
+        "光"
+      ]
+    },
+    {
+      "id": "jp_c82",
+      "asset": "audio/curated/japanese/jp_c82.m4a",
+      "texts": [
+        "電"
+      ]
+    },
+    {
+      "id": "jp_c83",
+      "asset": "audio/curated/japanese/jp_c83.m4a",
+      "texts": [
+        "語"
+      ]
+    },
+    {
+      "id": "jp_c84",
+      "asset": "audio/curated/japanese/jp_c84.m4a",
+      "texts": [
+        "話"
+      ]
+    },
+    {
+      "id": "jp_c85",
+      "asset": "audio/curated/japanese/jp_c85.m4a",
+      "texts": [
+        "読"
+      ]
+    },
+    {
+      "id": "jp_c86",
+      "asset": "audio/curated/japanese/jp_c86.m4a",
+      "texts": [
+        "食"
+      ]
+    },
+    {
+      "id": "jp_c87",
+      "asset": "audio/curated/japanese/jp_c87.m4a",
+      "texts": [
+        "道"
+      ]
+    },
+    {
+      "id": "jp_c89",
+      "asset": "audio/curated/japanese/jp_c89.m4a",
+      "texts": [
+        "東"
+      ]
+    },
+    {
+      "id": "jp_c90",
+      "asset": "audio/curated/japanese/jp_c90.m4a",
+      "texts": [
+        "西"
+      ]
+    },
+    {
+      "id": "jp_c91",
+      "asset": "audio/curated/japanese/jp_c91.m4a",
+      "texts": [
+        "南"
+      ]
+    },
+    {
+      "id": "jp_c92",
+      "asset": "audio/curated/japanese/jp_c92.m4a",
+      "texts": [
+        "北"
+      ]
+    },
+    {
+      "id": "jp_c93",
+      "asset": "audio/curated/japanese/jp_c93.m4a",
+      "texts": [
+        "朝"
+      ]
+    },
+    {
+      "id": "jp_c94",
+      "asset": "audio/curated/japanese/jp_c94.m4a",
+      "texts": [
+        "夜"
+      ]
+    },
+    {
+      "id": "jp_c95",
+      "asset": "audio/curated/japanese/jp_c95.m4a",
+      "texts": [
+        "時"
+      ]
+    },
+    {
+      "id": "jp_c97",
+      "asset": "audio/curated/japanese/jp_c97.m4a",
+      "texts": [
+        "友"
+      ]
+    },
+    {
+      "id": "jp_c98",
+      "asset": "audio/curated/japanese/jp_c98.m4a",
+      "texts": [
+        "楽"
+      ]
+    },
+    {
+      "id": "jp_c99",
+      "asset": "audio/curated/japanese/jp_c99.m4a",
+      "texts": [
+        "歌"
+      ]
+    },
+    {
+      "id": "jp_c100",
+      "asset": "audio/curated/japanese/jp_c100.m4a",
+      "texts": [
+        "魚"
+      ]
+    },
+    {
+      "id": "jq_1",
+      "asset": "audio/curated/japanese/jq_1.m4a",
+      "texts": [
+        "わたし は (wa) がくせいです。(I am a student.)"
+      ]
+    },
+    {
+      "id": "jq_2",
+      "asset": "audio/curated/japanese/jq_2.m4a",
+      "texts": [
+        "パン を (o) たべます。(I eat bread.)"
+      ]
+    },
+    {
+      "id": "jq_3",
+      "asset": "audio/curated/japanese/jq_3.m4a",
+      "texts": [
+        "すみません 、すみません。"
+      ]
+    },
+    {
+      "id": "jq_4",
+      "asset": "audio/curated/japanese/jq_4.m4a",
+      "texts": [
+        "これは ペン です か (ka)。"
+      ]
+    },
+    {
+      "id": "jq_10",
+      "asset": "audio/curated/japanese/jq_10.m4a",
+      "texts": [
+        "がっこう に (ni) いきます。(I go to school.)"
+      ]
+    },
+    {
+      "id": "jq_11",
+      "asset": "audio/curated/japanese/jq_11.m4a",
+      "texts": [
+        "ねこ と (to) いぬが すきです。(I like cats and dogs.)"
+      ]
+    },
+    {
+      "id": "jq_12",
+      "asset": "audio/curated/japanese/jq_12.m4a",
+      "texts": [
+        "わたし の (no) ほん (my book)"
+      ]
+    },
+    {
+      "id": "jq_13",
+      "asset": "audio/curated/japanese/jq_13.m4a",
+      "texts": [
+        "わたし も (mo) がくせいです。(I am a student too.)"
+      ]
+    },
+    {
+      "id": "jq_14",
+      "asset": "audio/curated/japanese/jq_14.m4a",
+      "texts": [
+        "おさけは のみません。(I don't drink alcohol.)"
+      ]
+    },
+    {
+      "id": "jq_15",
+      "asset": "audio/curated/japanese/jq_15.m4a",
+      "texts": [
+        "これ は なんですか。(What is this?)"
+      ]
+    },
+    {
+      "id": "jq_16",
+      "asset": "audio/curated/japanese/jq_16.m4a",
+      "texts": [
+        "トイレは どこ ですか。(Where is the toilet?)"
+      ]
+    },
+    {
+      "id": "jq_17",
+      "asset": "audio/curated/japanese/jq_17.m4a",
+      "texts": [
+        "あの ひとは だれ ですか。(Who is that person?)"
+      ]
+    },
+    {
+      "id": "jq_18",
+      "asset": "audio/curated/japanese/jq_18.m4a",
+      "texts": [
+        "ふたり です。(Two people.)"
+      ]
+    },
+    {
+      "id": "jq_19",
+      "asset": "audio/curated/japanese/jq_19.m4a",
+      "texts": [
+        "しちじ に (ni) おきます。(I get up at 7.)"
+      ]
+    },
+    {
+      "id": "jq_20",
+      "asset": "audio/curated/japanese/jq_20.m4a",
+      "texts": [
+        "バス で (de) いきます。(I go by bus.)"
+      ]
+    },
+    {
+      "id": "jq_21",
+      "asset": "audio/curated/japanese/jq_21.m4a",
+      "texts": [
+        "この いえは おおきい です。(This house is big.)"
+      ]
+    },
+    {
+      "id": "jq_22",
+      "asset": "audio/curated/japanese/jq_22.m4a",
+      "texts": [
+        "この かばんは たかくない です。(This bag isn't expensive.)"
+      ]
+    },
+    {
+      "id": "jq_23",
+      "asset": "audio/curated/japanese/jq_23.m4a",
+      "texts": [
+        "いっしょに たべ ましょう。(Let's eat together.)"
+      ]
+    },
+    {
+      "id": "jq_24",
+      "asset": "audio/curated/japanese/jq_24.m4a",
+      "texts": [
+        "だれ が (ga) きましたか。(Who came?)"
+      ]
+    },
+    {
+      "id": "jq_25",
+      "asset": "audio/curated/japanese/jq_25.m4a",
+      "texts": [
+        "こうえんに ねこが います。(There's a cat in the park.)"
+      ]
+    },
+    {
+      "id": "jq_26",
+      "asset": "audio/curated/japanese/jq_26.m4a",
+      "texts": [
+        "つくえの うえに ほんが あります。(There's a book on the desk.)"
+      ]
+    },
+    {
+      "id": "jq_27",
+      "asset": "audio/curated/japanese/jq_27.m4a",
+      "texts": [
+        "とうきょう から きました。(I came from Tokyo.)"
+      ]
+    },
+    {
+      "id": "jq_28",
+      "asset": "audio/curated/japanese/jq_28.m4a",
+      "texts": [
+        "ごじ まで はたらきます。(I work until 5.)"
+      ]
+    },
+    {
+      "id": "jq_29",
+      "asset": "audio/curated/japanese/jq_29.m4a",
+      "texts": [
+        "すしが たべたい です。"
+      ]
+    },
+    {
+      "id": "jq_30",
+      "asset": "audio/curated/japanese/jq_30.m4a",
+      "texts": [
+        "これを みて ください。"
+      ]
+    },
+    {
+      "id": "jq_31",
+      "asset": "audio/curated/japanese/jq_31.m4a",
+      "texts": [
+        "きのう えいがを みました。(I saw a movie yesterday.)"
+      ]
+    },
+    {
+      "id": "jq_32",
+      "asset": "audio/curated/japanese/jq_32.m4a",
+      "texts": [
+        "きのうは あめ でした。(It was rainy yesterday.)"
+      ]
+    },
+    {
+      "id": "jq_33",
+      "asset": "audio/curated/japanese/jq_33.m4a",
+      "texts": [
+        "しずかな へや"
+      ]
+    },
+    {
+      "id": "jq_34",
+      "asset": "audio/curated/japanese/jq_34.m4a",
+      "texts": [
+        "きっぷを に まい ください。(Two tickets, please.)"
+      ]
+    },
+    {
+      "id": "jq_35",
+      "asset": "audio/curated/japanese/jq_35.m4a",
+      "texts": [
+        "あしたは ちょっと…。"
+      ]
+    },
+    {
+      "id": "jq_36",
+      "asset": "audio/curated/japanese/jq_36.m4a",
+      "texts": [
+        "いい てんきです ね (ne)。(Nice weather, isn't it?)"
+      ]
+    },
+    {
+      "id": "jq_37",
+      "asset": "audio/curated/japanese/jq_37.m4a",
+      "texts": [
+        "この りんごは いくら ですか。"
+      ]
+    },
+    {
+      "id": "jq_38",
+      "asset": "audio/curated/japanese/jq_38.m4a",
+      "texts": [
+        "スーパーで やさいを かいます。"
+      ]
+    },
+    {
+      "id": "jq_39",
+      "asset": "audio/curated/japanese/jq_39.m4a",
+      "texts": [
+        "はじめまして。たなかです。"
+      ]
+    },
+    {
+      "id": "jq_5",
+      "asset": "audio/curated/japanese/jq_5.m4a",
+      "texts": [
+        "カフェ で (de) コーヒーを のみます。"
+      ]
+    },
+    {
+      "id": "jq_6",
+      "asset": "audio/curated/japanese/jq_6.m4a",
+      "texts": [
+        "きのう すしを たべました。"
+      ]
+    },
+    {
+      "id": "jq_7",
+      "asset": "audio/curated/japanese/jq_7.m4a",
+      "texts": [
+        "あめだ から 、いえに います。"
+      ]
+    },
+    {
+      "id": "jq_40",
+      "asset": "audio/curated/japanese/jq_40.m4a",
+      "texts": [
+        "シャワーを あびて 、ねます。(I shower, then sleep.)"
+      ]
+    },
+    {
+      "id": "jq_41",
+      "asset": "audio/curated/japanese/jq_41.m4a",
+      "texts": [
+        "いま ほんを よんで います。"
+      ]
+    },
+    {
+      "id": "jq_42",
+      "asset": "audio/curated/japanese/jq_42.m4a",
+      "texts": [
+        "あした がっこうに いく。(casual)"
+      ]
+    },
+    {
+      "id": "jq_43",
+      "asset": "audio/curated/japanese/jq_43.m4a",
+      "texts": [
+        "もう たべた?(Did you eat already? casual)"
+      ]
+    },
+    {
+      "id": "jq_44",
+      "asset": "audio/curated/japanese/jq_44.m4a",
+      "texts": [
+        "ここで しゃしんを とって もいい ですか。"
+      ]
+    },
+    {
+      "id": "jq_45",
+      "asset": "audio/curated/japanese/jq_45.m4a",
+      "texts": [
+        "ここで たばこを すって はいけません。"
+      ]
+    },
+    {
+      "id": "jq_46",
+      "asset": "audio/curated/japanese/jq_46.m4a",
+      "texts": [
+        "しゅくだいを し なければなりません。"
+      ]
+    },
+    {
+      "id": "jq_47",
+      "asset": "audio/curated/japanese/jq_47.m4a",
+      "texts": [
+        "ふじさんに のぼった こと が あります。"
+      ]
+    },
+    {
+      "id": "jq_48",
+      "asset": "audio/curated/japanese/jq_48.m4a",
+      "texts": [
+        "とうきょうは おおさか より おおきいです。"
+      ]
+    },
+    {
+      "id": "jq_49",
+      "asset": "audio/curated/japanese/jq_49.m4a",
+      "texts": [
+        "たかい けど 、おいしいです。(It's pricey, but tasty.)"
+      ]
+    },
+    {
+      "id": "jq_50",
+      "asset": "audio/curated/japanese/jq_50.m4a",
+      "texts": [
+        "あたまが いたい ので 、やすみます。"
+      ]
+    },
+    {
+      "id": "jq_51",
+      "asset": "audio/curated/japanese/jq_51.m4a",
+      "texts": [
+        "おんがくを きき ながら べんきょうします。"
+      ]
+    },
+    {
+      "id": "jq_52",
+      "asset": "audio/curated/japanese/jq_52.m4a",
+      "texts": [
+        "ほんを よんだり、かいものを したり します。"
+      ]
+    },
+    {
+      "id": "jq_53",
+      "asset": "audio/curated/japanese/jq_53.m4a",
+      "texts": [
+        "えきに つい たら 、でんわして ください。"
+      ]
+    },
+    {
+      "id": "jq_54",
+      "asset": "audio/curated/japanese/jq_54.m4a",
+      "texts": [
+        "らいねん にほんに いく つもり です。"
+      ]
+    },
+    {
+      "id": "jq_55",
+      "asset": "audio/curated/japanese/jq_55.m4a",
+      "texts": [
+        "にほんごが すこし はなせます。"
+      ]
+    },
+    {
+      "id": "jq_56",
+      "asset": "audio/curated/japanese/jq_56.m4a",
+      "texts": [
+        "ともだちが プレゼントを くれました。"
+      ]
+    },
+    {
+      "id": "jq_57",
+      "asset": "audio/curated/japanese/jq_57.m4a",
+      "texts": [
+        "せんせいに ほんを もらいました。"
+      ]
+    },
+    {
+      "id": "jq_58",
+      "asset": "audio/curated/japanese/jq_58.m4a",
+      "texts": [
+        "この ケーキは おいし そう です。"
+      ]
+    },
+    {
+      "id": "jq_59",
+      "asset": "audio/curated/japanese/jq_59.m4a",
+      "texts": [
+        "あしたは はれる と おもいます。"
+      ]
+    },
+    {
+      "id": "jq_60",
+      "asset": "audio/curated/japanese/jq_60.m4a",
+      "texts": [
+        "もう ひるごはんを たべました。"
+      ]
+    },
+    {
+      "id": "jq_61",
+      "asset": "audio/curated/japanese/jq_61.m4a",
+      "texts": [
+        "まだ たべて いません。"
+      ]
+    },
+    {
+      "id": "jq_62",
+      "asset": "audio/curated/japanese/jq_62.m4a",
+      "texts": [
+        "この りょうりを たべて みます。"
+      ]
+    },
+    {
+      "id": "jq_63",
+      "asset": "audio/curated/japanese/jq_63.m4a",
+      "texts": [
+        "パーティーの まえに ビールを かって おきます。"
+      ]
+    },
+    {
+      "id": "jq_64",
+      "asset": "audio/curated/japanese/jq_64.m4a",
+      "texts": [
+        "さいふを わすれて しまいました。"
+      ]
+    },
+    {
+      "id": "jq_65",
+      "asset": "audio/curated/japanese/jq_65.m4a",
+      "texts": [
+        "ねる まえに 、はを みがきます。"
+      ]
+    },
+    {
+      "id": "jq_66",
+      "asset": "audio/curated/japanese/jq_66.m4a",
+      "texts": [
+        "しごとが おわった あとで 、のみに いきます。"
+      ]
+    },
+    {
+      "id": "jq_67",
+      "asset": "audio/curated/japanese/jq_67.m4a",
+      "texts": [
+        "さむく なりました。"
+      ]
+    },
+    {
+      "id": "jq_68",
+      "asset": "audio/curated/japanese/jq_68.m4a",
+      "texts": [
+        "パンを かい に いきました。"
+      ]
+    },
+    {
+      "id": "jq_69",
+      "asset": "audio/curated/japanese/jq_69.m4a",
+      "texts": [
+        "お なまえは?"
+      ]
+    },
+    {
+      "id": "jq_8",
+      "asset": "audio/curated/japanese/jq_8.m4a",
+      "texts": [
+        "あした うかがいます / まいります。"
+      ]
+    },
+    {
+      "id": "jq_9",
+      "asset": "audio/curated/japanese/jq_9.m4a",
+      "texts": [
+        "ひま なら 、ぜひ あそびに きてください。"
+      ]
+    },
+    {
+      "id": "jq_70",
+      "asset": "audio/curated/japanese/jq_70.m4a",
+      "texts": [
+        "せんせいが そう おっしゃいました。"
+      ]
+    },
+    {
+      "id": "jq_71",
+      "asset": "audio/curated/japanese/jq_71.m4a",
+      "texts": [
+        "たなかと もうします。"
+      ]
+    },
+    {
+      "id": "jq_72",
+      "asset": "audio/curated/japanese/jq_72.m4a",
+      "texts": [
+        "なにを めしあがります か。(What will you have?)"
+      ]
+    },
+    {
+      "id": "jq_73",
+      "asset": "audio/curated/japanese/jq_73.m4a",
+      "texts": [
+        "おしゃしんを はいけんしました。"
+      ]
+    },
+    {
+      "id": "jq_74",
+      "asset": "audio/curated/japanese/jq_74.m4a",
+      "texts": [
+        "じょうしに しかられました。"
+      ]
+    },
+    {
+      "id": "jq_75",
+      "asset": "audio/curated/japanese/jq_75.m4a",
+      "texts": [
+        "せんせいは がくせいに ほんを よませました。"
+      ]
+    },
+    {
+      "id": "jq_76",
+      "asset": "audio/curated/japanese/jq_76.m4a",
+      "texts": [
+        "べんきょうした のに 、しけんに おちました。"
+      ]
+    },
+    {
+      "id": "jq_77",
+      "asset": "audio/curated/japanese/jq_77.m4a",
+      "texts": [
+        "れんしゅうすれば する ほど 、じょうずに なります。"
+      ]
+    },
+    {
+      "id": "jq_78",
+      "asset": "audio/curated/japanese/jq_78.m4a",
+      "texts": [
+        "かれは もう ついた はず です。"
+      ]
+    },
+    {
+      "id": "jq_79",
+      "asset": "audio/curated/japanese/jq_79.m4a",
+      "texts": [
+        "いちにちじゅう あるいた。つかれる わけ だ。"
+      ]
+    },
+    {
+      "id": "jq_80",
+      "asset": "audio/curated/japanese/jq_80.m4a",
+      "texts": [
+        "きらいな わけ では ありません。"
+      ]
+    },
+    {
+      "id": "jq_81",
+      "asset": "audio/curated/japanese/jq_81.m4a",
+      "texts": [
+        "にほんで はたらく ために 、にほんごを べんきょうしています。"
+      ]
+    },
+    {
+      "id": "jq_82",
+      "asset": "audio/curated/japanese/jq_82.m4a",
+      "texts": [
+        "にほんごが はなせる ように 、まいにち れんしゅうします。"
+      ]
+    },
+    {
+      "id": "jq_83",
+      "asset": "audio/curated/japanese/jq_83.m4a",
+      "texts": [
+        "いま しょくじを して いる ところ です。"
+      ]
+    },
+    {
+      "id": "jq_84",
+      "asset": "audio/curated/japanese/jq_84.m4a",
+      "texts": [
+        "あした ゆきが ふる そう です。"
+      ]
+    },
+    {
+      "id": "jq_85",
+      "asset": "audio/curated/japanese/jq_85.m4a",
+      "texts": [
+        "はやく いけば 、まにあいます。"
+      ]
+    },
+    {
+      "id": "jq_86",
+      "asset": "audio/curated/japanese/jq_86.m4a",
+      "texts": [
+        "らいげつ ひっこそう と おもっています。"
+      ]
+    },
+    {
+      "id": "jq_87",
+      "asset": "audio/curated/japanese/jq_87.m4a",
+      "texts": [
+        "あめが ふる かどうか にかかわらず 、しあいは あります。"
+      ]
+    },
+    {
+      "id": "jq_88",
+      "asset": "audio/curated/japanese/jq_88.m4a",
+      "texts": [
+        "わたし にとって 、かぞくが いちばん たいせつです。"
+      ]
+    },
+    {
+      "id": "jq_89",
+      "asset": "audio/curated/japanese/jq_89.m4a",
+      "texts": [
+        "にほんの れきし について しらべています。"
+      ]
+    },
+    {
+      "id": "jq_90",
+      "asset": "audio/curated/japanese/jq_90.m4a",
+      "texts": [
+        "いえを でた とたん 、あめが ふりだしました。"
+      ]
+    },
+    {
+      "id": "jq_91",
+      "asset": "audio/curated/japanese/jq_91.m4a",
+      "texts": [
+        "わかい うちに 、いろいろな くにへ いきたいです。"
+      ]
+    },
+    {
+      "id": "jq_92",
+      "asset": "audio/curated/japanese/jq_92.m4a",
+      "texts": [
+        "かなしくて なかず には いられなかった。"
+      ]
+    },
+    {
+      "id": "jq_93",
+      "asset": "audio/curated/japanese/jq_93.m4a",
+      "texts": [
+        "コーヒーの かわりに 、おちゃを ください。"
+      ]
+    },
+    {
+      "id": "jq_94",
+      "asset": "audio/curated/japanese/jq_94.m4a",
+      "texts": [
+        "はやく ねた ほう が いいですよ。"
+      ]
+    },
+    {
+      "id": "jq_95",
+      "asset": "audio/curated/japanese/jq_95.m4a",
+      "texts": [
+        "かった ものの 、まだ いちども つかっていない。"
+      ]
+    },
+    {
+      "id": "jq_96",
+      "asset": "audio/curated/japanese/jq_96.m4a",
+      "texts": [
+        "やくそくした からには 、まもらなければならない。"
+      ]
+    },
+    {
+      "id": "jq_97",
+      "asset": "audio/curated/japanese/jq_97.m4a",
+      "texts": [
+        "しりょうを お おくり します。"
+      ]
+    },
+    {
+      "id": "jq_98",
+      "asset": "audio/curated/japanese/jq_98.m4a",
+      "texts": [
+        "しょうしょう お まち ください。"
+      ]
+    },
+    {
+      "id": "jq_99",
+      "asset": "audio/curated/japanese/jq_99.m4a",
+      "texts": [
+        "さる も きから おちる。"
+      ]
+    },
+    {
+      "id": "jq_100",
+      "asset": "audio/curated/japanese/jq_100.m4a",
+      "texts": [
+        "一期一会 の であいを たいせつに。"
       ]
     }
   ],
@@ -112,6 +2186,209 @@
       ]
     },
     {
+      "id": "sv_7",
+      "asset": "audio/curated/spanish/sv_7.m4a",
+      "texts": [
+        "Hola, me llamo Ana"
+      ]
+    },
+    {
+      "id": "sv_8",
+      "asset": "audio/curated/spanish/sv_8.m4a",
+      "texts": [
+        "Mucho gusto"
+      ]
+    },
+    {
+      "id": "sv_9",
+      "asset": "audio/curated/spanish/sv_9.m4a",
+      "texts": [
+        "Buenas tardes"
+      ]
+    },
+    {
+      "id": "sv_10",
+      "asset": "audio/curated/spanish/sv_10.m4a",
+      "texts": [
+        "Buenas noches"
+      ]
+    },
+    {
+      "id": "sv_11",
+      "asset": "audio/curated/spanish/sv_11.m4a",
+      "texts": [
+        "¿Cómo te llamas?"
+      ]
+    },
+    {
+      "id": "sv_12",
+      "asset": "audio/curated/spanish/sv_12.m4a",
+      "texts": [
+        "Estoy bien, gracias"
+      ]
+    },
+    {
+      "id": "sv_13",
+      "asset": "audio/curated/spanish/sv_13.m4a",
+      "texts": [
+        "¿De dónde eres?"
+      ]
+    },
+    {
+      "id": "sv_14",
+      "asset": "audio/curated/spanish/sv_14.m4a",
+      "texts": [
+        "Soy de Canadá"
+      ]
+    },
+    {
+      "id": "sv_15",
+      "asset": "audio/curated/spanish/sv_15.m4a",
+      "texts": [
+        "No entiendo"
+      ]
+    },
+    {
+      "id": "sv_16",
+      "asset": "audio/curated/spanish/sv_16.m4a",
+      "texts": [
+        "¿Puede repetir, por favor?"
+      ]
+    },
+    {
+      "id": "sv_18",
+      "asset": "audio/curated/spanish/sv_18.m4a",
+      "texts": [
+        "Hasta mañana"
+      ]
+    },
+    {
+      "id": "sv_19",
+      "asset": "audio/curated/spanish/sv_19.m4a",
+      "texts": [
+        "¿Cuánto cuesta?"
+      ]
+    },
+    {
+      "id": "sv_20",
+      "asset": "audio/curated/spanish/sv_20.m4a",
+      "texts": [
+        "Quiero un café, por favor"
+      ]
+    },
+    {
+      "id": "sv_21",
+      "asset": "audio/curated/spanish/sv_21.m4a",
+      "texts": [
+        "La cuenta, por favor"
+      ]
+    },
+    {
+      "id": "sv_22",
+      "asset": "audio/curated/spanish/sv_22.m4a",
+      "texts": [
+        "¿Dónde está el baño?"
+      ]
+    },
+    {
+      "id": "sv_23",
+      "asset": "audio/curated/spanish/sv_23.m4a",
+      "texts": [
+        "Tengo hambre"
+      ]
+    },
+    {
+      "id": "sv_24",
+      "asset": "audio/curated/spanish/sv_24.m4a",
+      "texts": [
+        "Tengo sed"
+      ]
+    },
+    {
+      "id": "sv_25",
+      "asset": "audio/curated/spanish/sv_25.m4a",
+      "texts": [
+        "Me gusta mucho"
+      ]
+    },
+    {
+      "id": "sv_26",
+      "asset": "audio/curated/spanish/sv_26.m4a",
+      "texts": [
+        "¿Qué hora es?"
+      ]
+    },
+    {
+      "id": "sv_27",
+      "asset": "audio/curated/spanish/sv_27.m4a",
+      "texts": [
+        "Hoy hace calor"
+      ]
+    },
+    {
+      "id": "sv_28",
+      "asset": "audio/curated/spanish/sv_28.m4a",
+      "texts": [
+        "Perdón, lo siento"
+      ]
+    },
+    {
+      "id": "sv_29",
+      "asset": "audio/curated/spanish/sv_29.m4a",
+      "texts": [
+        "Con permiso"
+      ]
+    },
+    {
+      "id": "sv_31",
+      "asset": "audio/curated/spanish/sv_31.m4a",
+      "texts": [
+        "Yo hablo un poco de español"
+      ]
+    },
+    {
+      "id": "sv_32",
+      "asset": "audio/curated/spanish/sv_32.m4a",
+      "texts": [
+        "¿Hablas inglés?"
+      ]
+    },
+    {
+      "id": "sv_33",
+      "asset": "audio/curated/spanish/sv_33.m4a",
+      "texts": [
+        "Tengo veinte años"
+      ]
+    },
+    {
+      "id": "sv_34",
+      "asset": "audio/curated/spanish/sv_34.m4a",
+      "texts": [
+        "Mi casa es tu casa"
+      ]
+    },
+    {
+      "id": "sv_35",
+      "asset": "audio/curated/spanish/sv_35.m4a",
+      "texts": [
+        "¡Qué rico!"
+      ]
+    },
+    {
+      "id": "sv_36",
+      "asset": "audio/curated/spanish/sv_36.m4a",
+      "texts": [
+        "Necesito ayuda"
+      ]
+    },
+    {
+      "id": "sv_37",
+      "asset": "audio/curated/spanish/sv_37.m4a",
+      "texts": [
+        "Vamos a la playa"
+      ]
+    },
+    {
       "id": "sv_4",
       "asset": "audio/curated/spanish/sv_4.m4a",
       "texts": [
@@ -126,10 +2403,1781 @@
       ]
     },
     {
+      "id": "sv_38",
+      "asset": "audio/curated/spanish/sv_38.m4a",
+      "texts": [
+        "¿A qué hora sale el autobús?"
+      ]
+    },
+    {
+      "id": "sv_39",
+      "asset": "audio/curated/spanish/sv_39.m4a",
+      "texts": [
+        "Tengo una reserva a nombre de Smith"
+      ]
+    },
+    {
+      "id": "sv_40",
+      "asset": "audio/curated/spanish/sv_40.m4a",
+      "texts": [
+        "¿Me puede recomendar un restaurante?"
+      ]
+    },
+    {
+      "id": "sv_41",
+      "asset": "audio/curated/spanish/sv_41.m4a",
+      "texts": [
+        "¿Se puede pagar con tarjeta?"
+      ]
+    },
+    {
+      "id": "sv_42",
+      "asset": "audio/curated/spanish/sv_42.m4a",
+      "texts": [
+        "Me duele la cabeza"
+      ]
+    },
+    {
+      "id": "sv_43",
+      "asset": "audio/curated/spanish/sv_43.m4a",
+      "texts": [
+        "Estoy buscando la farmacia"
+      ]
+    },
+    {
+      "id": "sv_44",
+      "asset": "audio/curated/spanish/sv_44.m4a",
+      "texts": [
+        "Siga recto y gire a la derecha"
+      ]
+    },
+    {
+      "id": "sv_45",
+      "asset": "audio/curated/spanish/sv_45.m4a",
+      "texts": [
+        "¿Está lejos de aquí?"
+      ]
+    },
+    {
+      "id": "sv_46",
+      "asset": "audio/curated/spanish/sv_46.m4a",
+      "texts": [
+        "Ayer fui al mercado"
+      ]
+    },
+    {
+      "id": "sv_47",
+      "asset": "audio/curated/spanish/sv_47.m4a",
+      "texts": [
+        "Los fines de semana juego al fútbol"
+      ]
+    },
+    {
+      "id": "sv_48",
+      "asset": "audio/curated/spanish/sv_48.m4a",
+      "texts": [
+        "¿Qué tiempo hace hoy?"
+      ]
+    },
+    {
+      "id": "sv_49",
+      "asset": "audio/curated/spanish/sv_49.m4a",
+      "texts": [
+        "Va a llover esta tarde"
+      ]
+    },
+    {
+      "id": "sv_50",
+      "asset": "audio/curated/spanish/sv_50.m4a",
+      "texts": [
+        "Hace mucho tiempo que no te veo"
+      ]
+    },
+    {
+      "id": "sv_51",
+      "asset": "audio/curated/spanish/sv_51.m4a",
+      "texts": [
+        "¿Puedes hablar más despacio?"
+      ]
+    },
+    {
+      "id": "sv_52",
+      "asset": "audio/curated/spanish/sv_52.m4a",
+      "texts": [
+        "Quiero cambiar dinero"
+      ]
+    },
+    {
+      "id": "sv_53",
+      "asset": "audio/curated/spanish/sv_53.m4a",
+      "texts": [
+        "La habitación no tiene agua caliente"
+      ]
+    },
+    {
+      "id": "sv_54",
+      "asset": "audio/curated/spanish/sv_54.m4a",
+      "texts": [
+        "Me encanta la comida mexicana"
+      ]
+    },
+    {
+      "id": "sv_55",
+      "asset": "audio/curated/spanish/sv_55.m4a",
+      "texts": [
+        "Trabajo en una oficina"
+      ]
+    },
+    {
+      "id": "sv_56",
+      "asset": "audio/curated/spanish/sv_56.m4a",
+      "texts": [
+        "¿Te gustaría ir al cine?"
+      ]
+    },
+    {
+      "id": "sv_57",
+      "asset": "audio/curated/spanish/sv_57.m4a",
+      "texts": [
+        "Lo siento, ya tengo planes"
+      ]
+    },
+    {
+      "id": "sv_58",
+      "asset": "audio/curated/spanish/sv_58.m4a",
+      "texts": [
+        "He perdido mi pasaporte"
+      ]
+    },
+    {
+      "id": "sv_59",
+      "asset": "audio/curated/spanish/sv_59.m4a",
+      "texts": [
+        "¿Cuánto tiempo se tarda en llegar?"
+      ]
+    },
+    {
+      "id": "sv_60",
+      "asset": "audio/curated/spanish/sv_60.m4a",
+      "texts": [
+        "Prefiero el té al café"
+      ]
+    },
+    {
+      "id": "sv_61",
+      "asset": "audio/curated/spanish/sv_61.m4a",
+      "texts": [
+        "Estoy aprendiendo a cocinar"
+      ]
+    },
+    {
+      "id": "sv_62",
+      "asset": "audio/curated/spanish/sv_62.m4a",
+      "texts": [
+        "Mi hermano vive en Barcelona"
+      ]
+    },
+    {
+      "id": "sv_63",
+      "asset": "audio/curated/spanish/sv_63.m4a",
+      "texts": [
+        "¿Hay algún cajero por aquí?"
+      ]
+    },
+    {
+      "id": "sv_64",
+      "asset": "audio/curated/spanish/sv_64.m4a",
+      "texts": [
+        "Necesito un taxi para el aeropuerto"
+      ]
+    },
+    {
+      "id": "sv_65",
+      "asset": "audio/curated/spanish/sv_65.m4a",
+      "texts": [
+        "La película empieza a las ocho"
+      ]
+    },
+    {
+      "id": "sv_66",
+      "asset": "audio/curated/spanish/sv_66.m4a",
+      "texts": [
+        "¿Me trae otra servilleta, por favor?"
+      ]
+    },
+    {
+      "id": "sv_67",
+      "asset": "audio/curated/spanish/sv_67.m4a",
+      "texts": [
+        "El tren llega con retraso"
+      ]
+    },
+    {
+      "id": "sv_68",
+      "asset": "audio/curated/spanish/sv_68.m4a",
+      "texts": [
+        "Fue un placer conocerte"
+      ]
+    },
+    {
       "id": "sv_6",
       "asset": "audio/curated/spanish/sv_6.m4a",
       "texts": [
         "El perro corre rápido por el parque"
+      ]
+    },
+    {
+      "id": "sv_69",
+      "asset": "audio/curated/spanish/sv_69.m4a",
+      "texts": [
+        "Erre con erre, cigarro; erre con erre, barril"
+      ]
+    },
+    {
+      "id": "sv_70",
+      "asset": "audio/curated/spanish/sv_70.m4a",
+      "texts": [
+        "Si tuviera más tiempo, viajaría por el mundo"
+      ]
+    },
+    {
+      "id": "sv_71",
+      "asset": "audio/curated/spanish/sv_71.m4a",
+      "texts": [
+        "Ojalá que haga buen tiempo mañana"
+      ]
+    },
+    {
+      "id": "sv_72",
+      "asset": "audio/curated/spanish/sv_72.m4a",
+      "texts": [
+        "Me alegro de que hayas venido"
+      ]
+    },
+    {
+      "id": "sv_73",
+      "asset": "audio/curated/spanish/sv_73.m4a",
+      "texts": [
+        "No creo que sea una buena idea"
+      ]
+    },
+    {
+      "id": "sv_74",
+      "asset": "audio/curated/spanish/sv_74.m4a",
+      "texts": [
+        "Cuando llegues, llámame"
+      ]
+    },
+    {
+      "id": "sv_75",
+      "asset": "audio/curated/spanish/sv_75.m4a",
+      "texts": [
+        "Habría venido si me hubieras avisado"
+      ]
+    },
+    {
+      "id": "sv_76",
+      "asset": "audio/curated/spanish/sv_76.m4a",
+      "texts": [
+        "Llevo tres años estudiando español"
+      ]
+    },
+    {
+      "id": "sv_77",
+      "asset": "audio/curated/spanish/sv_77.m4a",
+      "texts": [
+        "Tres tristes tigres tragaban trigo en un trigal"
+      ]
+    },
+    {
+      "id": "sv_78",
+      "asset": "audio/curated/spanish/sv_78.m4a",
+      "texts": [
+        "Les agradecería que me respondieran pronto"
+      ]
+    },
+    {
+      "id": "sv_79",
+      "asset": "audio/curated/spanish/sv_79.m4a",
+      "texts": [
+        "A pesar de la lluvia, salimos a caminar"
+      ]
+    },
+    {
+      "id": "sv_80",
+      "asset": "audio/curated/spanish/sv_80.m4a",
+      "texts": [
+        "Más vale tarde que nunca"
+      ]
+    },
+    {
+      "id": "sv_81",
+      "asset": "audio/curated/spanish/sv_81.m4a",
+      "texts": [
+        "No hay mal que por bien no venga"
+      ]
+    },
+    {
+      "id": "sv_82",
+      "asset": "audio/curated/spanish/sv_82.m4a",
+      "texts": [
+        "El que madruga, Dios lo ayuda"
+      ]
+    },
+    {
+      "id": "sv_83",
+      "asset": "audio/curated/spanish/sv_83.m4a",
+      "texts": [
+        "Se me olvidaron las llaves en casa"
+      ]
+    },
+    {
+      "id": "sv_84",
+      "asset": "audio/curated/spanish/sv_84.m4a",
+      "texts": [
+        "Es imprescindible que lleguemos a tiempo"
+      ]
+    },
+    {
+      "id": "sv_85",
+      "asset": "audio/curated/spanish/sv_85.m4a",
+      "texts": [
+        "Me hubiera gustado conocer a tus padres"
+      ]
+    },
+    {
+      "id": "sv_86",
+      "asset": "audio/curated/spanish/sv_86.m4a",
+      "texts": [
+        "Estoy de acuerdo contigo hasta cierto punto"
+      ]
+    },
+    {
+      "id": "sv_87",
+      "asset": "audio/curated/spanish/sv_87.m4a",
+      "texts": [
+        "Por mucho que lo intente, no me sale"
+      ]
+    },
+    {
+      "id": "sv_88",
+      "asset": "audio/curated/spanish/sv_88.m4a",
+      "texts": [
+        "Quedamos en vernos a las nueve"
+      ]
+    },
+    {
+      "id": "sv_89",
+      "asset": "audio/curated/spanish/sv_89.m4a",
+      "texts": [
+        "La reunión se ha aplazado hasta el lunes"
+      ]
+    },
+    {
+      "id": "sv_90",
+      "asset": "audio/curated/spanish/sv_90.m4a",
+      "texts": [
+        "Echo de menos a mi familia"
+      ]
+    },
+    {
+      "id": "sv_91",
+      "asset": "audio/curated/spanish/sv_91.m4a",
+      "texts": [
+        "Dicho y hecho"
+      ]
+    },
+    {
+      "id": "sv_92",
+      "asset": "audio/curated/spanish/sv_92.m4a",
+      "texts": [
+        "Me di cuenta demasiado tarde"
+      ]
+    },
+    {
+      "id": "sv_93",
+      "asset": "audio/curated/spanish/sv_93.m4a",
+      "texts": [
+        "El ferrocarril recorre la sierra"
+      ]
+    },
+    {
+      "id": "sv_94",
+      "asset": "audio/curated/spanish/sv_94.m4a",
+      "texts": [
+        "Te lo digo para que lo sepas"
+      ]
+    },
+    {
+      "id": "sv_95",
+      "asset": "audio/curated/spanish/sv_95.m4a",
+      "texts": [
+        "Hay que tomárselo con calma"
+      ]
+    },
+    {
+      "id": "sv_96",
+      "asset": "audio/curated/spanish/sv_96.m4a",
+      "texts": [
+        "No te preocupes, todo saldrá bien"
+      ]
+    },
+    {
+      "id": "sv_97",
+      "asset": "audio/curated/spanish/sv_97.m4a",
+      "texts": [
+        "Cada loco con su tema"
+      ]
+    },
+    {
+      "id": "sv_98",
+      "asset": "audio/curated/spanish/sv_98.m4a",
+      "texts": [
+        "Me cuesta trabajo levantarme temprano"
+      ]
+    },
+    {
+      "id": "sv_99",
+      "asset": "audio/curated/spanish/sv_99.m4a",
+      "texts": [
+        "En boca cerrada no entran moscas"
+      ]
+    },
+    {
+      "id": "sv_100",
+      "asset": "audio/curated/spanish/sv_100.m4a",
+      "texts": [
+        "Quien mucho abarca, poco aprieta"
+      ]
+    },
+    {
+      "id": "es_c1",
+      "asset": "audio/curated/spanish/es_c1.m4a",
+      "texts": [
+        "eñe"
+      ]
+    },
+    {
+      "id": "es_c2",
+      "asset": "audio/curated/spanish/es_c2.m4a",
+      "texts": [
+        "interrogación"
+      ]
+    },
+    {
+      "id": "es_c3",
+      "asset": "audio/curated/spanish/es_c3.m4a",
+      "texts": [
+        "a con tilde"
+      ]
+    },
+    {
+      "id": "es_c7",
+      "asset": "audio/curated/spanish/es_c7.m4a",
+      "texts": [
+        "u con diéresis"
+      ]
+    },
+    {
+      "id": "es_c12",
+      "asset": "audio/curated/spanish/es_c12.m4a",
+      "texts": [
+        "e con tilde"
+      ]
+    },
+    {
+      "id": "es_c13",
+      "asset": "audio/curated/spanish/es_c13.m4a",
+      "texts": [
+        "i con tilde"
+      ]
+    },
+    {
+      "id": "es_c14",
+      "asset": "audio/curated/spanish/es_c14.m4a",
+      "texts": [
+        "o con tilde"
+      ]
+    },
+    {
+      "id": "es_c15",
+      "asset": "audio/curated/spanish/es_c15.m4a",
+      "texts": [
+        "u con tilde"
+      ]
+    },
+    {
+      "id": "es_c16",
+      "asset": "audio/curated/spanish/es_c16.m4a",
+      "texts": [
+        "eñe mayúscula"
+      ]
+    },
+    {
+      "id": "es_c17",
+      "asset": "audio/curated/spanish/es_c17.m4a",
+      "texts": [
+        "exclamación"
+      ]
+    },
+    {
+      "id": "es_c18",
+      "asset": "audio/curated/spanish/es_c18.m4a",
+      "texts": [
+        "a mayúscula con tilde"
+      ]
+    },
+    {
+      "id": "es_c19",
+      "asset": "audio/curated/spanish/es_c19.m4a",
+      "texts": [
+        "e mayúscula con tilde"
+      ]
+    },
+    {
+      "id": "es_c20",
+      "asset": "audio/curated/spanish/es_c20.m4a",
+      "texts": [
+        "o mayúscula con tilde"
+      ]
+    },
+    {
+      "id": "es_c21",
+      "asset": "audio/curated/spanish/es_c21.m4a",
+      "texts": [
+        "u mayúscula con tilde"
+      ]
+    },
+    {
+      "id": "es_c22",
+      "asset": "audio/curated/spanish/es_c22.m4a",
+      "texts": [
+        "Llave"
+      ]
+    },
+    {
+      "id": "es_c23",
+      "asset": "audio/curated/spanish/es_c23.m4a",
+      "texts": [
+        "Carro"
+      ]
+    },
+    {
+      "id": "es_c24",
+      "asset": "audio/curated/spanish/es_c24.m4a",
+      "texts": [
+        "Chico"
+      ]
+    },
+    {
+      "id": "es_c26",
+      "asset": "audio/curated/spanish/es_c26.m4a",
+      "texts": [
+        "Más"
+      ]
+    },
+    {
+      "id": "es_c27",
+      "asset": "audio/curated/spanish/es_c27.m4a",
+      "texts": [
+        "Tú"
+      ]
+    },
+    {
+      "id": "es_c28",
+      "asset": "audio/curated/spanish/es_c28.m4a",
+      "texts": [
+        "Él"
+      ]
+    },
+    {
+      "id": "es_c29",
+      "asset": "audio/curated/spanish/es_c29.m4a",
+      "texts": [
+        "Té"
+      ]
+    },
+    {
+      "id": "es_c30",
+      "asset": "audio/curated/spanish/es_c30.m4a",
+      "texts": [
+        "Mamá"
+      ]
+    },
+    {
+      "id": "es_c31",
+      "asset": "audio/curated/spanish/es_c31.m4a",
+      "texts": [
+        "Papá"
+      ]
+    },
+    {
+      "id": "es_c32",
+      "asset": "audio/curated/spanish/es_c32.m4a",
+      "texts": [
+        "Niño"
+      ]
+    },
+    {
+      "id": "es_c33",
+      "asset": "audio/curated/spanish/es_c33.m4a",
+      "texts": [
+        "Niña"
+      ]
+    },
+    {
+      "id": "es_c34",
+      "asset": "audio/curated/spanish/es_c34.m4a",
+      "texts": [
+        "Año"
+      ]
+    },
+    {
+      "id": "es_c35",
+      "asset": "audio/curated/spanish/es_c35.m4a",
+      "texts": [
+        "Sol"
+      ]
+    },
+    {
+      "id": "es_c36",
+      "asset": "audio/curated/spanish/es_c36.m4a",
+      "texts": [
+        "Mar"
+      ]
+    },
+    {
+      "id": "es_c37",
+      "asset": "audio/curated/spanish/es_c37.m4a",
+      "texts": [
+        "Café"
+      ]
+    },
+    {
+      "id": "es_c38",
+      "asset": "audio/curated/spanish/es_c38.m4a",
+      "texts": [
+        "Adiós"
+      ]
+    },
+    {
+      "id": "es_c40",
+      "asset": "audio/curated/spanish/es_c40.m4a",
+      "texts": [
+        "Gato"
+      ]
+    },
+    {
+      "id": "es_c100",
+      "asset": "audio/curated/spanish/es_c100.m4a",
+      "texts": [
+        "Uña"
+      ]
+    },
+    {
+      "id": "es_c8",
+      "asset": "audio/curated/spanish/es_c8.m4a",
+      "texts": [
+        "Canción"
+      ]
+    },
+    {
+      "id": "es_c9",
+      "asset": "audio/curated/spanish/es_c9.m4a",
+      "texts": [
+        "Pingüino"
+      ]
+    },
+    {
+      "id": "es_c41",
+      "asset": "audio/curated/spanish/es_c41.m4a",
+      "texts": [
+        "Español"
+      ]
+    },
+    {
+      "id": "es_c42",
+      "asset": "audio/curated/spanish/es_c42.m4a",
+      "texts": [
+        "Árbol"
+      ]
+    },
+    {
+      "id": "es_c43",
+      "asset": "audio/curated/spanish/es_c43.m4a",
+      "texts": [
+        "Lápiz"
+      ]
+    },
+    {
+      "id": "es_c44",
+      "asset": "audio/curated/spanish/es_c44.m4a",
+      "texts": [
+        "Teléfono"
+      ]
+    },
+    {
+      "id": "es_c45",
+      "asset": "audio/curated/spanish/es_c45.m4a",
+      "texts": [
+        "Música"
+      ]
+    },
+    {
+      "id": "es_c46",
+      "asset": "audio/curated/spanish/es_c46.m4a",
+      "texts": [
+        "Película"
+      ]
+    },
+    {
+      "id": "es_c47",
+      "asset": "audio/curated/spanish/es_c47.m4a",
+      "texts": [
+        "Montaña"
+      ]
+    },
+    {
+      "id": "es_c49",
+      "asset": "audio/curated/spanish/es_c49.m4a",
+      "texts": [
+        "Señor"
+      ]
+    },
+    {
+      "id": "es_c50",
+      "asset": "audio/curated/spanish/es_c50.m4a",
+      "texts": [
+        "Cigüeña"
+      ]
+    },
+    {
+      "id": "es_c51",
+      "asset": "audio/curated/spanish/es_c51.m4a",
+      "texts": [
+        "Vergüenza"
+      ]
+    },
+    {
+      "id": "es_c54",
+      "asset": "audio/curated/spanish/es_c54.m4a",
+      "texts": [
+        "¿Dónde?"
+      ]
+    },
+    {
+      "id": "es_c56",
+      "asset": "audio/curated/spanish/es_c56.m4a",
+      "texts": [
+        "Avión"
+      ]
+    },
+    {
+      "id": "es_c57",
+      "asset": "audio/curated/spanish/es_c57.m4a",
+      "texts": [
+        "Ratón"
+      ]
+    },
+    {
+      "id": "es_c58",
+      "asset": "audio/curated/spanish/es_c58.m4a",
+      "texts": [
+        "Limón"
+      ]
+    },
+    {
+      "id": "es_c59",
+      "asset": "audio/curated/spanish/es_c59.m4a",
+      "texts": [
+        "Sábado"
+      ]
+    },
+    {
+      "id": "es_c60",
+      "asset": "audio/curated/spanish/es_c60.m4a",
+      "texts": [
+        "Miércoles"
+      ]
+    },
+    {
+      "id": "es_c61",
+      "asset": "audio/curated/spanish/es_c61.m4a",
+      "texts": [
+        "Fácil"
+      ]
+    },
+    {
+      "id": "es_c62",
+      "asset": "audio/curated/spanish/es_c62.m4a",
+      "texts": [
+        "Difícil"
+      ]
+    },
+    {
+      "id": "es_c63",
+      "asset": "audio/curated/spanish/es_c63.m4a",
+      "texts": [
+        "Rápido"
+      ]
+    },
+    {
+      "id": "es_c64",
+      "asset": "audio/curated/spanish/es_c64.m4a",
+      "texts": [
+        "Último"
+      ]
+    },
+    {
+      "id": "es_c65",
+      "asset": "audio/curated/spanish/es_c65.m4a",
+      "texts": [
+        "Lección"
+      ]
+    },
+    {
+      "id": "es_c66",
+      "asset": "audio/curated/spanish/es_c66.m4a",
+      "texts": [
+        "Camión"
+      ]
+    },
+    {
+      "id": "es_c67",
+      "asset": "audio/curated/spanish/es_c67.m4a",
+      "texts": [
+        "Japón"
+      ]
+    },
+    {
+      "id": "es_c68",
+      "asset": "audio/curated/spanish/es_c68.m4a",
+      "texts": [
+        "Inglés"
+      ]
+    },
+    {
+      "id": "es_c69",
+      "asset": "audio/curated/spanish/es_c69.m4a",
+      "texts": [
+        "Francés"
+      ]
+    },
+    {
+      "id": "es_c6",
+      "asset": "audio/curated/spanish/es_c6.m4a",
+      "texts": [
+        "Corazón"
+      ]
+    },
+    {
+      "id": "es_c10",
+      "asset": "audio/curated/spanish/es_c10.m4a",
+      "texts": [
+        "Murciélago"
+      ]
+    },
+    {
+      "id": "es_c11",
+      "asset": "audio/curated/spanish/es_c11.m4a",
+      "texts": [
+        "Añoranza"
+      ]
+    },
+    {
+      "id": "es_c70",
+      "asset": "audio/curated/spanish/es_c70.m4a",
+      "texts": [
+        "Esdrújula"
+      ]
+    },
+    {
+      "id": "es_c71",
+      "asset": "audio/curated/spanish/es_c71.m4a",
+      "texts": [
+        "Paralelepípedo"
+      ]
+    },
+    {
+      "id": "es_c72",
+      "asset": "audio/curated/spanish/es_c72.m4a",
+      "texts": [
+        "Antigüedad"
+      ]
+    },
+    {
+      "id": "es_c73",
+      "asset": "audio/curated/spanish/es_c73.m4a",
+      "texts": [
+        "Bilingüe"
+      ]
+    },
+    {
+      "id": "es_c74",
+      "asset": "audio/curated/spanish/es_c74.m4a",
+      "texts": [
+        "Lingüística"
+      ]
+    },
+    {
+      "id": "es_c75",
+      "asset": "audio/curated/spanish/es_c75.m4a",
+      "texts": [
+        "Compañía"
+      ]
+    },
+    {
+      "id": "es_c76",
+      "asset": "audio/curated/spanish/es_c76.m4a",
+      "texts": [
+        "Champiñón"
+      ]
+    },
+    {
+      "id": "es_c77",
+      "asset": "audio/curated/spanish/es_c77.m4a",
+      "texts": [
+        "Cumpleaños"
+      ]
+    },
+    {
+      "id": "es_c78",
+      "asset": "audio/curated/spanish/es_c78.m4a",
+      "texts": [
+        "Pañuelo"
+      ]
+    },
+    {
+      "id": "es_c79",
+      "asset": "audio/curated/spanish/es_c79.m4a",
+      "texts": [
+        "Otoño"
+      ]
+    },
+    {
+      "id": "es_c80",
+      "asset": "audio/curated/spanish/es_c80.m4a",
+      "texts": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "id": "es_c81",
+      "asset": "audio/curated/spanish/es_c81.m4a",
+      "texts": [
+        "Vehículo"
+      ]
+    },
+    {
+      "id": "es_c82",
+      "asset": "audio/curated/spanish/es_c82.m4a",
+      "texts": [
+        "Ortografía"
+      ]
+    },
+    {
+      "id": "es_c83",
+      "asset": "audio/curated/spanish/es_c83.m4a",
+      "texts": [
+        "Hipopótamo"
+      ]
+    },
+    {
+      "id": "es_c84",
+      "asset": "audio/curated/spanish/es_c84.m4a",
+      "texts": [
+        "Exámenes"
+      ]
+    },
+    {
+      "id": "es_c85",
+      "asset": "audio/curated/spanish/es_c85.m4a",
+      "texts": [
+        "Fotografía"
+      ]
+    },
+    {
+      "id": "es_c86",
+      "asset": "audio/curated/spanish/es_c86.m4a",
+      "texts": [
+        "Electrónica"
+      ]
+    },
+    {
+      "id": "es_c87",
+      "asset": "audio/curated/spanish/es_c87.m4a",
+      "texts": [
+        "Políglota"
+      ]
+    },
+    {
+      "id": "es_c88",
+      "asset": "audio/curated/spanish/es_c88.m4a",
+      "texts": [
+        "Sinfonía"
+      ]
+    },
+    {
+      "id": "es_c89",
+      "asset": "audio/curated/spanish/es_c89.m4a",
+      "texts": [
+        "Melancolía"
+      ]
+    },
+    {
+      "id": "es_c90",
+      "asset": "audio/curated/spanish/es_c90.m4a",
+      "texts": [
+        "Pájaro"
+      ]
+    },
+    {
+      "id": "es_c91",
+      "asset": "audio/curated/spanish/es_c91.m4a",
+      "texts": [
+        "Espíritu"
+      ]
+    },
+    {
+      "id": "es_c92",
+      "asset": "audio/curated/spanish/es_c92.m4a",
+      "texts": [
+        "Atlántico"
+      ]
+    },
+    {
+      "id": "es_c93",
+      "asset": "audio/curated/spanish/es_c93.m4a",
+      "texts": [
+        "Océano"
+      ]
+    },
+    {
+      "id": "es_c94",
+      "asset": "audio/curated/spanish/es_c94.m4a",
+      "texts": [
+        "Brújula"
+      ]
+    },
+    {
+      "id": "es_c95",
+      "asset": "audio/curated/spanish/es_c95.m4a",
+      "texts": [
+        "Relámpago"
+      ]
+    },
+    {
+      "id": "es_c97",
+      "asset": "audio/curated/spanish/es_c97.m4a",
+      "texts": [
+        "¡Buen provecho!"
+      ]
+    },
+    {
+      "id": "es_c98",
+      "asset": "audio/curated/spanish/es_c98.m4a",
+      "texts": [
+        "Águila"
+      ]
+    },
+    {
+      "id": "es_c99",
+      "asset": "audio/curated/spanish/es_c99.m4a",
+      "texts": [
+        "Ñandú"
+      ]
+    },
+    {
+      "id": "sq_1",
+      "asset": "audio/curated/spanish/sq_1.m4a",
+      "texts": [
+        "Yo estoy en Madrid hoy."
+      ]
+    },
+    {
+      "id": "sq_2",
+      "asset": "audio/curated/spanish/sq_2.m4a",
+      "texts": [
+        "El agua está fría."
+      ]
+    },
+    {
+      "id": "sq_3",
+      "asset": "audio/curated/spanish/sq_3.m4a",
+      "texts": [
+        "Me gusta la música."
+      ]
+    },
+    {
+      "id": "sq_9",
+      "asset": "audio/curated/spanish/sq_9.m4a",
+      "texts": [
+        "Ella es mexicana."
+      ]
+    },
+    {
+      "id": "sq_10",
+      "asset": "audio/curated/spanish/sq_10.m4a",
+      "texts": [
+        "Vivo en una casa grande."
+      ]
+    },
+    {
+      "id": "sq_11",
+      "asset": "audio/curated/spanish/sq_11.m4a",
+      "texts": [
+        "Los libros son nuevos."
+      ]
+    },
+    {
+      "id": "sq_12",
+      "asset": "audio/curated/spanish/sq_12.m4a",
+      "texts": [
+        "Nosotros hablamos español."
+      ]
+    },
+    {
+      "id": "sq_13",
+      "asset": "audio/curated/spanish/sq_13.m4a",
+      "texts": [
+        "¿Tú comes carne?"
+      ]
+    },
+    {
+      "id": "sq_14",
+      "asset": "audio/curated/spanish/sq_14.m4a",
+      "texts": [
+        "Ellos viven en Madrid."
+      ]
+    },
+    {
+      "id": "sq_15",
+      "asset": "audio/curated/spanish/sq_15.m4a",
+      "texts": [
+        "Hay tres gatos en el jardín."
+      ]
+    },
+    {
+      "id": "sq_16",
+      "asset": "audio/curated/spanish/sq_16.m4a",
+      "texts": [
+        "La casa es bonita."
+      ]
+    },
+    {
+      "id": "sq_17",
+      "asset": "audio/curated/spanish/sq_17.m4a",
+      "texts": [
+        "¿Cuándo es tu cumpleaños?"
+      ]
+    },
+    {
+      "id": "sq_18",
+      "asset": "audio/curated/spanish/sq_18.m4a",
+      "texts": [
+        "¿Quién es ella?"
+      ]
+    },
+    {
+      "id": "sq_19",
+      "asset": "audio/curated/spanish/sq_19.m4a",
+      "texts": [
+        "Voy al supermercado."
+      ]
+    },
+    {
+      "id": "sq_20",
+      "asset": "audio/curated/spanish/sq_20.m4a",
+      "texts": [
+        "Voy a comer."
+      ]
+    },
+    {
+      "id": "sq_21",
+      "asset": "audio/curated/spanish/sq_21.m4a",
+      "texts": [
+        "Mi hermana se llama Lucía."
+      ]
+    },
+    {
+      "id": "sq_22",
+      "asset": "audio/curated/spanish/sq_22.m4a",
+      "texts": [
+        "Nuestra casa es pequeña."
+      ]
+    },
+    {
+      "id": "sq_23",
+      "asset": "audio/curated/spanish/sq_23.m4a",
+      "texts": [
+        "Me gustan los perros."
+      ]
+    },
+    {
+      "id": "sq_24",
+      "asset": "audio/curated/spanish/sq_24.m4a",
+      "texts": [
+        "Ella tiene dos hermanos."
+      ]
+    },
+    {
+      "id": "sq_25",
+      "asset": "audio/curated/spanish/sq_25.m4a",
+      "texts": [
+        "Tengo frío."
+      ]
+    },
+    {
+      "id": "sq_26",
+      "asset": "audio/curated/spanish/sq_26.m4a",
+      "texts": [
+        "Hoy estoy muy cansado."
+      ]
+    },
+    {
+      "id": "sq_27",
+      "asset": "audio/curated/spanish/sq_27.m4a",
+      "texts": [
+        "Soy de Argentina."
+      ]
+    },
+    {
+      "id": "sq_28",
+      "asset": "audio/curated/spanish/sq_28.m4a",
+      "texts": [
+        "Vamos al cine."
+      ]
+    },
+    {
+      "id": "sq_29",
+      "asset": "audio/curated/spanish/sq_29.m4a",
+      "texts": [
+        "La puerta del coche."
+      ]
+    },
+    {
+      "id": "sq_30",
+      "asset": "audio/curated/spanish/sq_30.m4a",
+      "texts": [
+        "Este libro es interesante."
+      ]
+    },
+    {
+      "id": "sq_31",
+      "asset": "audio/curated/spanish/sq_31.m4a",
+      "texts": [
+        "Quiero un vaso de agua."
+      ]
+    },
+    {
+      "id": "sq_32",
+      "asset": "audio/curated/spanish/sq_32.m4a",
+      "texts": [
+        "¿Puedes ayudarme?"
+      ]
+    },
+    {
+      "id": "sq_33",
+      "asset": "audio/curated/spanish/sq_33.m4a",
+      "texts": [
+        "Me levanto a las siete."
+      ]
+    },
+    {
+      "id": "sq_34",
+      "asset": "audio/curated/spanish/sq_34.m4a",
+      "texts": [
+        "Es la una."
+      ]
+    },
+    {
+      "id": "sq_35",
+      "asset": "audio/curated/spanish/sq_35.m4a",
+      "texts": [
+        "Son las tres."
+      ]
+    },
+    {
+      "id": "sq_36",
+      "asset": "audio/curated/spanish/sq_36.m4a",
+      "texts": [
+        "Estoy muy contento."
+      ]
+    },
+    {
+      "id": "sq_37",
+      "asset": "audio/curated/spanish/sq_37.m4a",
+      "texts": [
+        "Yo no hablo francés."
+      ]
+    },
+    {
+      "id": "sq_38",
+      "asset": "audio/curated/spanish/sq_38.m4a",
+      "texts": [
+        "Hay que llegar temprano."
+      ]
+    },
+    {
+      "id": "sq_5",
+      "asset": "audio/curated/spanish/sq_5.m4a",
+      "texts": [
+        "El proyecto es para el viernes."
+      ]
+    },
+    {
+      "id": "sq_6",
+      "asset": "audio/curated/spanish/sq_6.m4a",
+      "texts": [
+        "Ayer fui al museo."
+      ]
+    },
+    {
+      "id": "sq_39",
+      "asset": "audio/curated/spanish/sq_39.m4a",
+      "texts": [
+        "Cuando era niño, iba al parque todos los días."
+      ]
+    },
+    {
+      "id": "sq_40",
+      "asset": "audio/curated/spanish/sq_40.m4a",
+      "texts": [
+        "Ayer hice la tarea."
+      ]
+    },
+    {
+      "id": "sq_41",
+      "asset": "audio/curated/spanish/sq_41.m4a",
+      "texts": [
+        "Ellos tuvieron un accidente."
+      ]
+    },
+    {
+      "id": "sq_42",
+      "asset": "audio/curated/spanish/sq_42.m4a",
+      "texts": [
+        "Ya he comido."
+      ]
+    },
+    {
+      "id": "sq_43",
+      "asset": "audio/curated/spanish/sq_43.m4a",
+      "texts": [
+        "He escrito una carta."
+      ]
+    },
+    {
+      "id": "sq_44",
+      "asset": "audio/curated/spanish/sq_44.m4a",
+      "texts": [
+        "¿Has visto la película?"
+      ]
+    },
+    {
+      "id": "sq_45",
+      "asset": "audio/curated/spanish/sq_45.m4a",
+      "texts": [
+        "Estoy leyendo un libro."
+      ]
+    },
+    {
+      "id": "sq_46",
+      "asset": "audio/curated/spanish/sq_46.m4a",
+      "texts": [
+        "¿La carta? Ya la escribí."
+      ]
+    },
+    {
+      "id": "sq_47",
+      "asset": "audio/curated/spanish/sq_47.m4a",
+      "texts": [
+        "Le di un regalo."
+      ]
+    },
+    {
+      "id": "sq_48",
+      "asset": "audio/curated/spanish/sq_48.m4a",
+      "texts": [
+        "Se lo di."
+      ]
+    },
+    {
+      "id": "sq_49",
+      "asset": "audio/curated/spanish/sq_49.m4a",
+      "texts": [
+        "Gracias por tu ayuda."
+      ]
+    },
+    {
+      "id": "sq_50",
+      "asset": "audio/curated/spanish/sq_50.m4a",
+      "texts": [
+        "Estudio para ser médico."
+      ]
+    },
+    {
+      "id": "sq_51",
+      "asset": "audio/curated/spanish/sq_51.m4a",
+      "texts": [
+        "Caminamos por el parque."
+      ]
+    },
+    {
+      "id": "sq_52",
+      "asset": "audio/curated/spanish/sq_52.m4a",
+      "texts": [
+        "Este coche es más caro que el otro."
+      ]
+    },
+    {
+      "id": "sq_53",
+      "asset": "audio/curated/spanish/sq_53.m4a",
+      "texts": [
+        "Juan es tan alto como su padre."
+      ]
+    },
+    {
+      "id": "sq_54",
+      "asset": "audio/curated/spanish/sq_54.m4a",
+      "texts": [
+        "Es el mejor restaurante de la ciudad."
+      ]
+    },
+    {
+      "id": "sq_55",
+      "asset": "audio/curated/spanish/sq_55.m4a",
+      "texts": [
+        "Mañana iremos a la playa."
+      ]
+    },
+    {
+      "id": "sq_56",
+      "asset": "audio/curated/spanish/sq_56.m4a",
+      "texts": [
+        "Me gustaría viajar a Perú."
+      ]
+    },
+    {
+      "id": "sq_57",
+      "asset": "audio/curated/spanish/sq_57.m4a",
+      "texts": [
+        "¡Habla más despacio, por favor!"
+      ]
+    },
+    {
+      "id": "sq_58",
+      "asset": "audio/curated/spanish/sq_58.m4a",
+      "texts": [
+        "Ten cuidado."
+      ]
+    },
+    {
+      "id": "sq_59",
+      "asset": "audio/curated/spanish/sq_59.m4a",
+      "texts": [
+        "No hables tan rápido."
+      ]
+    },
+    {
+      "id": "sq_60",
+      "asset": "audio/curated/spanish/sq_60.m4a",
+      "texts": [
+        "Conozco a María desde hace años."
+      ]
+    },
+    {
+      "id": "sq_61",
+      "asset": "audio/curated/spanish/sq_61.m4a",
+      "texts": [
+        "¿Sabes nadar?"
+      ]
+    },
+    {
+      "id": "sq_62",
+      "asset": "audio/curated/spanish/sq_62.m4a",
+      "texts": [
+        "Hace dos años que vivo aquí."
+      ]
+    },
+    {
+      "id": "sq_63",
+      "asset": "audio/curated/spanish/sq_63.m4a",
+      "texts": [
+        "El libro que leí era bueno."
+      ]
+    },
+    {
+      "id": "sq_64",
+      "asset": "audio/curated/spanish/sq_64.m4a",
+      "texts": [
+        "Ellos se duchan por la mañana."
+      ]
+    },
+    {
+      "id": "sq_65",
+      "asset": "audio/curated/spanish/sq_65.m4a",
+      "texts": [
+        "Acabo de llegar."
+      ]
+    },
+    {
+      "id": "sq_66",
+      "asset": "audio/curated/spanish/sq_66.m4a",
+      "texts": [
+        "Volví a llamar."
+      ]
+    },
+    {
+      "id": "sq_67",
+      "asset": "audio/curated/spanish/sq_67.m4a",
+      "texts": [
+        "Suelo tomar café por la mañana."
+      ]
+    },
+    {
+      "id": "sq_68",
+      "asset": "audio/curated/spanish/sq_68.m4a",
+      "texts": [
+        "Compré un libro en la librería."
+      ]
+    },
+    {
+      "id": "sq_69",
+      "asset": "audio/curated/spanish/sq_69.m4a",
+      "texts": [
+        "Estoy constipado."
+      ]
+    },
+    {
+      "id": "sq_7",
+      "asset": "audio/curated/spanish/sq_7.m4a",
+      "texts": [
+        "Espero que tengas un buen viaje."
+      ]
+    },
+    {
+      "id": "sq_8",
+      "asset": "audio/curated/spanish/sq_8.m4a",
+      "texts": [
+        "Ella está embarazada."
+      ]
+    },
+    {
+      "id": "sq_70",
+      "asset": "audio/curated/spanish/sq_70.m4a",
+      "texts": [
+        "Quiero que tú vengas conmigo."
+      ]
+    },
+    {
+      "id": "sq_71",
+      "asset": "audio/curated/spanish/sq_71.m4a",
+      "texts": [
+        "Es importante que bebas agua."
+      ]
+    },
+    {
+      "id": "sq_72",
+      "asset": "audio/curated/spanish/sq_72.m4a",
+      "texts": [
+        "Creo que tienes razón."
+      ]
+    },
+    {
+      "id": "sq_73",
+      "asset": "audio/curated/spanish/sq_73.m4a",
+      "texts": [
+        "No creo que sea verdad."
+      ]
+    },
+    {
+      "id": "sq_74",
+      "asset": "audio/curated/spanish/sq_74.m4a",
+      "texts": [
+        "Cuando llegue a casa mañana, te llamo."
+      ]
+    },
+    {
+      "id": "sq_75",
+      "asset": "audio/curated/spanish/sq_75.m4a",
+      "texts": [
+        "Si tuviera dinero, compraría una casa."
+      ]
+    },
+    {
+      "id": "sq_76",
+      "asset": "audio/curated/spanish/sq_76.m4a",
+      "texts": [
+        "Si tuviera tiempo, leería más."
+      ]
+    },
+    {
+      "id": "sq_77",
+      "asset": "audio/curated/spanish/sq_77.m4a",
+      "texts": [
+        "Si lo hubiera sabido, te lo habría dicho."
+      ]
+    },
+    {
+      "id": "sq_78",
+      "asset": "audio/curated/spanish/sq_78.m4a",
+      "texts": [
+        "Si me hubieras invitado, habría ido a la fiesta."
+      ]
+    },
+    {
+      "id": "sq_79",
+      "asset": "audio/curated/spanish/sq_79.m4a",
+      "texts": [
+        "Te lo explico para que lo entiendas."
+      ]
+    },
+    {
+      "id": "sq_80",
+      "asset": "audio/curated/spanish/sq_80.m4a",
+      "texts": [
+        "Aunque llueva mañana, iremos a la playa."
+      ]
+    },
+    {
+      "id": "sq_81",
+      "asset": "audio/curated/spanish/sq_81.m4a",
+      "texts": [
+        "Busco un piso que tenga terraza."
+      ]
+    },
+    {
+      "id": "sq_82",
+      "asset": "audio/curated/spanish/sq_82.m4a",
+      "texts": [
+        "Ojalá haga buen tiempo."
+      ]
+    },
+    {
+      "id": "sq_83",
+      "asset": "audio/curated/spanish/sq_83.m4a",
+      "texts": [
+        "Aquí se habla español."
+      ]
+    },
+    {
+      "id": "sq_84",
+      "asset": "audio/curated/spanish/sq_84.m4a",
+      "texts": [
+        "Se me cayó el vaso."
+      ]
+    },
+    {
+      "id": "sq_85",
+      "asset": "audio/curated/spanish/sq_85.m4a",
+      "texts": [
+        "No es rojo, sino azul."
+      ]
+    },
+    {
+      "id": "sq_86",
+      "asset": "audio/curated/spanish/sq_86.m4a",
+      "texts": [
+        "No entiendo lo que dices."
+      ]
+    },
+    {
+      "id": "sq_87",
+      "asset": "audio/curated/spanish/sq_87.m4a",
+      "texts": [
+        "La mujer cuyos hijos estudian aquí es médica."
+      ]
+    },
+    {
+      "id": "sq_88",
+      "asset": "audio/curated/spanish/sq_88.m4a",
+      "texts": [
+        "Llevo dos horas esperando."
+      ]
+    },
+    {
+      "id": "sq_89",
+      "asset": "audio/curated/spanish/sq_89.m4a",
+      "texts": [
+        "Sigue nadando a pesar del frío."
+      ]
+    },
+    {
+      "id": "sq_90",
+      "asset": "audio/curated/spanish/sq_90.m4a",
+      "texts": [
+        "Dijo que vendría."
+      ]
+    },
+    {
+      "id": "sq_91",
+      "asset": "audio/curated/spanish/sq_91.m4a",
+      "texts": [
+        "Ayer había muchas personas en la plaza."
+      ]
+    },
+    {
+      "id": "sq_92",
+      "asset": "audio/curated/spanish/sq_92.m4a",
+      "texts": [
+        "Se nos olvidaron las llaves."
+      ]
+    },
+    {
+      "id": "sq_93",
+      "asset": "audio/curated/spanish/sq_93.m4a",
+      "texts": [
+        "La obra fue un gran éxito."
+      ]
+    },
+    {
+      "id": "sq_94",
+      "asset": "audio/curated/spanish/sq_94.m4a",
+      "texts": [
+        "Vamos a realizar un proyecto."
+      ]
+    },
+    {
+      "id": "sq_95",
+      "asset": "audio/curated/spanish/sq_95.m4a",
+      "texts": [
+        "Juan siempre está en las nubes."
+      ]
+    },
+    {
+      "id": "sq_96",
+      "asset": "audio/curated/spanish/sq_96.m4a",
+      "texts": [
+        "¡Me estás tomando el pelo!"
+      ]
+    },
+    {
+      "id": "sq_97",
+      "asset": "audio/curated/spanish/sq_97.m4a",
+      "texts": [
+        "Pienso en ti."
+      ]
+    },
+    {
+      "id": "sq_98",
+      "asset": "audio/curated/spanish/sq_98.m4a",
+      "texts": [
+        "Para mí, es la mejor opción."
+      ]
+    },
+    {
+      "id": "sq_99",
+      "asset": "audio/curated/spanish/sq_99.m4a",
+      "texts": [
+        "¿Qué hora es? Serán las tres."
+      ]
+    },
+    {
+      "id": "sq_100",
+      "asset": "audio/curated/spanish/sq_100.m4a",
+      "texts": [
+        "Sal antes de que empiece a llover."
       ]
     }
   ],
@@ -179,6 +4227,216 @@
       ]
     },
     {
+      "id": "fv_7",
+      "asset": "audio/curated/french/fv_7.m4a",
+      "texts": [
+        "Bonsoir"
+      ]
+    },
+    {
+      "id": "fv_8",
+      "asset": "audio/curated/french/fv_8.m4a",
+      "texts": [
+        "Salut, ça va ?"
+      ]
+    },
+    {
+      "id": "fv_9",
+      "asset": "audio/curated/french/fv_9.m4a",
+      "texts": [
+        "Ça va bien, merci"
+      ]
+    },
+    {
+      "id": "fv_10",
+      "asset": "audio/curated/french/fv_10.m4a",
+      "texts": [
+        "Je m'appelle Marie"
+      ]
+    },
+    {
+      "id": "fv_11",
+      "asset": "audio/curated/french/fv_11.m4a",
+      "texts": [
+        "Comment vous appelez-vous ?"
+      ]
+    },
+    {
+      "id": "fv_12",
+      "asset": "audio/curated/french/fv_12.m4a",
+      "texts": [
+        "Enchanté"
+      ]
+    },
+    {
+      "id": "fv_13",
+      "asset": "audio/curated/french/fv_13.m4a",
+      "texts": [
+        "Au revoir, à bientôt"
+      ]
+    },
+    {
+      "id": "fv_15",
+      "asset": "audio/curated/french/fv_15.m4a",
+      "texts": [
+        "De rien"
+      ]
+    },
+    {
+      "id": "fv_16",
+      "asset": "audio/curated/french/fv_16.m4a",
+      "texts": [
+        "Je ne sais pas"
+      ]
+    },
+    {
+      "id": "fv_17",
+      "asset": "audio/curated/french/fv_17.m4a",
+      "texts": [
+        "Parlez-vous anglais ?"
+      ]
+    },
+    {
+      "id": "fv_18",
+      "asset": "audio/curated/french/fv_18.m4a",
+      "texts": [
+        "Je parle un peu français"
+      ]
+    },
+    {
+      "id": "fv_19",
+      "asset": "audio/curated/french/fv_19.m4a",
+      "texts": [
+        "Combien ça coûte ?"
+      ]
+    },
+    {
+      "id": "fv_20",
+      "asset": "audio/curated/french/fv_20.m4a",
+      "texts": [
+        "Où sont les toilettes ?"
+      ]
+    },
+    {
+      "id": "fv_21",
+      "asset": "audio/curated/french/fv_21.m4a",
+      "texts": [
+        "J'ai faim"
+      ]
+    },
+    {
+      "id": "fv_22",
+      "asset": "audio/curated/french/fv_22.m4a",
+      "texts": [
+        "J'ai soif"
+      ]
+    },
+    {
+      "id": "fv_23",
+      "asset": "audio/curated/french/fv_23.m4a",
+      "texts": [
+        "C'est délicieux !"
+      ]
+    },
+    {
+      "id": "fv_24",
+      "asset": "audio/curated/french/fv_24.m4a",
+      "texts": [
+        "Un croissant, s'il vous plaît"
+      ]
+    },
+    {
+      "id": "fv_25",
+      "asset": "audio/curated/french/fv_25.m4a",
+      "texts": [
+        "Quelle heure est-il ?"
+      ]
+    },
+    {
+      "id": "fv_26",
+      "asset": "audio/curated/french/fv_26.m4a",
+      "texts": [
+        "Il fait beau aujourd'hui"
+      ]
+    },
+    {
+      "id": "fv_27",
+      "asset": "audio/curated/french/fv_27.m4a",
+      "texts": [
+        "Je suis étudiant"
+      ]
+    },
+    {
+      "id": "fv_28",
+      "asset": "audio/curated/french/fv_28.m4a",
+      "texts": [
+        "J'habite à Paris"
+      ]
+    },
+    {
+      "id": "fv_29",
+      "asset": "audio/curated/french/fv_29.m4a",
+      "texts": [
+        "Pardon, je suis désolé"
+      ]
+    },
+    {
+      "id": "fv_30",
+      "asset": "audio/curated/french/fv_30.m4a",
+      "texts": [
+        "Pouvez-vous répéter ?"
+      ]
+    },
+    {
+      "id": "fv_31",
+      "asset": "audio/curated/french/fv_31.m4a",
+      "texts": [
+        "Je comprends"
+      ]
+    },
+    {
+      "id": "fv_32",
+      "asset": "audio/curated/french/fv_32.m4a",
+      "texts": [
+        "Bonne nuit"
+      ]
+    },
+    {
+      "id": "fv_33",
+      "asset": "audio/curated/french/fv_33.m4a",
+      "texts": [
+        "À demain"
+      ]
+    },
+    {
+      "id": "fv_34",
+      "asset": "audio/curated/french/fv_34.m4a",
+      "texts": [
+        "J'aime la musique"
+      ]
+    },
+    {
+      "id": "fv_35",
+      "asset": "audio/curated/french/fv_35.m4a",
+      "texts": [
+        "Une baguette, s'il vous plaît"
+      ]
+    },
+    {
+      "id": "fv_36",
+      "asset": "audio/curated/french/fv_36.m4a",
+      "texts": [
+        "Bon appétit !"
+      ]
+    },
+    {
+      "id": "fv_37",
+      "asset": "audio/curated/french/fv_37.m4a",
+      "texts": [
+        "Oui, bien sûr"
+      ]
+    },
+    {
       "id": "fv_4",
       "asset": "audio/curated/french/fv_4.m4a",
       "texts": [
@@ -193,10 +4451,1795 @@
       ]
     },
     {
+      "id": "fv_38",
+      "asset": "audio/curated/french/fv_38.m4a",
+      "texts": [
+        "J'ai réservé une table pour deux"
+      ]
+    },
+    {
+      "id": "fv_39",
+      "asset": "audio/curated/french/fv_39.m4a",
+      "texts": [
+        "Qu'est-ce que vous me conseillez ?"
+      ]
+    },
+    {
+      "id": "fv_40",
+      "asset": "audio/curated/french/fv_40.m4a",
+      "texts": [
+        "Je peux payer par carte ?"
+      ]
+    },
+    {
+      "id": "fv_41",
+      "asset": "audio/curated/french/fv_41.m4a",
+      "texts": [
+        "À quelle heure part le train ?"
+      ]
+    },
+    {
+      "id": "fv_42",
+      "asset": "audio/curated/french/fv_42.m4a",
+      "texts": [
+        "Un aller-retour pour Lyon"
+      ]
+    },
+    {
+      "id": "fv_43",
+      "asset": "audio/curated/french/fv_43.m4a",
+      "texts": [
+        "Je cherche la pharmacie"
+      ]
+    },
+    {
+      "id": "fv_44",
+      "asset": "audio/curated/french/fv_44.m4a",
+      "texts": [
+        "Tournez à gauche au feu rouge"
+      ]
+    },
+    {
+      "id": "fv_45",
+      "asset": "audio/curated/french/fv_45.m4a",
+      "texts": [
+        "C'est loin d'ici ?"
+      ]
+    },
+    {
+      "id": "fv_46",
+      "asset": "audio/curated/french/fv_46.m4a",
+      "texts": [
+        "J'ai mal à la tête"
+      ]
+    },
+    {
+      "id": "fv_47",
+      "asset": "audio/curated/french/fv_47.m4a",
+      "texts": [
+        "Hier, je suis allé au marché"
+      ]
+    },
+    {
+      "id": "fv_48",
+      "asset": "audio/curated/french/fv_48.m4a",
+      "texts": [
+        "Le week-end, je fais du vélo"
+      ]
+    },
+    {
+      "id": "fv_49",
+      "asset": "audio/curated/french/fv_49.m4a",
+      "texts": [
+        "Il va pleuvoir cet après-midi"
+      ]
+    },
+    {
+      "id": "fv_50",
+      "asset": "audio/curated/french/fv_50.m4a",
+      "texts": [
+        "Ça fait longtemps qu'on ne s'est pas vus"
+      ]
+    },
+    {
+      "id": "fv_51",
+      "asset": "audio/curated/french/fv_51.m4a",
+      "texts": [
+        "Pouvez-vous parler plus lentement ?"
+      ]
+    },
+    {
+      "id": "fv_52",
+      "asset": "audio/curated/french/fv_52.m4a",
+      "texts": [
+        "Je voudrais changer de l'argent"
+      ]
+    },
+    {
+      "id": "fv_53",
+      "asset": "audio/curated/french/fv_53.m4a",
+      "texts": [
+        "Il n'y a pas d'eau chaude dans la chambre"
+      ]
+    },
+    {
+      "id": "fv_54",
+      "asset": "audio/curated/french/fv_54.m4a",
+      "texts": [
+        "J'adore la cuisine italienne"
+      ]
+    },
+    {
+      "id": "fv_55",
+      "asset": "audio/curated/french/fv_55.m4a",
+      "texts": [
+        "Je travaille dans un bureau"
+      ]
+    },
+    {
+      "id": "fv_56",
+      "asset": "audio/curated/french/fv_56.m4a",
+      "texts": [
+        "Tu veux aller au cinéma ?"
+      ]
+    },
+    {
+      "id": "fv_57",
+      "asset": "audio/curated/french/fv_57.m4a",
+      "texts": [
+        "Désolé, je suis déjà pris"
+      ]
+    },
+    {
+      "id": "fv_58",
+      "asset": "audio/curated/french/fv_58.m4a",
+      "texts": [
+        "J'ai perdu mon passeport"
+      ]
+    },
+    {
+      "id": "fv_59",
+      "asset": "audio/curated/french/fv_59.m4a",
+      "texts": [
+        "Combien de temps faut-il pour y aller ?"
+      ]
+    },
+    {
+      "id": "fv_60",
+      "asset": "audio/curated/french/fv_60.m4a",
+      "texts": [
+        "Je préfère le thé au café"
+      ]
+    },
+    {
+      "id": "fv_61",
+      "asset": "audio/curated/french/fv_61.m4a",
+      "texts": [
+        "J'apprends à cuisiner"
+      ]
+    },
+    {
+      "id": "fv_62",
+      "asset": "audio/curated/french/fv_62.m4a",
+      "texts": [
+        "Ma sœur habite à Montréal"
+      ]
+    },
+    {
+      "id": "fv_63",
+      "asset": "audio/curated/french/fv_63.m4a",
+      "texts": [
+        "Il y a un distributeur près d'ici ?"
+      ]
+    },
+    {
+      "id": "fv_64",
+      "asset": "audio/curated/french/fv_64.m4a",
+      "texts": [
+        "J'ai besoin d'un taxi pour l'aéroport"
+      ]
+    },
+    {
+      "id": "fv_65",
+      "asset": "audio/curated/french/fv_65.m4a",
+      "texts": [
+        "Le film commence à huit heures"
+      ]
+    },
+    {
+      "id": "fv_66",
+      "asset": "audio/curated/french/fv_66.m4a",
+      "texts": [
+        "Le train a du retard"
+      ]
+    },
+    {
+      "id": "fv_67",
+      "asset": "audio/curated/french/fv_67.m4a",
+      "texts": [
+        "Ravi de vous avoir rencontré"
+      ]
+    },
+    {
+      "id": "fv_68",
+      "asset": "audio/curated/french/fv_68.m4a",
+      "texts": [
+        "On se retrouve devant la gare ?"
+      ]
+    },
+    {
       "id": "fv_6",
       "asset": "audio/curated/french/fv_6.m4a",
       "texts": [
         "Il pleut doucement sur les rues de Paris"
+      ]
+    },
+    {
+      "id": "fv_69",
+      "asset": "audio/curated/french/fv_69.m4a",
+      "texts": [
+        "Les chaussettes de l'archiduchesse sont-elles sèches ?"
+      ]
+    },
+    {
+      "id": "fv_70",
+      "asset": "audio/curated/french/fv_70.m4a",
+      "texts": [
+        "Si j'avais plus de temps, je voyagerais"
+      ]
+    },
+    {
+      "id": "fv_71",
+      "asset": "audio/curated/french/fv_71.m4a",
+      "texts": [
+        "Il faut que tu viennes ce soir"
+      ]
+    },
+    {
+      "id": "fv_72",
+      "asset": "audio/curated/french/fv_72.m4a",
+      "texts": [
+        "Je suis content que tu sois venu"
+      ]
+    },
+    {
+      "id": "fv_73",
+      "asset": "audio/curated/french/fv_73.m4a",
+      "texts": [
+        "Je ne pense pas que ce soit une bonne idée"
+      ]
+    },
+    {
+      "id": "fv_74",
+      "asset": "audio/curated/french/fv_74.m4a",
+      "texts": [
+        "Quand tu arriveras, appelle-moi"
+      ]
+    },
+    {
+      "id": "fv_75",
+      "asset": "audio/curated/french/fv_75.m4a",
+      "texts": [
+        "Je serais venu si tu m'avais prévenu"
+      ]
+    },
+    {
+      "id": "fv_76",
+      "asset": "audio/curated/french/fv_76.m4a",
+      "texts": [
+        "J'apprends le français depuis trois ans"
+      ]
+    },
+    {
+      "id": "fv_77",
+      "asset": "audio/curated/french/fv_77.m4a",
+      "texts": [
+        "Un chasseur sachant chasser sait chasser sans son chien"
+      ]
+    },
+    {
+      "id": "fv_78",
+      "asset": "audio/curated/french/fv_78.m4a",
+      "texts": [
+        "Je vous serais reconnaissant de me répondre rapidement"
+      ]
+    },
+    {
+      "id": "fv_79",
+      "asset": "audio/curated/french/fv_79.m4a",
+      "texts": [
+        "Malgré la pluie, nous sommes sortis nous promener"
+      ]
+    },
+    {
+      "id": "fv_80",
+      "asset": "audio/curated/french/fv_80.m4a",
+      "texts": [
+        "Mieux vaut tard que jamais"
+      ]
+    },
+    {
+      "id": "fv_81",
+      "asset": "audio/curated/french/fv_81.m4a",
+      "texts": [
+        "Petit à petit, l'oiseau fait son nid"
+      ]
+    },
+    {
+      "id": "fv_82",
+      "asset": "audio/curated/french/fv_82.m4a",
+      "texts": [
+        "Il ne faut pas vendre la peau de l'ours avant de l'avoir tué"
+      ]
+    },
+    {
+      "id": "fv_83",
+      "asset": "audio/curated/french/fv_83.m4a",
+      "texts": [
+        "J'ai oublié mes clés à la maison"
+      ]
+    },
+    {
+      "id": "fv_84",
+      "asset": "audio/curated/french/fv_84.m4a",
+      "texts": [
+        "Il est indispensable que nous arrivions à l'heure"
+      ]
+    },
+    {
+      "id": "fv_85",
+      "asset": "audio/curated/french/fv_85.m4a",
+      "texts": [
+        "J'aurais aimé rencontrer tes parents"
+      ]
+    },
+    {
+      "id": "fv_86",
+      "asset": "audio/curated/french/fv_86.m4a",
+      "texts": [
+        "Je suis d'accord avec toi jusqu'à un certain point"
+      ]
+    },
+    {
+      "id": "fv_87",
+      "asset": "audio/curated/french/fv_87.m4a",
+      "texts": [
+        "J'ai beau essayer, je n'y arrive pas"
+      ]
+    },
+    {
+      "id": "fv_88",
+      "asset": "audio/curated/french/fv_88.m4a",
+      "texts": [
+        "La réunion a été reportée à lundi"
+      ]
+    },
+    {
+      "id": "fv_89",
+      "asset": "audio/curated/french/fv_89.m4a",
+      "texts": [
+        "Ma famille me manque beaucoup"
+      ]
+    },
+    {
+      "id": "fv_90",
+      "asset": "audio/curated/french/fv_90.m4a",
+      "texts": [
+        "Aussitôt dit, aussitôt fait"
+      ]
+    },
+    {
+      "id": "fv_91",
+      "asset": "audio/curated/french/fv_91.m4a",
+      "texts": [
+        "Je m'en suis rendu compte trop tard"
+      ]
+    },
+    {
+      "id": "fv_92",
+      "asset": "audio/curated/french/fv_92.m4a",
+      "texts": [
+        "Je te le dis pour que tu le saches"
+      ]
+    },
+    {
+      "id": "fv_93",
+      "asset": "audio/curated/french/fv_93.m4a",
+      "texts": [
+        "Ne t'inquiète pas, tout ira bien"
+      ]
+    },
+    {
+      "id": "fv_94",
+      "asset": "audio/curated/french/fv_94.m4a",
+      "texts": [
+        "Chacun ses goûts"
+      ]
+    },
+    {
+      "id": "fv_95",
+      "asset": "audio/curated/french/fv_95.m4a",
+      "texts": [
+        "J'ai du mal à me lever tôt"
+      ]
+    },
+    {
+      "id": "fv_96",
+      "asset": "audio/curated/french/fv_96.m4a",
+      "texts": [
+        "Les carottes sont cuites"
+      ]
+    },
+    {
+      "id": "fv_97",
+      "asset": "audio/curated/french/fv_97.m4a",
+      "texts": [
+        "Qui ne tente rien n'a rien"
+      ]
+    },
+    {
+      "id": "fv_98",
+      "asset": "audio/curated/french/fv_98.m4a",
+      "texts": [
+        "Il faut prendre son mal en patience"
+      ]
+    },
+    {
+      "id": "fv_99",
+      "asset": "audio/curated/french/fv_99.m4a",
+      "texts": [
+        "Je vous souhaite une excellente soirée"
+      ]
+    },
+    {
+      "id": "fv_100",
+      "asset": "audio/curated/french/fv_100.m4a",
+      "texts": [
+        "Les jours se suivent et ne se ressemblent pas"
+      ]
+    },
+    {
+      "id": "fr_c1",
+      "asset": "audio/curated/french/fr_c1.m4a",
+      "texts": [
+        "c cédille"
+      ]
+    },
+    {
+      "id": "fr_c2",
+      "asset": "audio/curated/french/fr_c2.m4a",
+      "texts": [
+        "e accent aigu"
+      ]
+    },
+    {
+      "id": "fr_c3",
+      "asset": "audio/curated/french/fr_c3.m4a",
+      "texts": [
+        "a accent grave"
+      ]
+    },
+    {
+      "id": "fr_c7",
+      "asset": "audio/curated/french/fr_c7.m4a",
+      "texts": [
+        "e accent circonflexe"
+      ]
+    },
+    {
+      "id": "fr_c12",
+      "asset": "audio/curated/french/fr_c12.m4a",
+      "texts": [
+        "e accent grave"
+      ]
+    },
+    {
+      "id": "fr_c13",
+      "asset": "audio/curated/french/fr_c13.m4a",
+      "texts": [
+        "u accent grave"
+      ]
+    },
+    {
+      "id": "fr_c14",
+      "asset": "audio/curated/french/fr_c14.m4a",
+      "texts": [
+        "a accent circonflexe"
+      ]
+    },
+    {
+      "id": "fr_c15",
+      "asset": "audio/curated/french/fr_c15.m4a",
+      "texts": [
+        "i accent circonflexe"
+      ]
+    },
+    {
+      "id": "fr_c16",
+      "asset": "audio/curated/french/fr_c16.m4a",
+      "texts": [
+        "o accent circonflexe"
+      ]
+    },
+    {
+      "id": "fr_c17",
+      "asset": "audio/curated/french/fr_c17.m4a",
+      "texts": [
+        "u accent circonflexe"
+      ]
+    },
+    {
+      "id": "fr_c18",
+      "asset": "audio/curated/french/fr_c18.m4a",
+      "texts": [
+        "e tréma"
+      ]
+    },
+    {
+      "id": "fr_c19",
+      "asset": "audio/curated/french/fr_c19.m4a",
+      "texts": [
+        "i tréma"
+      ]
+    },
+    {
+      "id": "fr_c20",
+      "asset": "audio/curated/french/fr_c20.m4a",
+      "texts": [
+        "e dans l'o"
+      ]
+    },
+    {
+      "id": "fr_c21",
+      "asset": "audio/curated/french/fr_c21.m4a",
+      "texts": [
+        "c cédille majuscule"
+      ]
+    },
+    {
+      "id": "fr_c22",
+      "asset": "audio/curated/french/fr_c22.m4a",
+      "texts": [
+        "e accent aigu majuscule"
+      ]
+    },
+    {
+      "id": "fr_c23",
+      "asset": "audio/curated/french/fr_c23.m4a",
+      "texts": [
+        "a accent grave majuscule"
+      ]
+    },
+    {
+      "id": "fr_c24",
+      "asset": "audio/curated/french/fr_c24.m4a",
+      "texts": [
+        "Là"
+      ]
+    },
+    {
+      "id": "fr_c25",
+      "asset": "audio/curated/french/fr_c25.m4a",
+      "texts": [
+        "Où"
+      ]
+    },
+    {
+      "id": "fr_c26",
+      "asset": "audio/curated/french/fr_c26.m4a",
+      "texts": [
+        "Été"
+      ]
+    },
+    {
+      "id": "fr_c27",
+      "asset": "audio/curated/french/fr_c27.m4a",
+      "texts": [
+        "Thé"
+      ]
+    },
+    {
+      "id": "fr_c28",
+      "asset": "audio/curated/french/fr_c28.m4a",
+      "texts": [
+        "Déjà"
+      ]
+    },
+    {
+      "id": "fr_c29",
+      "asset": "audio/curated/french/fr_c29.m4a",
+      "texts": [
+        "Père"
+      ]
+    },
+    {
+      "id": "fr_c30",
+      "asset": "audio/curated/french/fr_c30.m4a",
+      "texts": [
+        "Mère"
+      ]
+    },
+    {
+      "id": "fr_c31",
+      "asset": "audio/curated/french/fr_c31.m4a",
+      "texts": [
+        "Frère"
+      ]
+    },
+    {
+      "id": "fr_c32",
+      "asset": "audio/curated/french/fr_c32.m4a",
+      "texts": [
+        "Très"
+      ]
+    },
+    {
+      "id": "fr_c33",
+      "asset": "audio/curated/french/fr_c33.m4a",
+      "texts": [
+        "Île"
+      ]
+    },
+    {
+      "id": "fr_c34",
+      "asset": "audio/curated/french/fr_c34.m4a",
+      "texts": [
+        "Âge"
+      ]
+    },
+    {
+      "id": "fr_c35",
+      "asset": "audio/curated/french/fr_c35.m4a",
+      "texts": [
+        "Fête"
+      ]
+    },
+    {
+      "id": "fr_c36",
+      "asset": "audio/curated/french/fr_c36.m4a",
+      "texts": [
+        "Rôle"
+      ]
+    },
+    {
+      "id": "fr_c37",
+      "asset": "audio/curated/french/fr_c37.m4a",
+      "texts": [
+        "Sûr"
+      ]
+    },
+    {
+      "id": "fr_c38",
+      "asset": "audio/curated/french/fr_c38.m4a",
+      "texts": [
+        "Voilà"
+      ]
+    },
+    {
+      "id": "fr_c39",
+      "asset": "audio/curated/french/fr_c39.m4a",
+      "texts": [
+        "Bébé"
+      ]
+    },
+    {
+      "id": "fr_c40",
+      "asset": "audio/curated/french/fr_c40.m4a",
+      "texts": [
+        "École"
+      ]
+    },
+    {
+      "id": "fr_c41",
+      "asset": "audio/curated/french/fr_c41.m4a",
+      "texts": [
+        "Ça va"
+      ]
+    },
+    {
+      "id": "fr_c4",
+      "asset": "audio/curated/french/fr_c4.m4a",
+      "texts": [
+        "Café"
+      ]
+    },
+    {
+      "id": "fr_c5",
+      "asset": "audio/curated/french/fr_c5.m4a",
+      "texts": [
+        "Crème"
+      ]
+    },
+    {
+      "id": "fr_c8",
+      "asset": "audio/curated/french/fr_c8.m4a",
+      "texts": [
+        "Noël"
+      ]
+    },
+    {
+      "id": "fr_c9",
+      "asset": "audio/curated/french/fr_c9.m4a",
+      "texts": [
+        "Hôtel"
+      ]
+    },
+    {
+      "id": "fr_c42",
+      "asset": "audio/curated/french/fr_c42.m4a",
+      "texts": [
+        "Forêt"
+      ]
+    },
+    {
+      "id": "fr_c43",
+      "asset": "audio/curated/french/fr_c43.m4a",
+      "texts": [
+        "Fenêtre"
+      ]
+    },
+    {
+      "id": "fr_c44",
+      "asset": "audio/curated/french/fr_c44.m4a",
+      "texts": [
+        "Château"
+      ]
+    },
+    {
+      "id": "fr_c45",
+      "asset": "audio/curated/french/fr_c45.m4a",
+      "texts": [
+        "Hôpital"
+      ]
+    },
+    {
+      "id": "fr_c46",
+      "asset": "audio/curated/french/fr_c46.m4a",
+      "texts": [
+        "Théâtre"
+      ]
+    },
+    {
+      "id": "fr_c47",
+      "asset": "audio/curated/french/fr_c47.m4a",
+      "texts": [
+        "Élève"
+      ]
+    },
+    {
+      "id": "fr_c48",
+      "asset": "audio/curated/french/fr_c48.m4a",
+      "texts": [
+        "Problème"
+      ]
+    },
+    {
+      "id": "fr_c49",
+      "asset": "audio/curated/french/fr_c49.m4a",
+      "texts": [
+        "Première"
+      ]
+    },
+    {
+      "id": "fr_c50",
+      "asset": "audio/curated/french/fr_c50.m4a",
+      "texts": [
+        "Leçon"
+      ]
+    },
+    {
+      "id": "fr_c51",
+      "asset": "audio/curated/french/fr_c51.m4a",
+      "texts": [
+        "Façade"
+      ]
+    },
+    {
+      "id": "fr_c52",
+      "asset": "audio/curated/french/fr_c52.m4a",
+      "texts": [
+        "Reçu"
+      ]
+    },
+    {
+      "id": "fr_c53",
+      "asset": "audio/curated/french/fr_c53.m4a",
+      "texts": [
+        "Maïs"
+      ]
+    },
+    {
+      "id": "fr_c54",
+      "asset": "audio/curated/french/fr_c54.m4a",
+      "texts": [
+        "Naïf"
+      ]
+    },
+    {
+      "id": "fr_c55",
+      "asset": "audio/curated/french/fr_c55.m4a",
+      "texts": [
+        "Bientôt"
+      ]
+    },
+    {
+      "id": "fr_c58",
+      "asset": "audio/curated/french/fr_c58.m4a",
+      "texts": [
+        "Même"
+      ]
+    },
+    {
+      "id": "fr_c59",
+      "asset": "audio/curated/french/fr_c59.m4a",
+      "texts": [
+        "Tête"
+      ]
+    },
+    {
+      "id": "fr_c60",
+      "asset": "audio/curated/french/fr_c60.m4a",
+      "texts": [
+        "Goût"
+      ]
+    },
+    {
+      "id": "fr_c61",
+      "asset": "audio/curated/french/fr_c61.m4a",
+      "texts": [
+        "Août"
+      ]
+    },
+    {
+      "id": "fr_c62",
+      "asset": "audio/curated/french/fr_c62.m4a",
+      "texts": [
+        "Œuf"
+      ]
+    },
+    {
+      "id": "fr_c63",
+      "asset": "audio/curated/french/fr_c63.m4a",
+      "texts": [
+        "Sœur"
+      ]
+    },
+    {
+      "id": "fr_c64",
+      "asset": "audio/curated/french/fr_c64.m4a",
+      "texts": [
+        "Bœuf"
+      ]
+    },
+    {
+      "id": "fr_c65",
+      "asset": "audio/curated/french/fr_c65.m4a",
+      "texts": [
+        "Pâtes"
+      ]
+    },
+    {
+      "id": "fr_c66",
+      "asset": "audio/curated/french/fr_c66.m4a",
+      "texts": [
+        "Côte"
+      ]
+    },
+    {
+      "id": "fr_c67",
+      "asset": "audio/curated/french/fr_c67.m4a",
+      "texts": [
+        "Économie"
+      ]
+    },
+    {
+      "id": "fr_c68",
+      "asset": "audio/curated/french/fr_c68.m4a",
+      "texts": [
+        "Église"
+      ]
+    },
+    {
+      "id": "fr_c69",
+      "asset": "audio/curated/french/fr_c69.m4a",
+      "texts": [
+        "Éléphant"
+      ]
+    },
+    {
+      "id": "fr_c100",
+      "asset": "audio/curated/french/fr_c100.m4a",
+      "texts": [
+        "Crêpe"
+      ]
+    },
+    {
+      "id": "fr_c6",
+      "asset": "audio/curated/french/fr_c6.m4a",
+      "texts": [
+        "Français"
+      ]
+    },
+    {
+      "id": "fr_c10",
+      "asset": "audio/curated/french/fr_c10.m4a",
+      "texts": [
+        "Cœur"
+      ]
+    },
+    {
+      "id": "fr_c11",
+      "asset": "audio/curated/french/fr_c11.m4a",
+      "texts": [
+        "Garçon"
+      ]
+    },
+    {
+      "id": "fr_c70",
+      "asset": "audio/curated/french/fr_c70.m4a",
+      "texts": [
+        "Œuvre"
+      ]
+    },
+    {
+      "id": "fr_c71",
+      "asset": "audio/curated/french/fr_c71.m4a",
+      "texts": [
+        "Ambiguïté"
+      ]
+    },
+    {
+      "id": "fr_c72",
+      "asset": "audio/curated/french/fr_c72.m4a",
+      "texts": [
+        "Aïeul"
+      ]
+    },
+    {
+      "id": "fr_c73",
+      "asset": "audio/curated/french/fr_c73.m4a",
+      "texts": [
+        "Naïveté"
+      ]
+    },
+    {
+      "id": "fr_c74",
+      "asset": "audio/curated/french/fr_c74.m4a",
+      "texts": [
+        "Coïncidence"
+      ]
+    },
+    {
+      "id": "fr_c75",
+      "asset": "audio/curated/french/fr_c75.m4a",
+      "texts": [
+        "Héroïne"
+      ]
+    },
+    {
+      "id": "fr_c76",
+      "asset": "audio/curated/french/fr_c76.m4a",
+      "texts": [
+        "Mosaïque"
+      ]
+    },
+    {
+      "id": "fr_c77",
+      "asset": "audio/curated/french/fr_c77.m4a",
+      "texts": [
+        "Archéologie"
+      ]
+    },
+    {
+      "id": "fr_c78",
+      "asset": "audio/curated/french/fr_c78.m4a",
+      "texts": [
+        "Bibliothèque"
+      ]
+    },
+    {
+      "id": "fr_c79",
+      "asset": "audio/curated/french/fr_c79.m4a",
+      "texts": [
+        "Hélicoptère"
+      ]
+    },
+    {
+      "id": "fr_c80",
+      "asset": "audio/curated/french/fr_c80.m4a",
+      "texts": [
+        "Réfrigérateur"
+      ]
+    },
+    {
+      "id": "fr_c81",
+      "asset": "audio/curated/french/fr_c81.m4a",
+      "texts": [
+        "Événement"
+      ]
+    },
+    {
+      "id": "fr_c82",
+      "asset": "audio/curated/french/fr_c82.m4a",
+      "texts": [
+        "Électricité"
+      ]
+    },
+    {
+      "id": "fr_c83",
+      "asset": "audio/curated/french/fr_c83.m4a",
+      "texts": [
+        "Déménagement"
+      ]
+    },
+    {
+      "id": "fr_c84",
+      "asset": "audio/curated/french/fr_c84.m4a",
+      "texts": [
+        "Préférée"
+      ]
+    },
+    {
+      "id": "fr_c85",
+      "asset": "audio/curated/french/fr_c85.m4a",
+      "texts": [
+        "Tranquillité"
+      ]
+    },
+    {
+      "id": "fr_c86",
+      "asset": "audio/curated/french/fr_c86.m4a",
+      "texts": [
+        "Curiosité"
+      ]
+    },
+    {
+      "id": "fr_c87",
+      "asset": "audio/curated/french/fr_c87.m4a",
+      "texts": [
+        "Rendez-vous"
+      ]
+    },
+    {
+      "id": "fr_c90",
+      "asset": "audio/curated/french/fr_c90.m4a",
+      "texts": [
+        "Qu'est-ce que c'est ?"
+      ]
+    },
+    {
+      "id": "fr_c91",
+      "asset": "audio/curated/french/fr_c91.m4a",
+      "texts": [
+        "Ça m'est égal"
+      ]
+    },
+    {
+      "id": "fr_c92",
+      "asset": "audio/curated/french/fr_c92.m4a",
+      "texts": [
+        "Piqûre"
+      ]
+    },
+    {
+      "id": "fr_c93",
+      "asset": "audio/curated/french/fr_c93.m4a",
+      "texts": [
+        "Maître"
+      ]
+    },
+    {
+      "id": "fr_c94",
+      "asset": "audio/curated/french/fr_c94.m4a",
+      "texts": [
+        "Connaître"
+      ]
+    },
+    {
+      "id": "fr_c95",
+      "asset": "audio/curated/french/fr_c95.m4a",
+      "texts": [
+        "Dîner"
+      ]
+    },
+    {
+      "id": "fr_c96",
+      "asset": "audio/curated/french/fr_c96.m4a",
+      "texts": [
+        "Croûte"
+      ]
+    },
+    {
+      "id": "fr_c98",
+      "asset": "audio/curated/french/fr_c98.m4a",
+      "texts": [
+        "Février"
+      ]
+    },
+    {
+      "id": "fr_c99",
+      "asset": "audio/curated/french/fr_c99.m4a",
+      "texts": [
+        "Bâtiment"
+      ]
+    },
+    {
+      "id": "fq_1",
+      "asset": "audio/curated/french/fq_1.m4a",
+      "texts": [
+        "Je suis au café."
+      ]
+    },
+    {
+      "id": "fq_2",
+      "asset": "audio/curated/french/fq_2.m4a",
+      "texts": [
+        "Je voudrais un croissant, s'il vous plaît."
+      ]
+    },
+    {
+      "id": "fq_3",
+      "asset": "audio/curated/french/fq_3.m4a",
+      "texts": [
+        "Je mange du pain."
+      ]
+    },
+    {
+      "id": "fq_8",
+      "asset": "audio/curated/french/fq_8.m4a",
+      "texts": [
+        "Nous sommes étudiants."
+      ]
+    },
+    {
+      "id": "fq_9",
+      "asset": "audio/curated/french/fq_9.m4a",
+      "texts": [
+        "Tu as un chat ?"
+      ]
+    },
+    {
+      "id": "fq_10",
+      "asset": "audio/curated/french/fq_10.m4a",
+      "texts": [
+        "La maison est grande."
+      ]
+    },
+    {
+      "id": "fq_11",
+      "asset": "audio/curated/french/fq_11.m4a",
+      "texts": [
+        "L' école est fermée."
+      ]
+    },
+    {
+      "id": "fq_12",
+      "asset": "audio/curated/french/fq_12.m4a",
+      "texts": [
+        "Vous parlez français ?"
+      ]
+    },
+    {
+      "id": "fq_13",
+      "asset": "audio/curated/french/fq_13.m4a",
+      "texts": [
+        "J'aime le chocolat."
+      ]
+    },
+    {
+      "id": "fq_14",
+      "asset": "audio/curated/french/fq_14.m4a",
+      "texts": [
+        "Je ne parle pas anglais."
+      ]
+    },
+    {
+      "id": "fq_15",
+      "asset": "audio/curated/french/fq_15.m4a",
+      "texts": [
+        "Je n'ai pas de voiture."
+      ]
+    },
+    {
+      "id": "fq_16",
+      "asset": "audio/curated/french/fq_16.m4a",
+      "texts": [
+        "Il y a un café près d'ici."
+      ]
+    },
+    {
+      "id": "fq_17",
+      "asset": "audio/curated/french/fq_17.m4a",
+      "texts": [
+        "une petite maison"
+      ]
+    },
+    {
+      "id": "fq_18",
+      "asset": "audio/curated/french/fq_18.m4a",
+      "texts": [
+        "Où habites-tu ?"
+      ]
+    },
+    {
+      "id": "fq_19",
+      "asset": "audio/curated/french/fq_19.m4a",
+      "texts": [
+        "Comment allez-vous ?"
+      ]
+    },
+    {
+      "id": "fq_20",
+      "asset": "audio/curated/french/fq_20.m4a",
+      "texts": [
+        "Je vais au marché."
+      ]
+    },
+    {
+      "id": "fq_21",
+      "asset": "audio/curated/french/fq_21.m4a",
+      "texts": [
+        "Je vais manger."
+      ]
+    },
+    {
+      "id": "fq_22",
+      "asset": "audio/curated/french/fq_22.m4a",
+      "texts": [
+        "Le livre du professeur."
+      ]
+    },
+    {
+      "id": "fq_23",
+      "asset": "audio/curated/french/fq_23.m4a",
+      "texts": [
+        "Mon amie s'appelle Léa."
+      ]
+    },
+    {
+      "id": "fq_24",
+      "asset": "audio/curated/french/fq_24.m4a",
+      "texts": [
+        "Notre voiture est rouge."
+      ]
+    },
+    {
+      "id": "fq_25",
+      "asset": "audio/curated/french/fq_25.m4a",
+      "texts": [
+        "Je bois de l' eau."
+      ]
+    },
+    {
+      "id": "fq_26",
+      "asset": "audio/curated/french/fq_26.m4a",
+      "texts": [
+        "Il fait beau."
+      ]
+    },
+    {
+      "id": "fq_27",
+      "asset": "audio/curated/french/fq_27.m4a",
+      "texts": [
+        "J'ai vingt ans."
+      ]
+    },
+    {
+      "id": "fq_29",
+      "asset": "audio/curated/french/fq_29.m4a",
+      "texts": [
+        "J'habite à Lyon."
+      ]
+    },
+    {
+      "id": "fq_30",
+      "asset": "audio/curated/french/fq_30.m4a",
+      "texts": [
+        "Je vais en France."
+      ]
+    },
+    {
+      "id": "fq_31",
+      "asset": "audio/curated/french/fq_31.m4a",
+      "texts": [
+        "Il travaille au Canada."
+      ]
+    },
+    {
+      "id": "fq_32",
+      "asset": "audio/curated/french/fq_32.m4a",
+      "texts": [
+        "Ce livre est intéressant."
+      ]
+    },
+    {
+      "id": "fq_33",
+      "asset": "audio/curated/french/fq_33.m4a",
+      "texts": [
+        "Cet homme est grand."
+      ]
+    },
+    {
+      "id": "fq_34",
+      "asset": "audio/curated/french/fq_34.m4a",
+      "texts": [
+        "Je me lève à sept heures."
+      ]
+    },
+    {
+      "id": "fq_35",
+      "asset": "audio/curated/french/fq_35.m4a",
+      "texts": [
+        "Ils font du sport."
+      ]
+    },
+    {
+      "id": "fq_36",
+      "asset": "audio/curated/french/fq_36.m4a",
+      "texts": [
+        "Est-ce que tu aimes le thé ?"
+      ]
+    },
+    {
+      "id": "fq_37",
+      "asset": "audio/curated/french/fq_37.m4a",
+      "texts": [
+        "J'aime beaucoup ça."
+      ]
+    },
+    {
+      "id": "fq_38",
+      "asset": "audio/curated/french/fq_38.m4a",
+      "texts": [
+        "Il est trois heures."
+      ]
+    },
+    {
+      "id": "fq_4",
+      "asset": "audio/curated/french/fq_4.m4a",
+      "texts": [
+        "Elle est allée à Paris."
+      ]
+    },
+    {
+      "id": "fq_5",
+      "asset": "audio/curated/french/fq_5.m4a",
+      "texts": [
+        "Tu y vas demain ?"
+      ]
+    },
+    {
+      "id": "fq_39",
+      "asset": "audio/curated/french/fq_39.m4a",
+      "texts": [
+        "J'ai mangé une pomme."
+      ]
+    },
+    {
+      "id": "fq_40",
+      "asset": "audio/curated/french/fq_40.m4a",
+      "texts": [
+        "Nous sommes arrivés hier soir."
+      ]
+    },
+    {
+      "id": "fq_41",
+      "asset": "audio/curated/french/fq_41.m4a",
+      "texts": [
+        "J'ai pris le bus."
+      ]
+    },
+    {
+      "id": "fq_42",
+      "asset": "audio/curated/french/fq_42.m4a",
+      "texts": [
+        "Qu'est-ce que tu as fait ?"
+      ]
+    },
+    {
+      "id": "fq_43",
+      "asset": "audio/curated/french/fq_43.m4a",
+      "texts": [
+        "Quand j'étais petit, je jouais au parc tous les jours."
+      ]
+    },
+    {
+      "id": "fq_44",
+      "asset": "audio/curated/french/fq_44.m4a",
+      "texts": [
+        "Elle s'est levée tôt."
+      ]
+    },
+    {
+      "id": "fq_45",
+      "asset": "audio/curated/french/fq_45.m4a",
+      "texts": [
+        "La pomme ? Je la mange."
+      ]
+    },
+    {
+      "id": "fq_46",
+      "asset": "audio/curated/french/fq_46.m4a",
+      "texts": [
+        "Je lui parle."
+      ]
+    },
+    {
+      "id": "fq_47",
+      "asset": "audio/curated/french/fq_47.m4a",
+      "texts": [
+        "Tu veux du café ? Oui, j'en veux."
+      ]
+    },
+    {
+      "id": "fq_48",
+      "asset": "audio/curated/french/fq_48.m4a",
+      "texts": [
+        "Demain, je serai à Paris."
+      ]
+    },
+    {
+      "id": "fq_49",
+      "asset": "audio/curated/french/fq_49.m4a",
+      "texts": [
+        "L'année prochaine, nous aurons une maison."
+      ]
+    },
+    {
+      "id": "fq_50",
+      "asset": "audio/curated/french/fq_50.m4a",
+      "texts": [
+        "Je voudrais réserver une table."
+      ]
+    },
+    {
+      "id": "fq_51",
+      "asset": "audio/curated/french/fq_51.m4a",
+      "texts": [
+        "Paris est plus grand que Lyon."
+      ]
+    },
+    {
+      "id": "fq_52",
+      "asset": "audio/curated/french/fq_52.m4a",
+      "texts": [
+        "Ce gâteau est meilleur que l'autre."
+      ]
+    },
+    {
+      "id": "fq_53",
+      "asset": "audio/curated/french/fq_53.m4a",
+      "texts": [
+        "Elle chante mieux que moi."
+      ]
+    },
+    {
+      "id": "fq_54",
+      "asset": "audio/curated/french/fq_54.m4a",
+      "texts": [
+        "La femme qui parle est ma tante."
+      ]
+    },
+    {
+      "id": "fq_55",
+      "asset": "audio/curated/french/fq_55.m4a",
+      "texts": [
+        "Le film que j'ai vu était super."
+      ]
+    },
+    {
+      "id": "fq_56",
+      "asset": "audio/curated/french/fq_56.m4a",
+      "texts": [
+        "La ville où je suis né est petite."
+      ]
+    },
+    {
+      "id": "fq_57",
+      "asset": "audio/curated/french/fq_57.m4a",
+      "texts": [
+        "J'habite ici depuis trois ans."
+      ]
+    },
+    {
+      "id": "fq_58",
+      "asset": "audio/curated/french/fq_58.m4a",
+      "texts": [
+        "Je suis arrivé il y a deux jours."
+      ]
+    },
+    {
+      "id": "fq_59",
+      "asset": "audio/curated/french/fq_59.m4a",
+      "texts": [
+        "Je viens de manger."
+      ]
+    },
+    {
+      "id": "fq_60",
+      "asset": "audio/curated/french/fq_60.m4a",
+      "texts": [
+        "Va à l'école !"
+      ]
+    },
+    {
+      "id": "fq_61",
+      "asset": "audio/curated/french/fq_61.m4a",
+      "texts": [
+        "Je ne mange jamais de viande."
+      ]
+    },
+    {
+      "id": "fq_62",
+      "asset": "audio/curated/french/fq_62.m4a",
+      "texts": [
+        "Je ne vois rien."
+      ]
+    },
+    {
+      "id": "fq_63",
+      "asset": "audio/curated/french/fq_63.m4a",
+      "texts": [
+        "C'est un bon professeur."
+      ]
+    },
+    {
+      "id": "fq_64",
+      "asset": "audio/curated/french/fq_64.m4a",
+      "texts": [
+        "Si tu viens, on ira au cinéma."
+      ]
+    },
+    {
+      "id": "fq_65",
+      "asset": "audio/curated/french/fq_65.m4a",
+      "texts": [
+        "Il lit en mangeant."
+      ]
+    },
+    {
+      "id": "fq_67",
+      "asset": "audio/curated/french/fq_67.m4a",
+      "texts": [
+        "Pouvez-vous m'aider ?"
+      ]
+    },
+    {
+      "id": "fq_68",
+      "asset": "audio/curated/french/fq_68.m4a",
+      "texts": [
+        "Tu vas au cinéma ? Oui, j'y vais."
+      ]
+    },
+    {
+      "id": "fq_69",
+      "asset": "audio/curated/french/fq_69.m4a",
+      "texts": [
+        "J'achète un livre à la librairie."
+      ]
+    },
+    {
+      "id": "fq_6",
+      "asset": "audio/curated/french/fq_6.m4a",
+      "texts": [
+        "Il faut que nous soyons à l'heure."
+      ]
+    },
+    {
+      "id": "fq_7",
+      "asset": "audio/curated/french/fq_7.m4a",
+      "texts": [
+        "Actuellement, j'habite à Lyon."
+      ]
+    },
+    {
+      "id": "fq_70",
+      "asset": "audio/curated/french/fq_70.m4a",
+      "texts": [
+        "Je veux que tu sois là."
+      ]
+    },
+    {
+      "id": "fq_71",
+      "asset": "audio/curated/french/fq_71.m4a",
+      "texts": [
+        "Bien qu'il soit tard, il travaille."
+      ]
+    },
+    {
+      "id": "fq_72",
+      "asset": "audio/curated/french/fq_72.m4a",
+      "texts": [
+        "Il faut que tu fasses tes devoirs."
+      ]
+    },
+    {
+      "id": "fq_73",
+      "asset": "audio/curated/french/fq_73.m4a",
+      "texts": [
+        "Je doute qu'il ait raison."
+      ]
+    },
+    {
+      "id": "fq_74",
+      "asset": "audio/curated/french/fq_74.m4a",
+      "texts": [
+        "Je pense qu'il a raison."
+      ]
+    },
+    {
+      "id": "fq_75",
+      "asset": "audio/curated/french/fq_75.m4a",
+      "texts": [
+        "Si j'avais de l'argent, j'achèterais une maison."
+      ]
+    },
+    {
+      "id": "fq_76",
+      "asset": "audio/curated/french/fq_76.m4a",
+      "texts": [
+        "Si tu étais venu, tu aurais vu ma sœur."
+      ]
+    },
+    {
+      "id": "fq_77",
+      "asset": "audio/curated/french/fq_77.m4a",
+      "texts": [
+        "Quand je suis arrivé, le film avait déjà commencé."
+      ]
+    },
+    {
+      "id": "fq_78",
+      "asset": "audio/curated/french/fq_78.m4a",
+      "texts": [
+        "Le livre dont je parle est génial."
+      ]
+    },
+    {
+      "id": "fq_79",
+      "asset": "audio/curated/french/fq_79.m4a",
+      "texts": [
+        "La table sur laquelle j'ai posé le livre."
+      ]
+    },
+    {
+      "id": "fq_80",
+      "asset": "audio/curated/french/fq_80.m4a",
+      "texts": [
+        "Les fleurs que j'ai achetées sont belles."
+      ]
+    },
+    {
+      "id": "fq_81",
+      "asset": "audio/curated/french/fq_81.m4a",
+      "texts": [
+        "Le livre ? Il me le donne."
+      ]
+    },
+    {
+      "id": "fq_82",
+      "asset": "audio/curated/french/fq_82.m4a",
+      "texts": [
+        "Tu donnes des bonbons à Paul ? Oui, je lui en donne."
+      ]
+    },
+    {
+      "id": "fq_83",
+      "asset": "audio/curated/french/fq_83.m4a",
+      "texts": [
+        "La maison a été construite en 1900."
+      ]
+    },
+    {
+      "id": "fq_84",
+      "asset": "audio/curated/french/fq_84.m4a",
+      "texts": [
+        "Il fut roi pendant dix ans."
+      ]
+    },
+    {
+      "id": "fq_85",
+      "asset": "audio/curated/french/fq_85.m4a",
+      "texts": [
+        "Étant fatigué, il est rentré tôt."
+      ]
+    },
+    {
+      "id": "fq_87",
+      "asset": "audio/curated/french/fq_87.m4a",
+      "texts": [
+        "Je n'ai que dix euros."
+      ]
+    },
+    {
+      "id": "fq_88",
+      "asset": "audio/curated/french/fq_88.m4a",
+      "texts": [
+        "Je ne connais personne ici."
+      ]
+    },
+    {
+      "id": "fq_89",
+      "asset": "audio/curated/french/fq_89.m4a",
+      "texts": [
+        "Je fais réparer ma voiture."
+      ]
+    },
+    {
+      "id": "fq_90",
+      "asset": "audio/curated/french/fq_90.m4a",
+      "texts": [
+        "Il a dit qu'il viendrait."
+      ]
+    },
+    {
+      "id": "fq_91",
+      "asset": "audio/curated/french/fq_91.m4a",
+      "texts": [
+        "Quoiqu'il soit riche, il est simple."
+      ]
+    },
+    {
+      "id": "fq_92",
+      "asset": "audio/curated/french/fq_92.m4a",
+      "texts": [
+        "Ce matin, j'ai le cafard."
+      ]
+    },
+    {
+      "id": "fq_93",
+      "asset": "audio/curated/french/fq_93.m4a",
+      "texts": [
+        "Il m'a posé un lapin hier."
+      ]
+    },
+    {
+      "id": "fq_94",
+      "asset": "audio/curated/french/fq_94.m4a",
+      "texts": [
+        "Cette voiture coûte les yeux de la tête."
+      ]
+    },
+    {
+      "id": "fq_95",
+      "asset": "audio/curated/french/fq_95.m4a",
+      "texts": [
+        "On pourrait éventuellement partir demain."
+      ]
+    },
+    {
+      "id": "fq_96",
+      "asset": "audio/curated/french/fq_96.m4a",
+      "texts": [
+        "C'est une personne très sensible."
+      ]
+    },
+    {
+      "id": "fq_97",
+      "asset": "audio/curated/french/fq_97.m4a",
+      "texts": [
+        "Il pleut, pourtant nous sortons."
+      ]
+    },
+    {
+      "id": "fq_98",
+      "asset": "audio/curated/french/fq_98.m4a",
+      "texts": [
+        "Après avoir mangé, il est parti."
+      ]
+    },
+    {
+      "id": "fq_99",
+      "asset": "audio/curated/french/fq_99.m4a",
+      "texts": [
+        "Lave-toi les mains avant de manger."
+      ]
+    },
+    {
+      "id": "fq_101",
+      "asset": "audio/curated/french/fq_101.m4a",
+      "texts": [
+        "Partons avant qu'il pleuve."
       ]
     }
   ]

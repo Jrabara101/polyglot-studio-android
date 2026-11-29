@@ -63,6 +63,7 @@ import com.example.audio.WavAudioRecorder
 import com.example.data.ai.FirebaseAiRepository
 import com.example.data.ai.VoiceEvaluation
 import com.example.data.content.CuratedContent
+import com.example.data.content.VoiceChallengeItem
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
@@ -74,6 +75,7 @@ import com.example.ui.theme.GoldStreak
 import com.example.ui.theme.LocalStudioPalette
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 /** Computes (avgClarityPercent, xpEarned) strictly from graded phrases; skipped phrases earn nothing. */
 internal fun calculateVoiceRoundResult(gradedScores: List<Int>): Pair<Int, Int> {
@@ -91,7 +93,9 @@ fun VoiceQuizGameScreen(
     onSpeak: (key: String, text: String, language: TargetLanguage, slow: Boolean) -> Unit,
     onSavePhrase: suspend (TargetLanguage, String, String, String, String) -> Result<String>,
     onCompleteSession: suspend (GameType, TargetLanguage, DifficultyLevel, Int, Int, Int, String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    /** Plays exactly these phrases in order instead of a random bundled round (tests). */
+    challengesOverride: List<VoiceChallengeItem>? = null
 ) {
     val context = LocalContext.current
     val palette = LocalStudioPalette.current
@@ -116,8 +120,14 @@ fun VoiceQuizGameScreen(
     var roundKey by remember(language, difficulty) { mutableIntStateOf(0) }
     var errorText by remember(roundKey, language, difficulty) { mutableStateOf<String?>(null) }
 
-    val challenges = remember(language, difficulty, roundKey) {
-        CuratedContent.voiceChallenges(language, difficulty)
+    /** A Gemini round from "Fresh AI Set"; null plays a random bundled round. */
+    var aiChallenges by remember(language, difficulty) { mutableStateOf<List<VoiceChallengeItem>?>(null) }
+    var isGeneratingAi by remember { mutableStateOf(false) }
+    var aiError by remember(language, difficulty) { mutableStateOf<String?>(null) }
+
+    // Each round draws RoundSize.VOICE phrases from the level's 100-phrase pool.
+    val challenges = remember(language, difficulty, roundKey, aiChallenges) {
+        aiChallenges ?: challengesOverride ?: CuratedContent.voiceRound(language, difficulty, Random.Default)
     }
 
     var currentIndex by remember(roundKey, language, difficulty) { mutableIntStateOf(0) }
@@ -282,10 +292,57 @@ fun VoiceQuizGameScreen(
                             "Couldn't save your result. Check your connection and retry."
                         } else null,
                         onRetrySave = if (saveState == CompletionSaveState.Failed) ::saveVoiceResult else null,
-                        onPlayAgain = { roundKey++ },
+                        onPlayAgain = {
+                            aiChallenges = null
+                            roundKey++
+                        },
                         onBackToStudio = onBack
                     )
                 } else if (currentChallenge != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = if (aiChallenges != null) "Gemini set" else "Bundled set",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FreshAiSetButton(
+                            isGenerating = isGeneratingAi,
+                            enabled = !isRecording && !isEvaluating,
+                            onClick = {
+                                aiError = null
+                                isGeneratingAi = true
+                                scope.launch {
+                                    try {
+                                        val fresh = aiRepository.generateVoiceChallenges(language, difficulty)
+                                        if (fresh.isNotEmpty()) {
+                                            aiChallenges = fresh
+                                            roundKey++
+                                        } else {
+                                            aiError = "Gemini returned no phrases. Try again."
+                                        }
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (e: Exception) {
+                                        aiError = e.localizedMessage ?: "Could not make a fresh AI set. Try again."
+                                    } finally {
+                                        isGeneratingAi = false
+                                    }
+                                }
+                            },
+                            testTag = "generate_ai_voice_button"
+                        )
+                    }
+                    aiError?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
                     // Challenge Prompt Card
                     TactileCard(
                         modifier = Modifier.fillMaxWidth(),

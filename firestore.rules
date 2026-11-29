@@ -88,6 +88,14 @@ service cloud.firestore {
              data.createdAt is timestamp && data.createdAt <= request.time;
     }
 
+    function isValidFeedback(data) {
+      return data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+             data.message is string && data.message.size() <= 1000 &&
+             isValidLanguage(data.languageCode) &&
+             data.appVersion is string && data.appVersion.size() <= 20 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
     match /users/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);
       allow list: if false;
@@ -155,6 +163,22 @@ service cloud.firestore {
 
         allow update: if false;
         allow delete: if isOwner(userId) && isValidId(phraseId);
+      }
+
+      // App feedback: a star rating plus an optional message. Learners can only add their own;
+      // read submissions in the Firebase console.
+      match /feedback/{feedbackId} {
+        allow get: if isOwner(userId) && isValidId(feedbackId);
+        allow list: if false;
+
+        allow create: if isOwner(userId) &&
+                         isValidId(feedbackId) &&
+                         incoming().keys().hasAll(['rating', 'message', 'languageCode', 'appVersion', 'createdAt']) &&
+                         incoming().keys().hasOnly(['rating', 'message', 'languageCode', 'appVersion', 'createdAt']) &&
+                         isValidFeedback(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(feedbackId);
       }
     }
   }

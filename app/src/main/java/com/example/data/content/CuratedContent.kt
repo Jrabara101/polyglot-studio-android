@@ -3,6 +3,7 @@ package com.example.data.content
 import com.example.R
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.TargetLanguage
+import kotlin.random.Random
 
 data class CardPairItem(
     val id: String,
@@ -166,7 +167,15 @@ object CuratedContent {
         return all
     }
 
+    /** Every bundled prompt at this level (100 per language across levels), or the built-in set. */
     fun calligraphyItems(language: TargetLanguage, difficulty: DifficultyLevel): List<CalligraphyPromptItem> =
+        CuratedCatalog.calligraphy(language, difficulty).ifEmpty { builtInCalligraphyItems(language, difficulty) }
+
+    /** One round of Ink & Stroke Studio: [RoundSize.CALLIGRAPHY] random prompts from the level. */
+    fun calligraphyRound(language: TargetLanguage, difficulty: DifficultyLevel, random: Random): List<CalligraphyPromptItem> =
+        pickRound(calligraphyItems(language, difficulty), RoundSize.CALLIGRAPHY, random)
+
+    internal fun builtInCalligraphyItems(language: TargetLanguage, difficulty: DifficultyLevel): List<CalligraphyPromptItem> =
         when (language) {
             TargetLanguage.JAPANESE -> when (difficulty) {
                 DifficultyLevel.BEGINNER -> listOf(
@@ -231,7 +240,15 @@ object CuratedContent {
             }
         }
 
+    /** Every bundled question at this level, or the built-in set. */
     fun quizQuestions(language: TargetLanguage, difficulty: DifficultyLevel): List<QuizQuestionItem> =
+        CuratedCatalog.quiz(language, difficulty).ifEmpty { builtInQuizQuestions(language, difficulty) }
+
+    /** One round of Syntax Sprint: [RoundSize.QUIZ] random questions, each with its options shuffled. */
+    fun quizRound(language: TargetLanguage, difficulty: DifficultyLevel, random: Random): List<QuizQuestionItem> =
+        pickRound(quizQuestions(language, difficulty), RoundSize.QUIZ, random).map { it.withShuffledOptions(random) }
+
+    internal fun builtInQuizQuestions(language: TargetLanguage, difficulty: DifficultyLevel): List<QuizQuestionItem> =
         when (language) {
             TargetLanguage.JAPANESE -> when (difficulty) {
                 DifficultyLevel.BEGINNER -> listOf(
@@ -451,7 +468,15 @@ object CuratedContent {
             }
         }
 
+    /** Every bundled phrase at this level, or the built-in set. */
     fun voiceChallenges(language: TargetLanguage, difficulty: DifficultyLevel): List<VoiceChallengeItem> =
+        CuratedCatalog.voice(language, difficulty).ifEmpty { builtInVoiceChallenges(language, difficulty) }
+
+    /** One round of Echo Voice Arena: [RoundSize.VOICE] random phrases from the level. */
+    fun voiceRound(language: TargetLanguage, difficulty: DifficultyLevel, random: Random): List<VoiceChallengeItem> =
+        pickRound(voiceChallenges(language, difficulty), RoundSize.VOICE, random)
+
+    internal fun builtInVoiceChallenges(language: TargetLanguage, difficulty: DifficultyLevel): List<VoiceChallengeItem> =
         when (language) {
             TargetLanguage.JAPANESE -> when (difficulty) {
                 DifficultyLevel.BEGINNER -> listOf(

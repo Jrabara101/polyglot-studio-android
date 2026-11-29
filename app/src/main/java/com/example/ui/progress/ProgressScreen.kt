@@ -30,6 +30,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -63,7 +66,8 @@ fun ProgressScreen(
     onSpeak: (key: String, text: String, language: TargetLanguage, slow: Boolean) -> Unit,
     onDeletePhrase: (String) -> Unit,
     onSignOut: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onGiveFeedback: () -> Unit = {}
 ) {
     val palette = LocalStudioPalette.current
     val profile = (profileState as? StudioUiState.Success)?.data
@@ -116,6 +120,41 @@ fun ProgressScreen(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text("Sign Out", style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+
+            item {
+                TactileCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("give_feedback_card"),
+                    onClick = onGiveFeedback
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.Star,
+                            contentDescription = null,
+                            tint = Color(0xFFF5B301),
+                            modifier = Modifier.size(28.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Enjoying the games?",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = "Rate Polyglot Studio and tell us what to improve.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Icon(
+                            imageVector = StudioIcons.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }

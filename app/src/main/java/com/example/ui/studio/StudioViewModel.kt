@@ -1,6 +1,7 @@
 package com.example.ui.studio
 
 import android.util.Log
+import com.example.BuildConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audio.AssetClipPlayer
@@ -237,6 +238,24 @@ class StudioViewModel(
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save phrase", e)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun submitFeedback(rating: Int, message: String, language: TargetLanguage): Result<String> {
+        return try {
+            Result.success(
+                progressRepository.submitFeedback(
+                    rating = rating,
+                    message = message,
+                    language = language,
+                    appVersion = BuildConfig.VERSION_NAME
+                )
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to submit feedback", e)
             Result.failure(e)
         }
     }

@@ -197,3 +197,27 @@ test("SavedPhrases enforce owner isolation and valid fields", async () => {
   await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("savedPhrases").get());
   await assertSucceeds(phraseRef.delete());
 });
+
+test("Feedback accepts 1-5 stars and a bounded message, owner-only and append-only", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const col = aliceDb.collection("users").doc(ALICE_UID).collection("feedback");
+  const valid = () => ({
+    rating: 5,
+    message: "Love the handwriting game!",
+    languageCode: "japanese",
+    appVersion: "1.1.0",
+    createdAt: serverTimestamp(),
+  });
+
+  await assertSucceeds(col.doc("fb_1").set(valid()));
+  await assertSucceeds(col.doc("fb_2").set({ ...valid(), rating: 1, message: "" }));
+  await assertFails(col.doc("fb_3").set({ ...valid(), rating: 0 }));
+  await assertFails(col.doc("fb_4").set({ ...valid(), rating: 6 }));
+  await assertFails(col.doc("fb_5").set({ ...valid(), message: "x".repeat(1001) }));
+  await assertFails(col.doc("fb_6").set({ ...valid(), extra: true }));
+  await assertFails(col.doc("fb_1").update({ rating: 4 }));
+  await assertFails(col.get());
+
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("feedback").doc("fb_7").set(valid()));
+});

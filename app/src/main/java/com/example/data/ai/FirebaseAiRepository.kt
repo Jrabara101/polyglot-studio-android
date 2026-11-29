@@ -2,7 +2,9 @@ package com.example.data.ai
 
 import android.graphics.Bitmap
 import android.util.Log
+import com.example.data.content.CalligraphyPromptItem
 import com.example.data.content.QuizQuestionItem
+import com.example.data.content.VoiceChallengeItem
 import com.example.data.content.StoryChoiceSeed
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.TargetLanguage
@@ -232,6 +234,59 @@ private fun safeLogWarn(message: String, error: Throwable) {
     }
 }
 
+private val LEADING_STROKE_COUNT = Regex("""^\s*\d+\s*strokes?\s*[:.,-]?\s*""", RegexOption.IGNORE_CASE)
+
+/**
+ * Parses Gemini's voice round, dropping blank, overlong and repeated phrases.
+ * Throws when nothing usable is left, so the backup model is tried.
+ */
+internal fun parseGeneratedVoiceChallenges(raw: String, language: TargetLanguage): List<VoiceChallengeItem> {
+    val arr = JSONObject(raw).getJSONArray("phrases")
+    val stamp = System.currentTimeMillis()
+    val items = (0 until arr.length()).mapNotNull { i ->
+        val o = arr.getJSONObject(i)
+        val phrase = o.optString("phrase").trim()
+        val phonetic = o.optString("phonetic").trim()
+        if (phrase.isEmpty() || phonetic.isEmpty() || phrase.length > 80) return@mapNotNull null
+        VoiceChallengeItem(
+            id = "ai_${language.code}_v_${stamp}_$i",
+            targetPhrase = phrase,
+            phonetic = phonetic,
+            englishMeaning = o.optString("english").trim(),
+            modeHint = o.optString("modeHint").trim().ifEmpty { "Listen & repeat cleanly" }
+        )
+    }.distinctBy { it.targetPhrase }
+    if (items.isEmpty()) throw IllegalStateException("No usable phrases in the AI response.")
+    return items
+}
+
+/**
+ * Parses Gemini's writing round. Any stroke count the model added is removed from the hint, so
+ * the game never checks a drawing against an unverified count. Japanese prompts must be one
+ * character; other languages at most 16 characters.
+ */
+internal fun parseGeneratedCalligraphyPrompts(raw: String, language: TargetLanguage): List<CalligraphyPromptItem> {
+    val arr = JSONObject(raw).getJSONArray("prompts")
+    val stamp = System.currentTimeMillis()
+    val maxLength = if (language == TargetLanguage.JAPANESE) 1 else 16
+    val items = (0 until arr.length()).mapNotNull { i ->
+        val o = arr.getJSONObject(i)
+        val character = o.optString("character").trim()
+        if (character.isEmpty() || character.codePointCount(0, character.length) > maxLength) return@mapNotNull null
+        CalligraphyPromptItem(
+            id = "ai_${language.code}_c_${stamp}_$i",
+            character = character,
+            phonetic = o.optString("phonetic").trim(),
+            meaning = o.optString("meaning").trim(),
+            strokeHint = o.optString("strokeHint").trim().replace(LEADING_STROKE_COUNT, "")
+                .replaceFirstChar { it.uppercase() }
+                .ifEmpty { "Copy the shape slowly and keep it centered on the pad." }
+        )
+    }.distinctBy { it.character }
+    if (items.isEmpty()) throw IllegalStateException("No usable characters in the AI response.")
+    return items
+}
+
 /** Parses the model's JSON. Throws if the score is missing so the next model can be tried. */
 internal fun parseCalligraphyEvaluation(raw: String): CalligraphyEvaluation {
     val json = JSONObject(raw)
@@ -351,6 +406,53 @@ class FirebaseAiRepository {
             )
         }
     }
+
+    private val voicePhraseModels: List<Pair<String, GenerativeModel>> by lazy {
+        val schema = Schema.obj(
+            properties = mapOf(
+                "phrases" to Schema.array(
+                    items = Schema.obj(
+                        properties = mapOf(
+                            "phrase" to Schema.string(description = "Natural everyday phrase in the target language"),
+                            "phonetic" to Schema.string(description = "Syllable-hyphenated pronunciation guide; Hepburn romaji for Japanese"),
+                            "english" to Schema.string(description = "Natural English translation"),
+                            "modeHint" to Schema.string(description = "Short pronunciation focus, under 5 words")
+                        )
+                    )
+                )
+            )
+        )
+        jsonModels(schema)
+    }
+
+    private val calligraphyPromptModels: List<Pair<String, GenerativeModel>> by lazy {
+        val schema = Schema.obj(
+            properties = mapOf(
+                "prompts" to Schema.array(
+                    items = Schema.obj(
+                        properties = mapOf(
+                            "character" to Schema.string(description = "The character or short word to write"),
+                            "phonetic" to Schema.string(description = "Reading or pronunciation guide"),
+                            "meaning" to Schema.string(description = "Short English meaning"),
+                            "strokeHint" to Schema.string(description = "One-sentence writing tip; never state a stroke count")
+                        )
+                    )
+                )
+            )
+        )
+        jsonModels(schema)
+    }
+
+    private fun jsonModels(schema: Schema): List<Pair<String, GenerativeModel>> =
+        FAST_FALLBACK_MODELS.map { name ->
+            name to Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
+                modelName = name,
+                generationConfig = generationConfig {
+                    responseMimeType = "application/json"
+                    responseSchema = schema
+                }
+            )
+        }
 
     private val calligraphyModels: List<Pair<String, GenerativeModel>> by lazy {
         val evalSchema = Schema.obj(
@@ -534,6 +636,57 @@ class FirebaseAiRepository {
                 grammarRule = obj.getString("grammarRule")
             )
         }
+    }
+
+    /**
+     * A fresh Echo Voice Arena round from Gemini. These phrases have no bundled Kokoro clip,
+     * so the sound button plays them with Gemini TTS.
+     */
+    suspend fun generateVoiceChallenges(
+        language: TargetLanguage,
+        difficulty: DifficultyLevel,
+        count: Int = 5
+    ): List<VoiceChallengeItem> = runWithModelFallback("Voice phrase generation", voicePhraseModels) { model ->
+        val guide = if (language == TargetLanguage.JAPANESE) {
+            "Write each phrase in natural Japanese script. phonetic must be Hepburn romaji split into syllables " +
+                "with hyphens, words separated by spaces (e.g. 'E-ki wa do-ko de-su ka'); it is used to grade speech."
+        } else {
+            "phonetic is an English-style respelling with hyphens and the stressed syllable in capitals " +
+                "(e.g. 'BWEH-nos DEE-as')."
+        }
+        val raw = model.generateContent(
+            "Generate $count different short ${difficulty.label}-level ${language.displayName} phrases for an English " +
+                "speaker to practise saying aloud: travel, food, daily life or small talk. Keep each under 12 words. $guide"
+        ).text ?: throw IllegalStateException("Empty voice phrase response.")
+        parseGeneratedVoiceChallenges(raw, language)
+    }
+
+    /**
+     * A fresh Ink & Stroke Studio round from Gemini. Stroke counts are left out on purpose:
+     * the game's stroke-count check only runs on reviewed bundled prompts.
+     */
+    suspend fun generateCalligraphyPrompts(
+        language: TargetLanguage,
+        difficulty: DifficultyLevel,
+        count: Int = 5
+    ): List<CalligraphyPromptItem> = runWithModelFallback("Writing prompt generation", calligraphyPromptModels) { model ->
+        val scope = when (language) {
+            TargetLanguage.JAPANESE -> when (difficulty) {
+                DifficultyLevel.BEGINNER -> "single hiragana characters"
+                DifficultyLevel.INTERMEDIATE -> "single katakana characters or very common kanji (JLPT N5)"
+                DifficultyLevel.ADVANCED -> "single common kanji (JLPT N4 to N3)"
+            } + ". character is exactly one character; phonetic is its romaji reading"
+            TargetLanguage.SPANISH, TargetLanguage.FRENCH -> when (difficulty) {
+                DifficultyLevel.BEGINNER -> "single accented letters or short words (up to 5 letters) with accents"
+                DifficultyLevel.INTERMEDIATE -> "everyday words of 5 to 9 letters that use accents or special marks"
+                DifficultyLevel.ADVANCED -> "longer words or very short phrases (up to 16 characters) rich in accents"
+            } + ". phonetic is an English-style respelling such as 'kah-FAY'"
+        }
+        val raw = model.generateContent(
+            "Generate $count different ${language.displayName} handwriting practice prompts for an English speaker: $scope. " +
+                "strokeHint is one short sentence on shape, proportion or accent placement. Do not mention stroke counts."
+        ).text ?: throw IllegalStateException("Empty writing prompt response.")
+        parseGeneratedCalligraphyPrompts(raw, language)
     }
 
     suspend fun explainGrammarDetail(

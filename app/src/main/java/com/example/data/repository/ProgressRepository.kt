@@ -29,6 +29,9 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 
+/** Longest feedback message the app sends; matches the limit in firestore.rules. */
+const val FEEDBACK_MAX_CHARS = 1000
+
 class ProgressRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
@@ -50,6 +53,7 @@ class ProgressRepository(
 
     private fun sessionsCol(uid: String) = userDoc(uid).collection("sessions")
     private fun phrasesCol(uid: String) = userDoc(uid).collection("savedPhrases")
+    private fun feedbackCol(uid: String) = userDoc(uid).collection("feedback")
 
     /** Changes the name on an existing profile. Does nothing if the profile isn't created yet. */
     suspend fun renameProfileIfExists(displayName: String) {
@@ -376,6 +380,34 @@ class ProgressRepository(
             throw e
         } catch (e: Exception) {
             handleFirestoreError(e, OperationType.DELETE, ref.path)
+            throw e
+        }
+    }
+
+    /** Saves a 1-5 star rating with an optional message under the learner's own profile. */
+    suspend fun submitFeedback(
+        rating: Int,
+        message: String,
+        language: TargetLanguage,
+        appVersion: String
+    ): String {
+        require(rating in 1..5) { "Rating must be 1-5" }
+        val uid = requireUserId()
+        val ref = feedbackCol(uid).document()
+        val payload = mapOf(
+            "rating" to rating.toLong(),
+            "message" to message.trim().take(FEEDBACK_MAX_CHARS),
+            "languageCode" to language.code,
+            "appVersion" to appVersion.take(20),
+            "createdAt" to FieldValue.serverTimestamp()
+        )
+        try {
+            ref.set(payload).await()
+            return ref.id
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, ref.path)
             throw e
         }
     }

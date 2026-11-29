@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import com.example.data.ai.CalligraphyEvaluation
 import com.example.data.ai.CalligraphyRequest
+import com.example.data.content.CuratedContent
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
@@ -69,7 +70,8 @@ class CalligraphyGameScreenTest {
                     saveError?.let { throw it }
                     savedScores += score
                 },
-                onBack = {}
+                onBack = {},
+                promptsOverride = CuratedContent.builtInCalligraphyItems(language, difficulty)
             )
         }
     }

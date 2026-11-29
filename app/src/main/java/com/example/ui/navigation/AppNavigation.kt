@@ -64,11 +64,14 @@ import com.example.data.repository.ProgressRepository
 import com.example.ui.auth.AuthScreen
 import com.example.ui.auth.FinishAccountSetupScreen
 import com.example.ui.auth.SaveAccountBeforeSignOutDialog
+import com.example.ui.feedback.FeedbackDialog
 import com.example.ui.games.CalligraphyGameScreen
 import com.example.ui.games.CardMatchGameScreen
 import com.example.ui.games.QuizGameScreen
 import com.example.ui.games.StoryGameScreen
 import com.example.ui.games.VoiceQuizGameScreen
+import com.example.ui.onboarding.OnboardingScreen
+import com.example.ui.onboarding.OnboardingStore
 import com.example.ui.progress.ProgressScreen
 import com.example.ui.speech.SpeechGuideScreen
 import com.example.ui.studio.StudioHomeScreen
@@ -196,6 +199,18 @@ private fun AuthenticatedStudioShell(userId: String) {
         )?.let(rememberedAccounts::save)
     }
 
+    var showFeedback by remember { mutableStateOf(false) }
+    if (showFeedback) {
+        PolyglotStudioTheme(activeLanguage = selectedLanguage) {
+            FeedbackDialog(
+                onSubmit = { rating, message ->
+                    studioViewModel.submitFeedback(rating, message, selectedLanguage)
+                },
+                onDismiss = { showFeedback = false }
+            )
+        }
+    }
+
     var showSaveAccountPrompt by remember { mutableStateOf(false) }
     var isSavingAccount by remember { mutableStateOf(false) }
     var isAccountSaved by remember { mutableStateOf(false) }
@@ -271,6 +286,28 @@ private fun AuthenticatedStudioShell(userId: String) {
             launchSingleTop = true
             restoreState = true
         }
+    }
+
+    // First run: show onboarding once the profile has loaded. Learners who already earned XP
+    // (accounts from before onboarding existed) skip it.
+    val onboardingStore = remember(context) { OnboardingStore(context.applicationContext) }
+    var onboardingDone by remember(userId) { mutableStateOf(onboardingStore.isDone(userId)) }
+    if (!onboardingDone && profile != null && profile.totalXp == 0L) {
+        OnboardingScreen(
+            initialLanguage = selectedLanguage,
+            initialDifficulty = selectedDifficulty,
+            onFinish = { result ->
+                studioViewModel.selectLanguage(result.language)
+                studioViewModel.selectDifficulty(result.difficulty)
+                onboardingStore.save(userId, result)
+                onboardingDone = true
+            },
+            onSkip = {
+                onboardingStore.save(userId, null)
+                onboardingDone = true
+            }
+        )
+        return
     }
 
     PolyglotStudioTheme(activeLanguage = selectedLanguage) {
@@ -393,7 +430,8 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onDeletePhrase = studioViewModel::deleteSavedPhrase,
-                                onSignOut = ::requestSignOut
+                                onSignOut = ::requestSignOut,
+                                onGiveFeedback = { showFeedback = true }
                             )
                         }
 
@@ -419,7 +457,10 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onCompleteSession = studioViewModel::recordCompletion,
-                                onBack = { navController.popBackStack() }
+                                onBack = { navController.popBackStack() },
+                                onGenerateFresh = {
+                                    aiRepository.generateCalligraphyPrompts(selectedLanguage, selectedDifficulty)
+                                }
                             )
                         }
 

@@ -89,6 +89,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 /** Width : height of the drawing pad. */
 internal const val PAD_ASPECT = 1.15f
@@ -116,6 +117,15 @@ private val StrokesSaver = listSaver<SnapshotStateList<InkStroke>, FloatArray>(
         mutableStateListOf<InkStroke>().apply {
             saved.forEach { arr -> add(InkStroke((arr.indices step 2).map { Offset(arr[it], arr[it + 1]) })) }
         }
+    }
+)
+
+/** Keeps a Gemini-generated round across rotation (5 strings per prompt). */
+private val PromptListSaver = listSaver<List<CalligraphyPromptItem>?, String>(
+    save = { list -> list?.flatMap { listOf(it.id, it.character, it.phonetic, it.meaning, it.strokeHint) }.orEmpty() },
+    restore = { flat ->
+        if (flat.isEmpty()) null
+        else flat.chunked(5).map { CalligraphyPromptItem(it[0], it[1], it[2], it[3], it[4]) }
     }
 )
 
@@ -153,11 +163,26 @@ fun CalligraphyGameScreen(
     speakingKey: String?,
     onSpeak: (key: String, text: String, language: TargetLanguage, slow: Boolean) -> Unit,
     onCompleteSession: suspend (GameType, TargetLanguage, DifficultyLevel, Int, Int, Int, String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    /** Asks Gemini for a fresh round; null hides the "Fresh AI Set" button. */
+    onGenerateFresh: (suspend () -> List<CalligraphyPromptItem>)? = null,
+    /** Plays exactly these prompts in order instead of a random bundled round (tests). */
+    promptsOverride: List<CalligraphyPromptItem>? = null
 ) {
     val palette = LocalStudioPalette.current
     val scope = rememberCoroutineScope()
-    val prompts = remember(language, difficulty) { CuratedContent.calligraphyItems(language, difficulty) }
+
+    // Each round draws RoundSize.CALLIGRAPHY prompts from the level's 100-item pool. The seed is
+    // saved so rotation rebuilds the same round; a Gemini round is saved as-is.
+    var roundSeed by rememberSaveable(language, difficulty) { mutableStateOf(Random.nextInt()) }
+    var aiPrompts by rememberSaveable(language, difficulty, stateSaver = PromptListSaver) {
+        mutableStateOf<List<CalligraphyPromptItem>?>(null)
+    }
+    fun buildRound(seed: Int, ai: List<CalligraphyPromptItem>?): List<CalligraphyPromptItem> =
+        ai ?: promptsOverride ?: CuratedContent.calligraphyRound(language, difficulty, Random(seed))
+    val prompts = remember(language, difficulty, roundSeed, aiPrompts) { buildRound(roundSeed, aiPrompts) }
+    var isGeneratingAi by remember { mutableStateOf(false) }
+    var aiError by remember { mutableStateOf<String?>(null) }
 
     // Game state survives rotation (rememberSaveable). In-flight work (grading, saving) does not.
     var index by rememberSaveable(language, difficulty) { mutableStateOf(0) }
@@ -187,6 +212,38 @@ fun CalligraphyGameScreen(
         activePoints.clear()
         evaluation = null
         errorMessage = null
+    }
+
+    /** Starts a new round: [ai] prompts from Gemini, or a fresh random bundled draw when null. */
+    fun startRound(ai: List<CalligraphyPromptItem>?) {
+        val seed = Random.nextInt()
+        val next = buildRound(seed, ai)
+        roundSeed = seed
+        aiPrompts = ai
+        bestScores = IntArray(next.size) { -1 }
+        index = 0
+        completedResult = null
+        saveStateName = SaveState.Idle.name
+        startTimeMs = System.currentTimeMillis()
+        clearCanvas()
+    }
+
+    fun generateFreshRound() {
+        val generate = onGenerateFresh ?: return
+        aiError = null
+        isGeneratingAi = true
+        scope.launch {
+            try {
+                val fresh = generate()
+                if (fresh.isNotEmpty()) startRound(fresh) else aiError = "Gemini returned no characters. Try again."
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                aiError = e.message ?: "Could not make a fresh AI set. Try again."
+            } finally {
+                isGeneratingAi = false
+            }
+        }
     }
 
     fun saveResult() {
@@ -319,14 +376,7 @@ fun CalligraphyGameScreen(
                             saveState == SaveState.Failed -> "Not saved yet"
                             else -> null
                         },
-                        onPlayAgain = {
-                            bestScores = IntArray(prompts.size) { -1 }
-                            index = 0
-                            completedResult = null
-                            saveStateName = SaveState.Idle.name
-                            startTimeMs = System.currentTimeMillis()
-                            clearCanvas()
-                        },
+                        onPlayAgain = { startRound(null) },
                         onBackToStudio = onBack
                     )
                     if (saveState == SaveState.Failed) {
@@ -354,6 +404,29 @@ fun CalligraphyGameScreen(
                     )
                 }
                 val prompt: @Composable () -> Unit = {
+                    if (onGenerateFresh != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = if (aiPrompts != null) "Gemini set" else "Bundled set",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            FreshAiSetButton(
+                                isGenerating = isGeneratingAi,
+                                enabled = !isEvaluating,
+                                onClick = { generateFreshRound() },
+                                testTag = "generate_ai_calligraphy_button"
+                            )
+                        }
+                        aiError?.let { msg ->
+                            ErrorBanner(msg)
+                            Spacer(Modifier.height(8.dp))
+                        }
+                    }
                     PromptCard(
                         item = currentItem,
                         isSpeaking = speakingKey == "calli_${currentItem.id}",
