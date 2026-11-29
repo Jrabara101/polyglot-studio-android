@@ -51,7 +51,7 @@ enum class GameType(
     CALLIGRAPHY(
         code = "calligraphy",
         title = "Ink & Stroke Studio",
-        subtitle = "Draw characters on canvas with Gemini Vision grading",
+        subtitle = "Draw characters on canvas with on-device handwriting grading",
         linguisticSkill = "Writing & Script Form"
     ),
     QUIZ(

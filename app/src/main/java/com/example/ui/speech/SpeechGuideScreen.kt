@@ -205,7 +205,7 @@ fun SpeechGuideScreen(
                             style = MaterialTheme.typography.headlineSmall
                         )
                         Text(
-                            text = "Tap any sound for native Gemini TTS or 0.75x slow breakdown",
+                            text = "Tap any sound for a native-speaker voice or a 0.75× slow breakdown",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

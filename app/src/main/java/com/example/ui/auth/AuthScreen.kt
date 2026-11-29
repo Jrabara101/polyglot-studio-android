@@ -205,7 +205,7 @@ fun AuthScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FeatureChip(StudioIcons.Style, "Card Match")
-                            FeatureChip(StudioIcons.Brush, "Calligraphy Vision")
+                            FeatureChip(StudioIcons.Brush, "Ink & Stroke")
                             FeatureChip(StudioIcons.Quiz, "Syntax Quiz")
                             FeatureChip(StudioIcons.GraphicEq, "Voice Arena")
                             FeatureChip(StudioIcons.Forum, "Story Café")
