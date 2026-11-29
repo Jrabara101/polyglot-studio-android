@@ -70,8 +70,36 @@ data class CalligraphyRequest(
     val language: TargetLanguage
 )
 
+/**
+ * Names the real reason an AI call failed instead of always saying "busy". The "busy" message
+ * once hid an App Check rejection for days, so each known cause gets its own wording.
+ */
+internal fun aiFailureMessage(label: String, cause: Throwable?): String {
+    val details = generateSequence(cause) { it.cause }
+        .take(8)
+        .joinToString(" | ") { "${it::class.java.simpleName}: ${it.message.orEmpty()}" }
+    val lower = details.lowercase()
+    return when {
+        "app check" in lower || "attestation" in lower || "appcheck" in lower ->
+            "$label couldn't verify this copy of the app. Please update or reinstall Polyglot Studio."
+        Regex("\\b429\\b").containsMatchIn(details) || "resource_exhausted" in lower || "quota" in lower || "rate limit" in lower ->
+            "$label has reached its AI limit for now. Please try again later."
+        "unknownhost" in lower || "unable to resolve host" in lower || "connectexception" in lower ||
+            "no address associated" in lower || "network is unreachable" in lower ->
+            "$label needs an internet connection. Check your connection and try again."
+        else -> "$label is busy right now. Please try again in a moment."
+    }
+}
+
 class GradingUnavailableException(cause: Throwable?) : IllegalStateException(
-    "Grading is busy right now. Please try again in a moment, or tap Skip.", cause
+    aiFailureMessage("Grading", cause).let { msg ->
+        if (msg.endsWith("busy right now. Please try again in a moment.")) {
+            "Grading is busy right now. Please try again in a moment, or tap Skip."
+        } else {
+            "$msg You can tap Skip."
+        }
+    },
+    cause
 )
 
 /**
@@ -84,7 +112,7 @@ internal suspend fun <M, T> runWithModelFallback(
     models: List<Pair<String, M>>,
     timeoutMs: Long = MODEL_FALLBACK_TIMEOUT_MS,
     failureFactory: (Throwable?) -> Exception = { cause ->
-        IllegalStateException("$label is busy right now. Please try again in a moment.", cause)
+        IllegalStateException(aiFailureMessage(label, cause), cause)
     },
     call: suspend (M) -> T
 ): T {
@@ -189,10 +217,7 @@ internal fun <M> streamChatWithModelFallback(
         }
     }
 
-    throw IllegalStateException(
-        "Lumi is busy right now. Please try again in a moment.",
-        lastError
-    )
+    throw IllegalStateException(aiFailureMessage("Lumi", lastError), lastError)
 }
 
 private fun safeLogWarn(message: String, error: Throwable) {
@@ -342,13 +367,13 @@ class FirebaseAiRepository {
         }
     }
 
+    /** Transcribes only. Never given the target phrase, so it can't echo it back. */
     private val voiceEvalModels: List<Pair<String, GenerativeModel>> by lazy {
         val schema = Schema.obj(
             properties = mapOf(
-                "transcript" to Schema.string(description = "What the learner actually said"),
-                "accuracyScore" to Schema.integer(description = "Pronunciation & match score 0 to 100"),
-                "feedback" to Schema.string(description = "Encouraging accuracy assessment"),
-                "phoneticTip" to Schema.string(description = "Specific articulation or accent tip")
+                "heard" to Schema.boolean(description = "True only if clear human speech is audible"),
+                "transcript" to Schema.string(description = "Exactly what was said, uncorrected; empty if nothing was heard"),
+                "romaji" to Schema.string(description = "Hepburn romaji of the transcript for Japanese; empty otherwise")
             )
         )
         FAST_FALLBACK_MODELS.map { name ->
@@ -520,29 +545,49 @@ class FirebaseAiRepository {
             ?: "That choice matches the grammatical structure of the sentence."
     }
 
+    /**
+     * Grades a spoken attempt honestly:
+     * 1. A near-silent recording scores 0 on the phone and is never sent.
+     * 2. The AI transcribes "blind": it is told the language but NOT the target phrase.
+     * 3. The score is computed on the phone by comparing the transcript with the target
+     *    ([SpeechScoring]); for Japanese, romaji is compared with [expectedReading].
+     */
     suspend fun evaluateSpokenAudio(
         wavBytes: ByteArray,
         expectedPhrase: String,
-        language: TargetLanguage
-    ): VoiceEvaluation = runWithModelFallback("Voice evaluation", voiceEvalModels) { model ->
-        val response = model.generateContent(
-            content {
-                inlineData(wavBytes, "audio/wav")
-                text(
-                    "Listen carefully to the learner speaking ${language.displayName}. " +
-                        "They were trying to say: '$expectedPhrase'. " +
-                        "Transcribe what you heard, score accuracy 0-100, and give friendly phonetic feedback."
-                )
+        language: TargetLanguage,
+        expectedReading: String? = null
+    ): VoiceEvaluation {
+        if (SpeechScoring.isSilent(wavBytes)) return SpeechScoring.noSpeech()
+        val isJapanese = language == TargetLanguage.JAPANESE
+        return runWithModelFallback("Voice evaluation", voiceEvalModels) { model ->
+            val response = model.generateContent(
+                content {
+                    inlineData(wavBytes, "audio/wav")
+                    text(
+                        "You are a strict speech transcriber. This is a short recording of a language learner " +
+                            "speaking ${language.displayName}. Write down exactly what they said, even if it is " +
+                            "wrong, incomplete or mispronounced. Do not correct it and do not guess a likely phrase. " +
+                            "If you cannot clearly hear human speech, set heard to false and leave transcript empty." +
+                            if (isJapanese) " Also give the Hepburn romaji of what was said." else ""
+                    )
+                }
+            )
+            val raw = response.text ?: throw IllegalStateException("Empty voice evaluation.")
+            val json = JSONObject(raw)
+            val transcript = json.optString("transcript").trim()
+            if (!json.optBoolean("heard", transcript.isNotEmpty()) || transcript.isEmpty()) {
+                return@runWithModelFallback SpeechScoring.noSpeech()
             }
-        )
-        val raw = response.text ?: throw IllegalStateException("Empty voice evaluation.")
-        val json = JSONObject(raw)
-        VoiceEvaluation(
-            transcript = json.optString("transcript", "(inaudible)"),
-            accuracyScore = json.optInt("accuracyScore", 65).coerceIn(0, 100),
-            feedback = json.optString("feedback", "Nice attempt! Keep pacing steady."),
-            phoneticTip = json.optString("phoneticTip", "Try elongating the key vowel sound slightly.")
-        )
+            val score = SpeechScoring.score(
+                heardText = transcript,
+                heardRomaji = json.optString("romaji").trim().ifEmpty { null },
+                expectedPhrase = expectedPhrase,
+                expectedReading = expectedReading,
+                isJapanese = isJapanese
+            )
+            SpeechScoring.evaluation(transcript, score, expectedPhrase)
+        }
     }
 
     suspend fun continueStoryTurn(

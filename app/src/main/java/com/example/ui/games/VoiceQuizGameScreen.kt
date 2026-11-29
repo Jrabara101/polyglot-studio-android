@@ -141,7 +141,8 @@ fun VoiceQuizGameScreen(
                     val res = aiRepository.evaluateSpokenAudio(
                         wavBytes = wavBytes,
                         expectedPhrase = challenge.targetPhrase,
-                        language = language
+                        language = language,
+                        expectedReading = challenge.phonetic
                     )
                     evaluation = res
                     val prev = gradedScores[targetIndex]

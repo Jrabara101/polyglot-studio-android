@@ -112,9 +112,15 @@ fun SpeechGuideScreen(
                     val res = aiRepository.evaluateSpokenAudio(
                         wavBytes = wav,
                         expectedPhrase = item.exampleWord,
-                        language = selectedLanguage
+                        language = selectedLanguage,
+                        expectedReading = item.examplePhonetic
                     )
-                    activeEval = item.id to res
+                    // A heard-but-imperfect attempt gets this sound's own curated articulation tip.
+                    activeEval = item.id to if (res.accuracyScore in 1..84) {
+                        res.copy(phoneticTip = item.articulationTip)
+                    } else {
+                        res
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
