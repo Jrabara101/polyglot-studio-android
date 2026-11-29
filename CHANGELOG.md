@@ -1,0 +1,79 @@
+# Changelog
+
+All notable changes to Polyglot Studio for Android. Versions follow `versionName` in
+`app/build.gradle.kts`. The release workflow (`.github/workflows/release.yml`) publishes the
+section for a version as its GitHub Release notes.
+
+## [1.2.0] - 2026-11-30
+
+`versionCode 3` · Wave 4 ("honest app") plus the curated content expansion.
+
+### Added
+- **Continue as …** — the sign-in screen remembers your last Google account (name and email
+  only) and signs you back in with one tap. After signing out, the app waits for you instead of
+  signing you straight back in.
+- **Finish setting up** — a one-time step after your first Google sign-in: pick a username
+  (shown instead of your real Google name), confirm your age (13+, checked on the phone and not
+  stored), and agree to the Terms. Under-13 sign-ins are refused and their new login is deleted.
+- **Save your account first** — username-only accounts get a warning on Sign Out and can be
+  linked to Google to keep their progress; signing out anyway needs a second tap.
+- **On-device handwriting grading** for Ink & Stroke Studio (ML Kit Digital Ink, Japanese /
+  Spanish / French). Downloads a small handwriting model once per language.
+- **100-item practice pools** per level for Ink & Stroke, Syntax Sprint Quiz and Echo Voice Arena
+  (`assets/curated/`); each round draws a fresh random set (6 / 8 / 6 items).
+- **Fresh AI Set** button — ask Gemini for a brand-new round in Ink & Stroke and Voice Arena.
+- **853 new Kokoro pronunciation clips** for the new practice content, fully offline.
+- **First-run onboarding** — pick a language, goal, daily target and level, then a short tour.
+  Every step can be skipped.
+- **In-app feedback** — star rating plus an optional message, saved to your account.
+
+### Changed
+- **Honest pronunciation scoring** (Speech Guide "Try" and Echo Voice Arena): silent recordings
+  score 0% on the phone and are never sent; Gemini now transcribes *without* being told the target
+  phrase, and the score is calculated on the phone by comparing what was heard with the target.
+  Japanese compares romaji, so kanji vs kana spelling doesn't matter.
+  _Device test: silence 0% (was 100%), ありがとう 92%, さようなら 18%._
+- **Honest Ink & Stroke grading** — a drawing passes only if the handwriting reader recognises the
+  character as one of its top 3 guesses, with feedback such as "it looks more like 「W」".
+  Grading no longer calls Gemini, so it can never be "busy".
+- **Honest error messages** — AI features now name the real cause ("couldn't verify this copy of
+  the app", "reached its AI limit", "needs an internet connection") instead of always "busy".
+- Speech Guide's "Tap any sound…" header, the Ink & Stroke card and the sign-in feature chips no
+  longer claim Gemini does the grading and voices.
+
+### Fixed
+- Readable Google sign-in errors, including an unregistered signing fingerprint that Android
+  reported as a silent "[16] Account reauth failed".
+- Speech Guide shows each sound's own articulation tip for heard-but-imperfect attempts.
+
+### Developer
+- Firestore rules: new `users/{uid}/feedback` collection (create-only, validated).
+  **Deploy `firestore.rules` before releasing**, or feedback submissions are rejected.
+- New dependency: `com.google.mlkit:digital-ink-recognition:19.0.0`.
+- CI runs on `main`, `wave-*` branches and pull requests, and uploads the debug APK; a new release
+  workflow builds, tests and publishes a GitHub Release when a `v*` tag is pushed.
+- Unit tests: 131 (run with `-PexcludeEmulatorTests=true`; `ProgressRepositoryRuleTest` needs the
+  Firebase emulator).
+
+### Known issues
+- **Debug builds need a registered App Check debug token per phone.** On a phone that isn't
+  registered, AI features show "couldn't verify this copy of the app". Read the token with
+  `adb logcat -s DebugAppCheckProvider` and add it in Firebase Console → App Check → Apps →
+  Manage debug tokens. Release builds will use Play Integrity (Wave 5).
+- Gemini TTS is still used for phrases without a bundled clip and for AI-generated rounds.
+
+## [1.1.0] - 2026-11-26
+
+`versionCode 2` · Waves 1-3.
+
+- Faster and lighter: custom icons replace `material-icons-extended`, WebP art, 28 kbps story
+  audio, off-main-thread loading (~30% smaller APK, ~49% lower RAM).
+- 27 Kokoro clips for every Speech Guide phoneme and Voice Arena prompt.
+- Lumi AI Tutor Markdown rendering and fast-first Gemini model fallback.
+- WCAG AA light and dark palettes; multi-weight bundled fonts.
+- Fixes: Speech Guide bookmark saving, Live Session mic cleanup, TTS truncation, bounded
+  30-second recording.
+
+## [0.1.0] - 2026-11-21
+
+- First public build of Polyglot Studio.
