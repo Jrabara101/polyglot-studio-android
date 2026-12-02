@@ -20,3 +20,9 @@
 -keepclasseswithmembers class com.example.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# WorkManager (pulled in by ML Kit) builds its Room database by reflection on the generated
+# WorkDatabase_Impl. R8 strips that class's constructor in release, and the app then crashes at
+# startup with "Failed to create an instance of androidx.work.impl.WorkDatabase".
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }

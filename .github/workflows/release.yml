@@ -5,12 +5,11 @@ name: Release
 # The tag must match versionName in app/build.gradle.kts, and CHANGELOG.md must have a
 # "## [1.2.0]" section, which becomes the release notes.
 #
-# Secrets:
-#   DEBUG_KEYSTORE_BASE64   required: the project debug.keystore, base64-encoded. Without it the APK
-#                           would be signed with a throwaway key that can't update existing installs
-#                           or sign in with Google, so the release stops instead.
-#   RELEASE_KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD
-#                           optional: when all three are set, a signed release APK is attached too.
+# Secrets (all required):
+#   RELEASE_KEYSTORE_BASE64  my-upload-key.jks, base64-encoded
+#   STORE_PASSWORD, KEY_PASSWORD
+# Only the signed release APK is published. Debug APKs use the App Check debug provider, which
+# Firebase rejects on any phone whose debug token isn't registered, so they must not be shared.
 
 on:
   push:
@@ -65,16 +64,16 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
-      - name: Restore debug keystore
+      - name: Check release signing secrets
         env:
-          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "::error::DEBUG_KEYSTORE_BASE64 secret is not set. See the header of release.yml."
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::RELEASE_KEYSTORE_BASE64, STORE_PASSWORD and KEY_PASSWORD must all be set. See the header of release.yml."
             exit 1
           fi
-          echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
-          keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1:|SHA256:"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -82,26 +81,18 @@ jobs:
       - name: Run unit and Robolectric Compose UI tests
         run: ./gradlew testDebugUnitTest -PexcludeEmulatorTests=true --stacktrace
 
-      - name: Build debug APK
-        run: |
-          ./gradlew assembleDebug --stacktrace
-          mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/polyglot-studio-v${VERSION}-debug.apk"
-
-      - name: Build signed release APK (when release secrets exist)
+      - name: Build signed release APK
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "Release signing secrets not set; publishing the debug APK only."
-            exit 0
-          fi
           echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
+          keytool -list -v -keystore "$RUNNER_TEMP/upload-key.jks" -alias upload -storepass "$STORE_PASSWORD" | grep -E "SHA1:|SHA256:"
           KEYSTORE_PATH="$RUNNER_TEMP/upload-key.jks" ./gradlew assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk "dist/polyglot-studio-v${VERSION}-release.apk"
           rm -f "$RUNNER_TEMP/upload-key.jks"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/polyglot-studio.apk
 
       - name: Write release notes
         run: |
@@ -114,7 +105,10 @@ jobs:
             echo
             echo "## Install / Update"
             echo "1. Download the APK below on your Android phone (Android 7.0+ / API 24+)."
-            echo "2. Tap it to install; it updates over earlier versions without losing data."
+            echo "2. Tap it to install."
+            echo "   Coming from v1.2.0 or earlier? Uninstall the old app first: those builds were signed"
+            echo "   with a different key, so Android refuses to update over them. Progress is kept in your"
+            echo "   account and comes back when you sign in."
             echo "3. If Android asks, allow your browser to **Install unknown apps**."
             echo
             echo "## Checksums (SHA-256)"

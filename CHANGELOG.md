@@ -4,6 +4,31 @@ All notable changes to Polyglot Studio for Android. Versions follow `versionName
 `app/build.gradle.kts`. The release workflow (`.github/workflows/release.yml`) publishes the
 section for a version as its GitHub Release notes.
 
+## [1.2.1] - 2026-12-02
+
+`versionCode 4` · First signed release build.
+
+**Uninstall v1.2.0 or earlier first.** Those were debug builds signed with a different key, so
+Android can't update over them. Progress is saved to your account and returns when you sign in.
+
+### Fixed
+- **"An internal error has occurred. [ Firebase App Check token is invalid ]"** on sign-in and
+  account creation for anyone whose phone wasn't registered as a test device. Earlier downloads
+  were debug builds, which only pass App Check on hand-registered phones. This is a release build
+  verified with reCAPTCHA (Fraud Defense), so it works on any phone.
+- AI Tutor, Live Tutor and speech scoring no longer say "couldn't verify this copy of the app" on
+  unregistered phones, for the same reason.
+- The release build no longer crashes at launch: R8 was removing WorkManager's database class.
+
+### Developer
+- New release signing key (`my-upload-key.jks`, not in git). Its SHA-1 and SHA-256 are registered
+  in Firebase; the release workflow needs `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD` and
+  `KEY_PASSWORD` and no longer publishes a debug APK.
+- New Android reCAPTCHA key registered as the App Check provider.
+- The release asset is always named `polyglot-studio.apk`, so
+  `releases/latest/download/polyglot-studio.apk` (used by the website and printed QR codes) always
+  downloads the newest version.
+
 ## [1.2.0] - 2026-11-30
 
 `versionCode 3` · Wave 4 ("honest app") plus the curated content expansion.

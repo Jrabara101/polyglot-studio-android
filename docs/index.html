@@ -147,7 +147,20 @@ section{padding:88px 0}
 .qr img{width:100%;max-width:240px;margin:0 auto 18px}
 .qr h3{font:700 1.5rem var(--display);margin:0 0 4px}
 .qr p{margin:0;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.qr .ver{display:inline-block;font:700 .95rem var(--display);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;margin:0 0 16px}
 @media (max-width:860px){.install{grid-template-columns:1fr}.qr{max-width:380px}}
+
+/* early access */
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--display);background:var(--ai-soft);color:#4B2BB8;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;margin:0 0 18px;text-decoration:none}
+.pill b{width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.early{background:var(--warm);border-top:1.5px solid var(--line)}
+.early-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 36px}
+.early-card{background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-md);padding:22px;box-shadow:0 var(--press) 0 var(--ink)}
+.early-card h3{font:600 1.25rem var(--display);margin:0 0 6px}
+.early-card p{margin:0;color:var(--muted)}
+.notice{border-left:5px solid var(--es);background:var(--es-soft);border-radius:var(--r-sm);padding:16px 20px;margin:0 0 32px;max-width:72ch}
+.notice strong{color:var(--es-deep)}
+@media (max-width:860px){.early-grid{grid-template-columns:1fr}}
 
 footer{padding:40px 0 48px;color:var(--muted);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
@@ -185,6 +198,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;
 <main id="top">
   <div class="wrap hero">
     <div>
+      <a class="pill" href="#early"><b></b>Early access v1.2.1: testers wanted</a>
       <h1><span class="l">Play your way</span> <span class="l">to fluency.</span></h1>
       <p class="lede">Learn Japanese, Spanish and French through five short games and an AI coach that listens to you speak.</p>
       <ul class="langs" aria-label="Languages">
@@ -301,10 +315,28 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;
         </a>
       </div>
       <div class="qr">
-        <img src="assets/qr.svg" alt="QR code that downloads the Polyglot Studio APK" width="240" height="240">
+        <span class="ver">Polyglot Studio v1.2.1</span>
+        <img src="assets/qr.svg" alt="QR code that downloads Polyglot Studio v1.2.1 for Android" width="240" height="240">
         <h3>On a computer?</h3>
-        <p>Scan with your phone’s camera to download the APK straight to your phone.</p>
+        <p>Scan with your phone’s camera to download v1.2.1 (66 MB, Android 7.0+) straight to your phone.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="early" class="early">
+    <div class="wrap">
+      <h2 class="sec-title">Join the early testers</h2>
+      <p class="sec-lede">Polyglot Studio is new, and the first people to use it shape what it becomes. Play for 15 minutes, then tell us what worked and what didn’t.</p>
+      <div class="early-grid">
+        <div class="early-card"><h3>1. Install</h3><p>Download v1.2.1 above or scan the QR code. Android 7.0 or newer.</p></div>
+        <div class="early-card"><h3>2. Play</h3><p>Try a few games: Ink &amp; Stroke, LexiMatch, Syntax Sprint, Echo Voice Arena and Story Café.</p></div>
+        <div class="early-card"><h3>3. Tell us</h3><p>The feedback form takes 3–5 minutes. Bugs, confusing screens and language requests all help.</p></div>
+      </div>
+      <p class="notice"><strong>Had v1.2.0 or earlier?</strong> Uninstall it before installing v1.2.1. The new version is signed differently, so Android can’t update over the old one. Your progress is saved to your account and comes back when you sign in.</p>
+      <a class="btn btn--primary" href="https://forms.gle/pnpnSvbfTe2rZefp9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        Give feedback
+      </a>
     </div>
   </section>
 </main>
