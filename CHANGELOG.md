@@ -4,6 +4,20 @@ All notable changes to Polyglot Studio for Android. Versions follow `versionName
 `app/build.gradle.kts`. The release workflow (`.github/workflows/release.yml`) publishes the
 section for a version as its GitHub Release notes.
 
+## [1.3.0] - 2026-12-03
+
+`versionCode 5` · Updates over v1.2.1 in place; no reinstall needed.
+
+### Added
+- **In-app tester feedback form.** A 4-step form (Overall Vibe, Health Check, Your Thoughts,
+  Roadmap & Send) that sends answers straight to the Polyglot Studio tester feedback Google Form,
+  with no browser needed. Open it from the "Enjoying the games?" card on the Progress page.
+- The form fills in your phone model, Android version, the languages you practiced and the parts
+  of the app you tried. You can review and change them before sending.
+- Quick-answer chips for bug notes, "liked most" and "improve next".
+- The form offers itself once, after you finish your first game. It stops asking once you've seen
+  it or sent feedback.
+
 ## [1.2.1] - 2026-12-02
 
 `versionCode 4` · First signed release build.

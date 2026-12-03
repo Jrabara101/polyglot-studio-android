@@ -1,6 +1,8 @@
 package com.example.ui.navigation
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -57,6 +59,10 @@ import com.example.auth.signOut
 import com.example.data.ai.FirebaseAiRepository
 import com.example.data.ai.HandwritingGrader
 import com.example.data.cache.ProfileSummaryCache
+import com.example.data.feedback.GoogleFormsFeedbackClient
+import com.example.data.feedback.GoogleFormsSchema
+import com.example.data.feedback.detectAndroidVersionOption
+import com.example.data.feedback.detectPhoneModel
 import com.example.data.model.DifficultyLevel
 import com.example.data.model.GameType
 import com.example.data.model.TargetLanguage
@@ -65,6 +71,8 @@ import com.example.ui.auth.AuthScreen
 import com.example.ui.auth.FinishAccountSetupScreen
 import com.example.ui.auth.SaveAccountBeforeSignOutDialog
 import com.example.ui.feedback.FeedbackDialog
+import com.example.ui.feedback.FeedbackPrefillContext
+import com.example.ui.feedback.FeedbackPromptStore
 import com.example.ui.games.CalligraphyGameScreen
 import com.example.ui.games.CardMatchGameScreen
 import com.example.ui.games.QuizGameScreen
@@ -83,6 +91,9 @@ import com.example.ui.tutor.TutorHubScreen
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.firestore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable data object StudioRoute
@@ -199,14 +210,131 @@ private fun AuthenticatedStudioShell(userId: String) {
         )?.let(rememberedAccounts::save)
     }
 
+    val onboardingStore = remember(context) { OnboardingStore(context.applicationContext) }
+    val feedbackPromptStore = remember(context) { FeedbackPromptStore(context.applicationContext) }
+    val googleFormsClient = remember { GoogleFormsFeedbackClient() }
+
     var showFeedback by remember { mutableStateOf(false) }
+    var feedbackTriggerGame by remember { mutableStateOf<GameType?>(null) }
+    var pendingAutoPromptGame by remember { mutableStateOf<GameType?>(null) }
+
+    LaunchedEffect(pendingAutoPromptGame) {
+        val completedGame = pendingAutoPromptGame ?: return@LaunchedEffect
+        delay(1100L)
+        if (!showFeedback && feedbackPromptStore.shouldAutoPromptAfterFeature(userId)) {
+            feedbackPromptStore.markPrompted(userId)
+            feedbackTriggerGame = completedGame
+            showFeedback = true
+        }
+        pendingAutoPromptGame = null
+    }
+
+    fun buildFeedbackPrefill(): FeedbackPrefillContext {
+        val masteryMap = (masteryState as? StudioUiState.Success)?.data.orEmpty()
+        val sessions = (sessionsState as? StudioUiState.Success)?.data.orEmpty()
+
+        val practiced = LinkedHashSet<String>().apply {
+            addAll(feedbackPromptStore.practicedLanguages(userId))
+            masteryMap.forEach { (lang, mastery) ->
+                if (mastery.gamesPlayed > 0L) add(GoogleFormsSchema.languageLabel(lang))
+            }
+            add(GoogleFormsSchema.languageLabel(selectedLanguage))
+        }
+
+        val triedParts = LinkedHashSet<String>().apply {
+            addAll(feedbackPromptStore.triedParts(userId))
+            if (onboardingStore.isDone(userId)) add(GoogleFormsSchema.PART_ONBOARDING)
+            sessions.forEach { rec ->
+                add(GoogleFormsSchema.partForGame(GameType.fromCode(rec.gameType)))
+            }
+            feedbackTriggerGame?.let { add(GoogleFormsSchema.partForGame(it)) }
+            if (isEmpty()) add(GoogleFormsSchema.PART_PROGRESS)
+        }
+
+        val cleanName = profile?.displayName
+            ?.trim()
+            ?.takeUnless { it.equals("Polyglot Learner", ignoreCase = true) || it.equals("Learner", ignoreCase = true) }
+            .orEmpty()
+
+        return FeedbackPrefillContext(
+            displayName = cleanName,
+            phoneModel = detectPhoneModel(),
+            androidVersion = detectAndroidVersionOption(),
+            practicedLanguages = practiced,
+            triedAppParts = triedParts,
+            completedFeatureTitle = feedbackTriggerGame?.let { GoogleFormsSchema.partForGame(it) }
+        )
+    }
+
+    suspend fun handleGameCompletion(
+        gameType: GameType,
+        language: TargetLanguage,
+        difficulty: DifficultyLevel,
+        scorePercent: Int,
+        xpEarned: Int,
+        durationSeconds: Int,
+        summary: String
+    ) {
+        feedbackPromptStore.recordGameTried(userId, gameType)
+        feedbackPromptStore.recordLanguagePracticed(userId, language)
+        var cancelled = false
+        try {
+            studioViewModel.recordCompletion(
+                gameType = gameType,
+                language = language,
+                difficulty = difficulty,
+                scorePercent = scorePercent,
+                xpEarned = xpEarned,
+                durationSeconds = durationSeconds,
+                summary = summary
+            )
+        } catch (ce: CancellationException) {
+            cancelled = true
+            throw ce
+        } finally {
+            if (!cancelled && feedbackPromptStore.shouldAutoPromptAfterFeature(userId)) {
+                pendingAutoPromptGame = gameType
+            }
+        }
+    }
+
     if (showFeedback) {
+        val prefill = remember(showFeedback, feedbackTriggerGame) { buildFeedbackPrefill() }
         PolyglotStudioTheme(activeLanguage = selectedLanguage) {
             FeedbackDialog(
-                onSubmit = { rating, message ->
-                    studioViewModel.submitFeedback(rating, message, selectedLanguage)
+                prefill = prefill,
+                onSubmit = { submission ->
+                    val result = googleFormsClient.submit(submission)
+                    if (result.isSuccess) {
+                        feedbackPromptStore.markSubmitted(userId)
+                        val mirrorSummary = buildString {
+                            append("Liked: ").append(submission.likedMost.trim())
+                            append(" | Next: ").append(submission.improveNext.trim())
+                            append(" | NPS: ").append(submission.recommendScore)
+                        }
+                        scope.launch {
+                            runCatching {
+                                studioViewModel.submitFeedback(
+                                    rating = submission.overallRating,
+                                    message = mirrorSummary,
+                                    language = selectedLanguage
+                                )
+                            }
+                        }
+                    }
+                    result
                 },
-                onDismiss = { showFeedback = false }
+                onOpenInBrowser = {
+                    runCatching {
+                        context.startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(GoogleFormsSchema.FORM_SHORT_URL))
+                        )
+                    }
+                },
+                onDismiss = {
+                    showFeedback = false
+                    feedbackTriggerGame = null
+                }
             )
         }
     }
@@ -272,6 +400,28 @@ private fun AuthenticatedStudioShell(userId: String) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDest = backStackEntry?.destination
 
+    LaunchedEffect(currentDest) {
+        val dest = currentDest ?: return@LaunchedEffect
+        when {
+            dest.hasRoute(SpeechRoute::class) ->
+                feedbackPromptStore.recordAppPartTried(userId, GoogleFormsSchema.PART_SPEECH_GUIDE)
+            dest.hasRoute(TutorRoute::class) ->
+                feedbackPromptStore.recordAppPartTried(userId, GoogleFormsSchema.PART_LIVE_TUTOR)
+            dest.hasRoute(ProgressRoute::class) ->
+                feedbackPromptStore.recordAppPartTried(userId, GoogleFormsSchema.PART_PROGRESS)
+            dest.hasRoute(GameCardMatchRoute::class) ->
+                feedbackPromptStore.recordGameTried(userId, GameType.CARDS)
+            dest.hasRoute(GameCalligraphyRoute::class) ->
+                feedbackPromptStore.recordGameTried(userId, GameType.CALLIGRAPHY)
+            dest.hasRoute(GameQuizRoute::class) ->
+                feedbackPromptStore.recordGameTried(userId, GameType.QUIZ)
+            dest.hasRoute(GameVoiceRoute::class) ->
+                feedbackPromptStore.recordGameTried(userId, GameType.VOICE)
+            dest.hasRoute(GameStoryRoute::class) ->
+                feedbackPromptStore.recordGameTried(userId, GameType.STORY)
+        }
+    }
+
     val isTopLevel = currentDest == null ||
         currentDest.hasRoute(StudioRoute::class) ||
         currentDest.hasRoute(SpeechRoute::class) ||
@@ -290,7 +440,6 @@ private fun AuthenticatedStudioShell(userId: String) {
 
     // First run: show onboarding once the profile has loaded. Learners who already earned XP
     // (accounts from before onboarding existed) skip it.
-    val onboardingStore = remember(context) { OnboardingStore(context.applicationContext) }
     var onboardingDone by remember(userId) { mutableStateOf(onboardingStore.isDone(userId)) }
     if (!onboardingDone && profile != null && profile.totalXp == 0L) {
         OnboardingScreen(
@@ -300,10 +449,12 @@ private fun AuthenticatedStudioShell(userId: String) {
                 studioViewModel.selectLanguage(result.language)
                 studioViewModel.selectDifficulty(result.difficulty)
                 onboardingStore.save(userId, result)
+                feedbackPromptStore.recordAppPartTried(userId, GoogleFormsSchema.PART_ONBOARDING)
                 onboardingDone = true
             },
             onSkip = {
                 onboardingStore.save(userId, null)
+                feedbackPromptStore.recordAppPartTried(userId, GoogleFormsSchema.PART_ONBOARDING)
                 onboardingDone = true
             }
         )
@@ -431,7 +582,10 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 onSpeak = studioViewModel::speakText,
                                 onDeletePhrase = studioViewModel::deleteSavedPhrase,
                                 onSignOut = ::requestSignOut,
-                                onGiveFeedback = { showFeedback = true }
+                                onGiveFeedback = {
+                                    feedbackTriggerGame = null
+                                    showFeedback = true
+                                }
                             )
                         }
 
@@ -442,7 +596,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onSavePhrase = studioViewModel::savePhrase,
-                                onCompleteSession = studioViewModel::recordCompletion,
+                                onCompleteSession = ::handleGameCompletion,
                                 onBack = { navController.popBackStack() }
                             )
                         }
@@ -456,7 +610,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 onEvaluate = handwritingGrader::grade,
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
-                                onCompleteSession = studioViewModel::recordCompletion,
+                                onCompleteSession = ::handleGameCompletion,
                                 onBack = { navController.popBackStack() },
                                 onGenerateFresh = {
                                     aiRepository.generateCalligraphyPrompts(selectedLanguage, selectedDifficulty)
@@ -471,7 +625,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 aiRepository = aiRepository,
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
-                                onCompleteSession = studioViewModel::recordCompletion,
+                                onCompleteSession = ::handleGameCompletion,
                                 onBack = { navController.popBackStack() }
                             )
                         }
@@ -484,7 +638,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onSavePhrase = studioViewModel::savePhrase,
-                                onCompleteSession = studioViewModel::recordCompletion,
+                                onCompleteSession = ::handleGameCompletion,
                                 onBack = { navController.popBackStack() }
                             )
                         }
@@ -496,7 +650,7 @@ private fun AuthenticatedStudioShell(userId: String) {
                                 speakingKey = speakingKey,
                                 onSpeak = studioViewModel::speakText,
                                 onSavePhrase = studioViewModel::savePhrase,
-                                onCompleteSession = studioViewModel::recordCompletion,
+                                onCompleteSession = ::handleGameCompletion,
                                 onBack = { navController.popBackStack() }
                             )
                         }
