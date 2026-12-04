@@ -4,6 +4,23 @@ All notable changes to Polyglot Studio for Android. Versions follow `versionName
 `app/build.gradle.kts`. The release workflow (`.github/workflows/release.yml`) publishes the
 section for a version as its GitHub Release notes.
 
+## [1.3.1] - 2026-12-04
+
+`versionCode 6` · Updates over v1.3.0 in place; no reinstall needed.
+
+### Fixed
+- **Lumi, grammar explanations and Live Voice failed on every phone** with "couldn't verify this
+  copy of the app" or "Channel was closed by the server." The reCAPTCHA key only accepted apps
+  installed from Google Play, so App Check rejected every APK downloaded from GitHub
+  ("403 App attestation failed"). The app now uses a new key that accepts non-Play installs.
+- Live Voice errors now name the real cause, like the rest of the AI features, instead of showing
+  the raw "Channel was closed by the server."
+
+### Developer
+- New reCAPTCHA (Fraud Defense) key `6Ld-yj4u…pjXL` with "Support non-Play Store apps" on,
+  registered in Firebase App Check. That setting can only be chosen when a key is created.
+  The old key `6LfwXT0u…49LG` is no longer used.
+
 ## [1.3.0] - 2026-12-03
 
 `versionCode 5` · Updates over v1.2.1 in place; no reinstall needed.

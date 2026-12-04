@@ -1,6 +1,8 @@
 package com.example.ui.tutor
 
 import android.annotation.SuppressLint
+import android.util.Log
+import com.example.data.ai.aiFailureMessage
 import com.google.firebase.ai.type.LiveSession
 import com.google.firebase.ai.type.PublicPreviewAPI
 import kotlinx.coroutines.CancellationException
@@ -18,6 +20,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+private const val TAG = "LiveSessionController"
 
 /** Testable lifecycle boundary around Firebase AI Logic's [LiveSession]. */
 interface CloseableLiveSession {
@@ -123,7 +127,10 @@ class LiveSessionController(
                 }
                 synchronized(sessionLock) {
                     if (currentToken == myToken) {
-                        _error.value = e.localizedMessage ?: "Unable to connect Live Voice session."
+                        // The server rejects App Check failures by closing the WebSocket, so the raw
+                        // message ("Channel was closed by the server.") hides the real cause.
+                        Log.e(TAG, "Live Voice session failed", e)
+                        _error.value = aiFailureMessage("Live Voice", e)
                         _isActive.value = false
                     }
                 }
